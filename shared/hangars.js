@@ -8,6 +8,7 @@ const UnitHangars = {
   create({
     isUnitTurn = (g, u) => u.team === g.team,
     modelOf,
+    applySfsOverflow = () => {},
     ownerOf,
     cells,
     fits,
@@ -20,7 +21,7 @@ const UnitHangars = {
     captureObjective = () => null,
     squadMembers = (g, u) => [u],
     squadEligible = () => false,
-    squadFits = (members) => members.length <= 6,
+    squadFits = (members) => members.length <= 4,
     environmentOf = (g, u) => u.environment,
     waterCell = (g, x, y) => g.tiles?.[y]?.[x] === "water",
     squadJoinTarget = () => null,
@@ -432,7 +433,7 @@ const UnitHangars = {
         !squadFits(members, g) ||
         new Set(members.map((u) => u.id)).size !== members.length
       )
-        throw Error("请选择不超过6台且合计不超过12容量点的出击单位");
+        throw Error("请选择不超过4台且合计不超过8容量点的出击单位");
       const root = members[0],
         carrierId = root.embarked?.carrierId;
       if (
@@ -663,8 +664,12 @@ const UnitHangars = {
         const carrierId = u.embarked.carrierId,
           m = modelOf(u),
           point = launchCells(g, u, true)[0];
-        u.hp = Math.max(0, u.hp - Math.round(m.hp * 0.25));
-        u.shield = Math.max(0, (u.shield || 0) - Math.round((m.shield?.hp || 0) * 0.25));
+        if (carrier && of(carrier).some(h=>h.kind === "sfs" && h.id === u.embarked.hangarId)) {
+          applySfsOverflow(g,u,carrier);
+        } else {
+          u.hp = Math.max(0, u.hp - Math.round(m.hp * 0.25));
+          u.shield = Math.max(0, (u.shield || 0) - Math.round((m.shield?.hp || 0) * 0.25));
+        }
         delete u.embarked;
         if (point && u.hp > 0) {
           u.x = point.x;

@@ -484,7 +484,7 @@ const BattleHUD = (() => {
         "strong",
         "",
         I18n.text("小队") +
-          ` ${actors.length}/6 · ${squad.reduce((sum, u) => sum + Rules.squadCapacity(u, game), 0)}/12`,
+          ` ${Rules.squadSize(squad,game)}/4 · ${squad.reduce((sum, u) => sum + Rules.squadCapacity(u, game), 0)}/8`,
       );
       const members = element("div", "squad-members");
       const all = element("button", "", I18n.text("全队"));
@@ -499,6 +499,11 @@ const BattleHUD = (() => {
       };
       const left = element("div", "squad-left");
       const formation = element("div", "squad-portraits");
+      const ranks=new Map();
+      const levels=Math.max(1,...[0,1,2,3].map(slot=>actors.filter(a=>slots.get(a.id)===slot).length));
+      members.style.gridTemplateRows=`repeat(${levels*2},var(--squad-cell))`;
+      formation.style.gridTemplateRows=`repeat(${levels*2},var(--squad-cell))`;
+      formation.style.gridRow=`1 / span ${levels*2}`;
       for (const member of actors) {
         const button = element("button", "", "");
         button.dataset.squadMember = member.id;
@@ -509,7 +514,7 @@ const BattleHUD = (() => {
           ),
         );
         const slot=slots.get(member.id) ?? 0;
-        button.style.gridColumn=String(slot%3+1);button.style.gridRow=slot>=3 ? "2" : "1";
+        button.style.gridColumn=String(slot>=3 ? 2 : slot+1);button.style.gridRow=String((slot>=3 ? levels : 0)+(ranks.get(slot)||0)+1);ranks.set(slot,(ranks.get(slot)||0)+1);
         button.title = unitName(member);
         const image = document.createElement("img");
         image.src = unitIcon(member.model, member.pilot);
@@ -530,9 +535,9 @@ const BattleHUD = (() => {
         };
         formation.append(button);
       }
-      for(let slot=0;slot<6;slot++)if(!actors.some(member=>slots.get(member.id)===slot)){
+      for(let slot=0;slot<4;slot++)if(!actors.some(member=>slots.get(member.id)===slot)){
         const empty=element("button","squad-empty","");empty.type="button";empty.disabled=true;
-        empty.dataset.squadEmpty=String(slot);empty.style.gridColumn=String(slot%3+1);empty.style.gridRow=slot>=3?"2":"1";
+        empty.dataset.squadEmpty=String(slot);empty.style.gridColumn=String(slot>=3 ? 2 : slot+1);empty.style.gridRow=String(slot>=3?levels+1:1);
         empty.setAttribute("aria-label",I18n.text("空位")+" "+(slot+1));empty.title=I18n.text("空位");
         const image=document.createElement("img");image.alt="";
         image.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="13" r="7" fill="#667380"/><path d="M7 36v-5a13 13 0 0 1 26 0v5" fill="#667380"/></svg>');
@@ -559,6 +564,7 @@ const BattleHUD = (() => {
           I18n.text(AttackControls.combatModeLabel()),
         );
         fight.id = "squadCombatMode";
+        fight.style.gridRow=String(levels+1);
         fight.disabled =
           isBusy() || !AttackControls.editable(unit) || (Net.active && !Net.canAct());
         fight.onclick = () => AttackControls.cycleCombatMode();

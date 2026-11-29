@@ -386,6 +386,7 @@ const SpriteRenderer = (() => {
     c.fillRect(0, 0, canvas.width, canvas.height);
     c.globalCompositeOperation = "destination-out";
     stamp(2, 2);
+    if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(canvas);
     outlineCache.set(key, canvas);
     outlinePixels += canvas.width * canvas.height;
     while (outlineCache.size > 128 || outlinePixels > 4 * 1024 * 1024) {
@@ -573,6 +574,7 @@ const SpriteRenderer = (() => {
         height,
         pixels: canvas.width * canvas.height,
       };
+      if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(canvas);
       shadowCache.set(key, entry);
       shadowPixels += entry.pixels;
       while (shadowCache.size > 256 || shadowPixels > 8 * 1024 * 1024) {
@@ -860,6 +862,7 @@ const SpriteRenderer = (() => {
               phaseShiftActive,
             );
             if (idleUpdateKeys[idleUpdateCursor] === key) idleUpdateCursor++;
+            if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(entry.canvas);
             entry.bucket = entry.desiredBucket = bucket;
             entry.seenFrame = entry.bakedFrame = idleFrame;
             idleBakeSpent += performance.now() - started;

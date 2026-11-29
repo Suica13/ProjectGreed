@@ -299,82 +299,83 @@ const UnitPreview = (() => {
     previewAngle = 180,
     framing = "map",
   ) {
-    const ctx = canvas.getContext("2d"),
-      model = UnitModels[modelId];
-    const required = [modelId];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    canvas.setAttribute("aria-label", model.name);
-    if (!assetsReady) return;
-    canvas.dataset.previewModel = modelId;
-    canvas.dataset.previewAngle = String(previewAngle);
-    canvas.dataset.previewFraming = framing;
-    if (!SpriteRenderer.modelsReady(required)) {
-      SpriteRenderer.ensureModels(required)
-        .then(() => {
-          if (
-            canvas.dataset.previewModel === modelId &&
-            canvas.dataset.previewAngle === String(previewAngle) &&
-            canvas.dataset.previewFraming === framing
-          )
-            renderPreview(modelId, canvas, previewAngle, framing);
-        })
-        .catch((error) => note(error.message));
-      return;
-    }
-    if (typeof document !== "undefined" && !canvas.classList.contains("warehouse-sprite") && framing !== "card") {
-      const frameKey = [modelId, previewAngle, canvas.width, canvas.height].join(":");
-      if (canvas.dataset.previewFitKey !== frameKey) {
-        canvas.dataset.previewFitKey = frameKey;
-        fitModels([modelId], canvas.width, canvas.height, true, previewAngle).catch((error) =>
-          note(error.message),
-        );
+    return SceneGraphics.preview(canvas, (ctx) => {
+      const model = UnitModels[modelId];
+      const required = [modelId];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.setAttribute("aria-label", model.name);
+      if (!assetsReady) return;
+      canvas.dataset.previewModel = modelId;
+      canvas.dataset.previewAngle = String(previewAngle);
+      canvas.dataset.previewFraming = framing;
+      if (!SpriteRenderer.modelsReady(required)) {
+        SpriteRenderer.ensureModels(required)
+          .then(() => {
+            if (
+              canvas.dataset.previewModel === modelId &&
+              canvas.dataset.previewAngle === String(previewAngle) &&
+              canvas.dataset.previewFraming === framing
+            )
+              renderPreview(modelId, canvas, previewAngle, framing);
+          })
+          .catch((error) => note(error.message));
+        return;
       }
-    }
-    const held = model.weapons[0]?.id;
-    {
-      // Each scene is a fixed-size view of map cells, rather than a camera
-      // fitted to a particular model's image. All chassis, ships and weapon
-      // kits retain their map ratios at the same displayed camera percentage.
-      const cells = 1;
-      const scale =
-        ((Math.min(canvas.width, canvas.height) - 48) / (cellPixels() * cells)) *
-        ART.presentation.unitMapScale *
-        (model.presentation?.mapScale ?? 1) *
-        (framing === "card" ? Number(canvas.dataset.cardZoom || 1) : zoom(category(model)));
-      canvas.dataset.previewScale = String(scale);
-      canvas.dataset.previewCells = String(cells);
-      if (typeof document !== "undefined") queueMicrotask(() => controls(canvas));
-      SpriteRenderer.draw(
-        ctx,
-        modelId,
-        canvas.width / 2,
-        canvas.height / 2,
-        scale,
-        previewAngle,
-        model.presentation?.idle,
-        0,
-        held,
-        false,
-        true,
-        false,
-        canvas.previewParts || {},
-        previewAngle,
-        false,
-        true,
-        "ground",
-        null,
-        null,
-        false,
-        null,
-        false,
-        false,
-        [],
-        0,
-        true,
-        canvas.dataset.previewParked === "true",
-      );
-      return;
-    }
+      if (typeof document !== "undefined" && !canvas.classList.contains("warehouse-sprite") && framing !== "card") {
+        const frameKey = [modelId, previewAngle, canvas.width, canvas.height].join(":");
+        if (canvas.dataset.previewFitKey !== frameKey) {
+          canvas.dataset.previewFitKey = frameKey;
+          fitModels([modelId], canvas.width, canvas.height, true, previewAngle).catch((error) =>
+            note(error.message),
+          );
+        }
+      }
+      const held = model.weapons[0]?.id;
+      {
+        // Each scene is a fixed-size view of map cells, rather than a camera
+        // fitted to a particular model's image. All chassis, ships and weapon
+        // kits retain their map ratios at the same displayed camera percentage.
+        const cells = 1;
+        const scale =
+          ((Math.min(canvas.width, canvas.height) - 48) / (cellPixels() * cells)) *
+          ART.presentation.unitMapScale *
+          (model.presentation?.mapScale ?? 1) *
+          (framing === "card" ? Number(canvas.dataset.cardZoom || 1) : zoom(category(model)));
+        canvas.dataset.previewScale = String(scale);
+        canvas.dataset.previewCells = String(cells);
+        if (typeof document !== "undefined") queueMicrotask(() => controls(canvas));
+        SpriteRenderer.draw(
+          ctx,
+          modelId,
+          canvas.width / 2,
+          canvas.height / 2,
+          scale,
+          previewAngle,
+          model.presentation?.idle,
+          0,
+          held,
+          false,
+          true,
+          false,
+          canvas.previewParts || {},
+          previewAngle,
+          false,
+          true,
+          "ground",
+          null,
+          null,
+          false,
+          null,
+          false,
+          false,
+          [],
+          0,
+          true,
+          canvas.dataset.previewParked === "true",
+        );
+        return;
+      }
+    });
   }
   function environmentLabel(environment, value) {
     const label = I18n.text(environment === "ground" ? "地面" : "宇宙");

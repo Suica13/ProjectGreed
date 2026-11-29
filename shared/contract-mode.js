@@ -23,6 +23,10 @@ const ContractMode = (() => {
     { id: "snow", name: "雪地", mapId: "glacier_gates_3v3" },
     { id: "desert", name: "沙漠", mapId: "open_dunes_1v1" },
     { id: "urban", name: "城市", mapId: "crossroads_2v2" },
+    { id: "port", name: "港口", mapId: "great_plains_5v5" },
+    { id: "mountain", name: "山地", mapId: "great_plains_5v5" },
+    { id: "canyon", name: "峡谷", mapId: "open_dunes_1v1" },
+    { id: "rainforest", name: "多河道热带雨林", mapId: "great_plains_5v5" },
   ];
   const difficulties = costs.map((costLimit, index) => ({
     id: index + 1,
@@ -31,7 +35,7 @@ const ContractMode = (() => {
     fleetLimit: 5,
     initialEnemyCount: [9, 12, 18, 24, 30, 30, 30, 30, 30, 30][index],
     patrolLimit: Math.floor([9, 12, 18, 24, 30, 30, 30, 30, 30, 30][index] * 1.5),
-    events: Math.min(5, index + 1),
+    events: index >= 7 ? 8 : Math.min(5, index + 1),
     width: 60 + Math.floor(Math.min(4,index) * 8.5),
     height: 38 + Math.floor(Math.min(4,index) * 10.75),
   }));
@@ -107,14 +111,14 @@ const ContractMode = (() => {
     // Round only the final budget, so rounding does not compound between eras.
     const scale = forces.unified0079(era) ? 1 : era.startsWith('UC_0087') ? 1.875 : stage > 0 ? 1.5 * 1.25 ** (stage - 1) : 1;
     const relativePressure = forces.eraPressure(era, result.id);
-    const initialEnemyCount = Math.round(result.initialEnemyCount * relativePressure);
-    return { ...result, relativePressure, initialEnemyCount,
+    const initialEnemyCount = Math.round(result.initialEnemyCount * relativePressure * 1.25);
+    return { ...result, baseEnemyCount:result.initialEnemyCount, relativePressure, initialEnemyCount,
       patrolLimit: Math.floor(initialEnemyCount * 1.5),
       costLimit: Math.round(costs[result.id - 1] * scale / 500) * 500 * playerCostMultiplier };
   }
   function scenarioConfig(settings, generation = false) {
     const d = config(settings.sweepDifficulty, settings.sweepEra);
-    const result = noAllies(settings) ? {...d, events:d.events + 1,
+    const result = noAllies(settings) ? {...d, events:Math.min(8,d.events + 1),
       width:Math.ceil(d.width * 1.1), height:Math.ceil(d.height * 1.1)} : d;
     return generation ? result : {...result,width:Math.ceil(result.width/2),height:Math.ceil(result.height/2)};
   }
@@ -285,6 +289,31 @@ const ContractMode = (() => {
         else if (x % 12 >= 5 && x % 12 <= 9 && y % 12 >= 5 && y % 12 <= 9)
           map.tiles[y][x] = "rubble";
       }
+    // Coherent terrain features are carved before deployment/objective corridors.
+    // The same seeded layout is regenerated on clients and remains navigable by ships.
+    if (["port", "mountain", "canyon", "rainforest"].includes(biome)) {
+      for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+        if (biome === "port") {
+          const shore = w*.58 + Math.sin(y*.12)*3;
+          map.tiles[y][x] = x > shore ? "water" : x%16>5 && y%14>5 ? "rubble" : "plain";
+          if (y%18<5 && x>w*.4 && x<w*.85) map.tiles[y][x]="plain"; // piers
+        } else if (biome === "mountain") {
+          const ridge=Math.sin(x*.22+Math.sin(y*.1)*1.5)+Math.cos(y*.19);
+          map.tiles[y][x]=ridge>1.2?"rock":ridge>.1?"highland":ridge<-.8?"forest":"plain";
+        } else if (biome === "canyon") {
+          const gorge=Math.abs(x-w*.5-Math.sin(y*.09)*w*.18);
+          map.tiles[y][x]=gorge<5?"plain":gorge<9?"rock":"highland";
+          if (Math.abs(y-h*.48-Math.sin(x*.13)*4)<3) map.tiles[y][x]="plain";
+        } else {
+          map.tiles[y][x]=rng()<.85?"forest":"plain";
+          for(let river=1;river<=3;river++) {
+            const course=w*river/4+Math.sin(y*.13+river*1.7)*4;
+            if(Math.abs(x-course)<2)map.tiles[y][x]="water";
+          }
+          if(Math.abs(y-h*.55-Math.sin(x*.11)*5)<1.5)map.tiles[y][x]="water";
+        }
+      }
+    }
     for (let attempt = 0; locations.length < d.events && attempt < 2000; attempt++) {
       const point = { x: 10 + Math.floor(rng() * (w - 20)), y: 9 + Math.floor(rng() * (h - 18)) };
       if (
@@ -618,7 +647,7 @@ const ContractMode = (() => {
     const ordinaryCosts=costs.filter((cost,index)=>!maIds.has(ids[index]));
     const referenceCosts=ordinaryCosts.length?ordinaryCosts:costs;
     const minimum=Math.min(...referenceCosts), span=Math.max(1,Math.max(...referenceCosts)-minimum);
-    const weights=costs.map(cost=>1+Math.max(0,Math.min(1,(cost-minimum)/span))*(config(room.settings.sweepDifficulty).id+1));
+    let weights=costs.map(cost=>1+Math.max(0,Math.min(1,(cost-minimum)/span))*(config(room.settings.sweepDifficulty).id+1));
     const maWeight=weights.reduce((sum,weight,index)=>sum+(maIds.has(ids[index])?weight:0),0);
     const ordinaryWeight=weights.reduce((sum,weight,index)=>sum+(maIds.has(ids[index])?0:weight),0);
     if (maWeight && ordinaryWeight) {
@@ -627,6 +656,7 @@ const ContractMode = (() => {
       const scale=Math.min(.25,ordinaryWeight/(9*maWeight));
       for (let index=0;index<weights.length;index++) if(maIds.has(ids[index])) weights[index]*=scale;
     }
+    weights=forces.qualityWeights(costs,weights,room.settings.friendlyForces?1:.75);
     let roll=rng()*weights.reduce((sum,weight)=>sum+weight,0);
     const id=ids.find((id,index)=>(roll-=weights[index])<0)||ids[ids.length-1],kits=eligible.filter(model=>model.prefabId===id);
     return kits[Math.floor(rng()*kits.length)];
@@ -656,7 +686,7 @@ const ContractMode = (() => {
     const state = room.game.contract;
     const before = state.enemyBaseCount || 0;
     state.enemyBaseCount = before + count;
-    const multiplier = forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
+    const multiplier = 1.25 * forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
       (1 + 0.25 * Math.max(0, state.players - 1));
     return Math.round(state.enemyBaseCount * multiplier) - Math.round(before * multiplier);
   }
@@ -666,7 +696,7 @@ const ContractMode = (() => {
     if (!available) return 0;
     const before = state.reinforcementBaseCount || 0;
     state.reinforcementBaseCount = before + count;
-    const multiplier = forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * 0.75 * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
+    const multiplier = 1.25 * forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * 0.75 * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
       (1 + 0.25 * Math.max(0, state.players - 1));
     return Math.min(available, Math.round((before + count) * multiplier) - Math.round(before * multiplier));
   }
@@ -674,8 +704,8 @@ const ContractMode = (() => {
     const state = room.game.contract;
     const scale = (1 + .25 * Math.max(0, state.players - 1)) * (state.noAllies ? 1.25 : 1);
     const d = config(room.settings.sweepDifficulty, room.settings.sweepEra);
-    const baseline = Math.round(d.initialEnemyCount / d.relativePressure * scale / 3) * 3;
-    return Math.round(baseline * d.relativePressure);
+    const baseline = Math.round(d.baseEnemyCount * scale / 3) * 3;
+    return Math.round(baseline * d.relativePressure * 1.25);
   }
   function reinforcementSlots(room, objectiveId = null) {
     // Event garrisons, scripted targets and event reinforcements have separate budgets.
@@ -930,7 +960,7 @@ const ContractMode = (() => {
     const total = reinforcement ? reinforcementCount(room, count, objectiveId) : scaledCount(room, count);
     let squadModel;
     for (let i = 0; i < total; i++) {
-      if (i % 3 === 0) squadModel = pick(room, G, rng);
+      if (i % 4 === 0) squadModel = pick(room, G, rng);
       const u = spawn(room, G, squadModel, point, elite, reinforcement);
       if (u) ids.push(u.id);
     }
@@ -973,7 +1003,7 @@ const ContractMode = (() => {
     const slots = reinforcement ? reinforcementSlots(room, objectiveId) : (brain(room.game).fillSlots ?? Infinity);
     if (!slots) return [];
     const rng = random(state.seed + ++state.wave * 1979);
-    if (brain(room.game).fillSlots != null && slots < 3) {
+    if (brain(room.game).fillSlots != null && slots < 4) {
       const ids = [], model = pick(room,G,rng);
       for(let i=0;i<slots;i++){const unit=spawn(room,G,model,point,elite,false);if(unit)ids.push(unit.id);}
       groupSquads(room,G,ids,point,role,objectiveId);
@@ -1009,7 +1039,7 @@ const ContractMode = (() => {
     for (const id of ids) {
       const unit = game.units.find(u => u.id === id);
       if (!unit) continue;
-      const squad = squads.find(members => members.length < 3 &&
+      const squad = squads.find(members => members.length < 4 &&
         G.squadJoinTarget(game, unit, members[0].x, members[0].y, [unit]) === members[0]);
       if (squad) {
         const target = squad[0];
@@ -1060,11 +1090,11 @@ const ContractMode = (() => {
     const game = room.game,
       b = brain(game);
     const before = game.units.length;
-    if(airborne && !transport){queueAirborne(room,objective.id,Array.from({length:squads},()=>({count:3})));return 0;}
+    if(airborne && !transport){queueAirborne(room,objective.id,Array.from({length:squads},()=>({count:4})));return 0;}
     for (let i = 0; i < squads; i++) {
       const point = airborne ? { x: objective.x + 5, y: objective.y + (i - 1) * 3 } : edge(room);
       if (!transport) {
-        const ids = patrol(room, G, point, 3, false, "pursuit", objective.id, true);
+        const ids = patrol(room, G, point, 4, false, "pursuit", objective.id, true);
         for (const force of b.groups.filter(force => force.ids.some(id => ids.includes(id))))
           force.goal = { x: objective.x, y: objective.y };
         if (airborne)
@@ -1157,7 +1187,7 @@ const ContractMode = (() => {
       const point = edge(room), hangars = model.hangars || [];
       const capacity = hangars.reduce((sum,h)=>sum+h.capacity,0);
       const allows = m => !!m.transport?.loadTags?.length && hangars.some(h=>G.hangarAllowsModel(h,m));
-      const formations = forces.selectCount(room, forces.draw(room.settings,G,rng,forces.budget(room,amount,true),slots-1,allows,capacity), true);
+      const formations = forces.selectCount(room, forces.draw(room.settings,G,rng,forces.budget(room,amount,true),slots-1,allows,capacity), true, 1);
       if (!formations.length) continue;
       const carrier = spawn(room,G,model,point,false,true);
       if (!carrier) continue;
@@ -1253,7 +1283,7 @@ const ContractMode = (() => {
   function friendlyGarrison(room, G, objective) {
     const state = room.game.contract, difficulty = config(room.settings.sweepDifficulty).id;
     const faction = alliedFaction(G, room.settings);
-    const friendlyRoom = {settings:{...room.settings,sweepFaction:faction || room.settings.sweepFaction}};
+    const friendlyRoom = {settings:{...room.settings,friendlyForces:true,sweepFaction:faction || room.settings.sweepFaction}};
     const candidates = pool(friendlyRoom, G).filter(m => m.unitTags?.includes("MS"));
     const rng = random(state.seed + state.serial * 31);
     const add = (model, point, facility) => {
@@ -1482,7 +1512,7 @@ const ContractMode = (() => {
         point,
       );
     }
-    for (let i = 0; i < 1 + Math.floor((Math.min(5,d.id) - 1) / 3); i++) patrol(room, G, edge(room, true), 3);
+    for (let i = 0; i < 1 + Math.floor((Math.min(5,d.id) - 1) / 3); i++) patrol(room, G, edge(room, true), 4);
     normalizeInitialEnemies(room, G);
     // Other initial patrols/garrisons must not accidentally spawn in a friendly
     // defense area either. Keep their units and relocate only overlapping ones.

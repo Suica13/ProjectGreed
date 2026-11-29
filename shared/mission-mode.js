@@ -404,6 +404,8 @@ const MissionMode = (() => {
     for (const key of ids) {
       if (staged.units.some((u) => u.missionActor === key)) continue;
       const a = m.actors.find((a) => a.id === key);
+      const squadIndex = a.squad ? m.actors.filter(actor => actor.squad === a.squad).findIndex(actor => actor.id === a.id) : 0;
+      const squadSuffix = squadIndex >= 4 ? "-part-" + Math.floor(squadIndex / 4) : "";
       const host = commander(room),
         owner = a.team === 1 ? 1 : a.autonomous ? room.missionAllySeat : host.seat;
       let kitId = a.kitId;
@@ -441,9 +443,8 @@ const MissionMode = (() => {
           : {}),
         ...(a.squad
           ? {
-              squadId: "mission-squad-" + a.squad,
-              squadSlot: staged.units.filter((u) => u.squadId === "mission-squad-" + a.squad)
-                .length,
+              squadId: "mission-squad-" + a.squad + squadSuffix,
+              squadSlot: squadIndex % 4,
             }
           : {}),
       });
@@ -458,9 +459,8 @@ const MissionMode = (() => {
       if (a.squad) {
         const members = [...staged.units.filter((other) => other.squadId === u.squadId), u];
         if (
-          members.length > 6 ||
-          !members.every(G.squadEligible) ||
-          members.reduce((sum, u) => sum + G.squadCapacity(u, staged), 0) > 6
+          !G.squadFits(members, staged) ||
+          !members.every(G.squadEligible)
         )
           throw Error("任务小队超过容量或单位不能编队：" + a.squad);
       }

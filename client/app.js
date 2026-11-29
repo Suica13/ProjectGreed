@@ -1503,6 +1503,7 @@ const authoredTerrainBase = {tiles: null, mapId: null, canvas: null};
 // hangar navigation within a live match deliberately keep the current resources.
 function resetMapPresentation(keepKeys = []) {
   SpriteRenderer.releaseBattleResources(keepKeys);
+  SceneGraphics.releaseBattleResources();
   TileMapRenderer.reset();
   BattlefieldWeather.reset();
   EnvironmentVisuals.reset();
@@ -1529,6 +1530,7 @@ function drawCachedMapTerrain(target, w, h, dpr, tile, ox, oy, immersive, deploy
         context.fillStyle = Rules.terrainStyle(game.mapId, game.tiles[y][x]).color;
         context.fillRect(x, y, 1, 1);
       }
+      SceneGraphics.cacheSource(canvas);
       base.tiles = game.tiles; base.mapId = game.mapId;
     }
     target.save(); target.imageSmoothingEnabled = false;
@@ -1688,6 +1690,7 @@ function drawCachedMapTerrain(target, w, h, dpr, tile, ox, oy, immersive, deploy
         }
       }
 
+    SceneGraphics.cacheSource(canvas);
     cache.viewKey = viewKey;
   }
   target.drawImage(cache.canvas, 0, 0, w, h);
@@ -1713,6 +1716,7 @@ function drawMap(now) {
       return drawMapFrame(now);
     } finally {
       SpriteRenderer.endFrame?.();
+      SceneGraphics.end(byId("map"));
     }
   });
 }
@@ -1754,7 +1758,7 @@ function drawMapFrame(now) {
     c.width = Math.round(box.width * dpr);
     c.height = Math.round(box.height * dpr);
   }
-  let ctx = c.getContext("2d");
+  let ctx = SceneGraphics.begin(c);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const w = box.width,
     h = box.height,
@@ -1886,16 +1890,19 @@ function drawMapFrame(now) {
     // Authored art can be opaque, so tactical guides belong above the image layers.
     ctx.strokeStyle = "#49616b66";
     ctx.lineWidth = 0.7;
-    ctx.beginPath();
+    // Independent segments use GPU geometry instead of rasterizing a viewport-sized path.
     for (let x = firstX; x <= lastX; x++) {
+      ctx.beginPath();
       ctx.moveTo(ox + x * tile, oy + firstY * tile);
       ctx.lineTo(ox + x * tile, oy + lastY * tile);
+      ctx.stroke();
     }
     for (let y = firstY; y <= lastY; y++) {
+      ctx.beginPath();
       ctx.moveTo(ox + firstX * tile, oy + y * tile);
       ctx.lineTo(ox + lastX * tile, oy + y * tile);
+      ctx.stroke();
     }
-    ctx.stroke();
     if (phase === "deployment" && Deployment.team() !== null) {
       ctx.fillStyle = "#5ee4b344";
       for (const key of deploymentArea) {

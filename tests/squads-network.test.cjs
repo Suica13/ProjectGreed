@@ -5,7 +5,7 @@ const G = require("../shared/rules.js");
 const { createRoomEngine } = require("../shared/room-engine.js");
 
 for (const initialHp of [100000])
-  test(`real WebSocket squad commands are atomic, deduplicated and wait for all playback (HP ${initialHp})`, async (t) => {
+  test(`real WebSocket squad commands are atomic, deduplicated and wait only for participant playback (HP ${initialHp})`, async (t) => {
     let sequence = 0;
     const frames = [];
     const wire = new WebSocketServer({ host: "127.0.0.1", port: 0 });
@@ -102,8 +102,8 @@ for (const initialHp of [100000])
       characterFaction: "PMC",
     });
     const [a, b] = room.game.units;
-    const left = [a, ...[1, 2].map((i) => ({ ...structuredClone(a), id: "left-" + i }))];
-    const right = [b, ...[1, 2].map((i) => ({ ...structuredClone(b), id: "right-" + i }))];
+    const left = [a, ...[1, 2, 3].map((i) => ({ ...structuredClone(a), id: "left-" + i }))];
+    const right = [b, ...[1, 2, 3].map((i) => ({ ...structuredClone(b), id: "right-" + i }))];
     for (const [units, squadId] of [
       [left, "left"],
       [right, "right"],
@@ -112,7 +112,7 @@ for (const initialHp of [100000])
     room.game.units.push(...left.slice(1), ...right.slice(1));
     // Adjacent squad embark is one authoritative, replay-safe action.
     const previousUnits = room.game.units;
-    const boarding = left.map((u) => ({ ...structuredClone(u), x: 5, y: 10 }));
+    const boarding = left.slice(0,3).map((u) => ({ ...structuredClone(u), x: 5, y: 10 }));
     const carrier = { ...structuredClone(a), id: "network-carrier", x: 6, y: 10,
       model: Object.keys(G.models).find((id) => id.startsWith("PegasusClass__")) };
     delete carrier.squadId; delete carrier.squadSlot;
@@ -163,7 +163,7 @@ for (const initialHp of [100000])
     assert.ok(left.every((unit) => !unit.acted));
     await act(host, "attack", { unitId: a.id, targetId: b.id });
     assert.equal(a.actionPoints, 0);
-    assert.equal(room.plans.length, 3);
+    assert.equal(room.plans.length, 4);
     const canonical = G.automaticQueue(room.game, a, b).map((w) => w.id);
     assert.deepEqual(room.plans[0].weapons, canonical);
     const secondAttack = left.map((u, i) => ({ ...structuredClone(u), id: "second-group-" + i,
@@ -201,8 +201,7 @@ for (const initialHp of [100000])
     await act(host, "playback_ready", { batchId });
     assert.equal(room.phase, "playback");
     await act(first, "playback_ready", { batchId });
-    assert.equal(room.phase, "playback");
-    await act(second, "playback_ready", { batchId });
+    // Spectators cannot hold up completion after both participants finish.
     assert.notEqual(room.phase, "playback");
     if (initialHp > 1) assert.equal(room.game.team, 1);
     else assert.equal(room.game.winner, 0);

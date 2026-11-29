@@ -287,6 +287,7 @@ const BattlefieldWeather = (() => {
         const surfaceContext = canvas.getContext("2d");
         surfaceContext.clearRect(0, 0, canvas.width, canvas.height);
         paint(surfaceContext, 0, 0, map.width, map.height, 1, 0, 0, 0);
+        if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(canvas);
         coverRaster.key = cacheKey;
         coverRaster.tiles = map.tiles;
       }

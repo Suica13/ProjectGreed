@@ -92,7 +92,7 @@ test("both runtime force pools exactly match the six-level Markdown source", () 
       assert(formations.length);
       for (const f of formations) {
         assert(f.budget > 0);
-        assert.equal(f.units.length % 3, 0);
+        assert.equal(f.units.length % 4, 0);
         assert(f.kits.every((kits) => kits.length));
       }
       assert.equal(profile.garrisons.command,
@@ -120,7 +120,7 @@ test("budget draws keep whole formations, caps, availability, and rarity separat
     const drawn = F.draw(settings, G, rng, 350, 9);
     assert(drawn.reduce((s, f) => s + f.budget, 0) <= 350);
     assert(drawn.reduce((s, f) => s + f.models.length, 0) <= 9);
-    assert(drawn.every((f) => f.models.length % 3 === 0));
+    assert(drawn.every((f) => f.models.length % 4 === 0));
   }
   assert.deepEqual(F.draw(settings, G, rng, 1000, 2), []);
   assert.deepEqual(F.draw(settings, G, rng, 50, 9), []);
@@ -142,17 +142,17 @@ test("budget draws keep whole formations, caps, availability, and rarity separat
 test("explicit budgets scale by player count once, replacing generic head-count adjustments", () => {
   for (let players = 1; players <= 5; players++) {
     const room = { settings: {sweepDifficulty:1}, game: { contract: { players } } };
-    assert.equal(F.budget(room, 100), 100 + 25 * (players - 1));
-    assert.equal(F.budget(room, 100, true), 100 + 25 * (players - 1));
+    assert.equal(F.budget(room, 100), Math.round((100 + 25 * (players - 1))*1.25/25)*25);
+    assert.equal(F.budget(room, 100, true), Math.round((100 + 25 * (players - 1))*1.25/25)*25);
   }
 });
 
 for (const faction of ["EFSF", "ZEON"])
-  test(`N1 ${faction} starts with at most nine ordinary enemies across sampled maps`, t => {
+  test(`N1 ${faction} starts with at most eleven ordinary enemies across sampled maps`, t => {
     for (let sample=0;sample<8;sample++) {
       const f=fixture(t,{faction,difficulty:1,seed:1936384585+sample*1979});
       const enemies=f.room.game.units.filter(unit=>unit.team===1&&!unit.facility);
-      assert(enemies.length>0&&enemies.length<=9);
+      assert(enemies.length>0&&enemies.length<=11);
       assert(enemies.every(unit=>!unit.pilot.genericGrade));
     }
   });
@@ -210,9 +210,9 @@ for (const faction of ["EFSF", "ZEON"])
       }
       const added = g.units.slice(before);
       assert(added.length >= 3);
-      assert.equal(added.length % 3, 0);
+      assert.equal(added.length % 4, 0);
       assert(added.every((u) => u.contractReinforcement && allowed.has(G.modelOf(u).prefabId)));
-      assert(added.every((u) => G.squadMembers(g, u).length <= 3));
+      assert(added.every((u) => G.squadMembers(g, u).length <= 4));
       checkPilots(added, difficulty);
     });
 for (const faction of ["EFSF", "ZEON"])
@@ -238,7 +238,7 @@ for (const faction of ["EFSF", "ZEON"])
     for (const ship of ships) {
       const cargo = added.filter((u) => u.embarked?.carrierId === ship.id);
       assert(cargo.length >= 3);
-      assert.equal(cargo.length % 3, 0);
+      assert.equal(cargo.length % 4, 0);
     }
     assert(added.length <= C.config(6).patrolLimit);
     checkPilots(added, 6);
@@ -262,19 +262,28 @@ test("five-player configured waves keep complete formations below the shared liv
   }
   let alive = g.units.filter((u) => u.contractReinforcement && u.hp > 0);
   assert(alive.length > 0);
-  assert(alive.length <= 108);
-  assert.equal(alive.length % 3, 0);
+  assert(alive.length <= Math.floor(Math.round(30*2*1.1*1.25)*1.5));
+  assert.equal(alive.length % 4, 0);
   const count = g.units.length;
   for (let i = 0; i < 8; i++) {
     g.round += 2;
     C.poll(f.room, G);
   }
   assert.equal(g.units.length, count);
-  for (const u of alive.slice(0, 3)) u.hp = 0;
+  for (const u of alive.slice(0, 4)) u.hp = 0;
   for (let i = 0; i < 4; i++) {
     g.round += 2;
     C.poll(f.room, G);
   }
   assert(g.units.length > count);
-  assert(g.units.filter((u) => u.contractReinforcement && u.hp > 0).length <= 108);
+  assert(g.units.filter((u) => u.contractReinforcement && u.hp > 0).length <= Math.floor(Math.round(30*2*1.1*1.25)*1.5));
+});
+
+
+test('N1 space minimum event budgets still produce a complete four-unit wave',()=>{
+ for(const faction of ['EFSF','ZEON']) {
+  const settings={sweepEra:'UC_0079_T1',sweepEnvironment:'space',sweepFaction:faction,sweepDifficulty:1};
+  const wave=F.draw(settings,G,()=>.1,75,4);
+  assert.equal(wave.length,1);assert.equal(wave[0].models.length,4);
+ }
 });

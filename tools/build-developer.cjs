@@ -37,6 +37,7 @@ function buildDeveloper(root) {
       "shared/unit-parts.js",
       "shared/catalog-editor-schema.js",
       "client/weapon-info.js",
+      "client/scene-graphics.js",
       "client/renderer.js",
       "client/skill-controls.js",
       "client/unit-catalog.js",

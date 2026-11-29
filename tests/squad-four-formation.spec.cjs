@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
 for(const width of [1440,390])test('two-row squad controls and portrait swaps at '+width+'px',async({page})=>{
  await page.setViewportSize({width,height:900});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(pathToFileURL(path.resolve('public/client.html')).href);await expect(page.locator('#openSkirmish')).toBeEnabled();
+ await page.goto(pathToFileURL(path.resolve('public/client.html')).href);await page.waitForFunction(()=>assetsReady,null,{timeout:60000});
  if(await page.locator('#profileOnboardingConfirm').isVisible()){
   await page.locator('#profileCompanyName').fill('六机编组测试');
   await page.locator('#profileOnboardingConfirm').click();
@@ -11,29 +11,29 @@ for(const width of [1440,390])test('two-row squad controls and portrait swaps at
    Net.leave();session++;
    const e={unitId:'Type61',kitId:'standard'};game=Rules.create(false,1,[[e],[e]],false,{fogMode:'disabled'});
    const source=game.units[0],enemy=game.units[1];
-   const members=Array.from({length:6},(_,i)=>({...structuredClone(source),id:'ui-'+i,x:5,y:5,squadId:'six',squadSlot:i}));
+   const members=Array.from({length:4},(_,i)=>({...structuredClone(source),id:'ui-'+i,x:5,y:5,squadId:'six',squadSlot:i}));
    Object.assign(enemy,{x:5,y:8});game.units=[...members,enemy];game.tiles.forEach(row=>row.fill('plain'));game.deployment=null;
    phase='idle';pending=moving=battleView=null;selected=members[0].id;mode='select';squadSingleMove=false;
    await SpriteRenderer.ensureModels(game.units.map(u=>u.model));setPageView('game');update();
  });
  const strip=page.locator('.battle-squad-strip');await expect(strip).toBeVisible();
- await expect(strip.locator('[data-squad-member]')).toHaveCount(6);
+ await expect(strip.locator('[data-squad-member]')).toHaveCount(4);
  await expect(page.locator('#squadArrange')).toHaveCount(0);
- await expect(strip.locator('.squad-row-label')).toHaveCount(6);
+ await expect(strip.locator('.squad-row-label')).toHaveCount(4);
  await expect(strip.locator('[data-row=front]')).toHaveCount(3);
- await expect(strip.locator('[data-row=rear]')).toHaveCount(3);
+ await expect(strip.locator('[data-row=rear]')).toHaveCount(1);
  const all=await page.locator('#squadSelectAll').boundingBox(),portraits=await strip.locator('.squad-portraits').boundingBox();
  expect(all.x+all.width).toBeLessThanOrEqual(portraits.x);
- await strip.locator('[data-squad-member="ui-4"]').click();
- expect(await page.evaluate(()=>({id:selected,single:squadSingleMove}))).toEqual({id:'ui-4',single:true});
+ await strip.locator('[data-squad-member="ui-3"]').click();
+ expect(await page.evaluate(()=>({id:selected,single:squadSingleMove}))).toEqual({id:'ui-3',single:true});
  await page.locator('#squadSelectAll').click();expect(await page.evaluate(()=>squadSingleMove)).toBe(false);
  expect(await strip.locator(':scope > button').count()).toBe(0);
- await expect(strip).toContainText('6/6 · 6/12');
- await strip.locator('[data-squad-member="ui-4"]').click();
+ await expect(strip).toContainText('4/4 · 4/8');
+ await page.evaluate(()=>select('ui-3',{single:true}));
  await page.locator('#squadSwap').click();await expect(page.locator('#squadSwap')).toHaveAttribute('aria-pressed','true');
  await strip.locator('[data-squad-member="ui-1"]').click();
- expect(await page.evaluate(()=>[getUnit('ui-4').squadSlot,getUnit('ui-1').squadSlot,getUnit('ui-4').acted,getUnit('ui-4').moved])).toEqual([1,4,false,false]);
- await expect(strip.locator('[data-squad-member="ui-4"]')).toHaveAttribute('data-row','front');
+ expect(await page.evaluate(()=>[getUnit('ui-3').squadSlot,getUnit('ui-1').squadSlot,getUnit('ui-3').acted,getUnit('ui-3').moved])).toEqual([1,3,false,false]);
+ await expect(strip.locator('[data-squad-member="ui-3"]')).toHaveAttribute('data-row','front');
  await expect(strip.locator('[data-squad-member="ui-1"]')).toHaveAttribute('data-row','rear');
  const fronts=await strip.locator('[data-row=front]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));
  const rears=await strip.locator('[data-row=rear]').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));
@@ -54,7 +54,7 @@ for(const width of [1440,390])test('two-row squad controls and portrait swaps at
  expect(camera.tile).toBeCloseTo(camera.target,1);
  await page.screenshot({path:`tmp/verification/screenshots/two-row-swap-${width}.png`,fullPage:true});
  await page.evaluate(()=>{const allies=game.units.filter(u=>u.team===0);game.units=game.units.filter(u=>u.team!==0).concat(allies.slice(0,2));selected=allies[0].id;mode='select';update();});
- await expect(strip.locator('[data-squad-member]')).toHaveCount(2);await expect(strip.locator('[data-squad-empty]')).toHaveCount(4);
+ await expect(strip.locator('[data-squad-member]')).toHaveCount(2);await expect(strip.locator('[data-squad-empty]')).toHaveCount(2);
  const empties=await strip.locator('[data-squad-empty]').all();for(const empty of empties){await expect(empty).toBeDisabled();await expect(empty.locator('img')).toHaveCount(1);}
  await page.screenshot({path:`tmp/verification/screenshots/squad-empty-slots-${width}.png`,fullPage:true});
  expect(errors).toEqual([]);

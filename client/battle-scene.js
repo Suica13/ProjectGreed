@@ -80,7 +80,7 @@ const BattleScene = (() => {
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
     }
-    const ctx = canvas.getContext("2d");
+    const ctx = SceneGraphics.begin(canvas);
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     ctx.strokeStyle = "#50707d22";
@@ -290,6 +290,7 @@ const BattleScene = (() => {
         );
     }
     // 稳定参考框不随关键帧抖动；专供编辑器选择和缩放。
+    SceneGraphics.end(canvas);
     return actors.map((actor) => ({
       ...actor,
       width: 64 * actor.scale,

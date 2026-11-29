@@ -43,6 +43,7 @@ const TileMapRenderer = (() => {
           ox: -x * chunkCells * resolution, oy: -y * chunkCells * resolution,
           cellWidth: resolution, cellHeight: resolution, width: canvas.width, height: canvas.height,
         });
+        if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(canvas);
         entry = {canvas, cellsWide, cellsHigh}; pixels += canvas.width * canvas.height;
       } else chunks.delete(key);
       chunks.set(key, entry);

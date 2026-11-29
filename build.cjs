@@ -159,6 +159,7 @@ for (const [key, file] of [
   ["WEAPON_SEQUENCE", "shared/weapon-sequence.js"],
   ["WEAPON_CLASSES", "shared/weapon-classes.js"],
   ["MAP_SHADOW_LIGHTING", "client/map-shadow-lighting.js"],
+  ["SCENE_GRAPHICS", "client/scene-graphics.js"],
   ["RENDERER", "client/renderer.js"],
   ["SPRITE_EFFECTS", "client/sprite-effects.js"],
   ["DIALOGUE_RANGE", "shared/dialogue-range.js"],

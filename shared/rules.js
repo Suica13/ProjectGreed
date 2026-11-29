@@ -1451,6 +1451,7 @@ const Tactics = (() => {
   const airborne = (unit) => !!unit.flying || unit.embarked?.exposed === true;
   function environmentOf(g, unit, x = unit.x, y = unit.y) {
     if ((g ? cellEnvironment(g, x, y) : unit.environment) === "space") return "space";
+    if (unit.embarked?.exposed) return "ground";
     const movement = airborne(unit) ? "air" : models[unit.model].movementType;
     if (movement === "air") return "air";
     if (movement === "hover") return "ground";
@@ -1952,11 +1953,12 @@ const Tactics = (() => {
   }
   function formationSlots(g, unit) {
     const actors=squadAttackMembers(g,unit),used=new Set(),result=new Map();
-    for (const actor of actors) {
-      const wanted=Number.isInteger(actor.squadSlot) && actor.squadSlot>=0 && actor.squadSlot<6 ? actor.squadSlot : 0;
-      const slot=!used.has(wanted) ? wanted : [0,1,2,3,4,5].find(value=>!used.has(value));
+    for (const actor of actors.filter(actor=>!actor.embarked?.exposed)) {
+      const wanted=Number.isInteger(actor.squadSlot) && actor.squadSlot>=0 && actor.squadSlot<4 ? actor.squadSlot : 0;
+      const slot=!used.has(wanted) ? wanted : [0,1,2,3].find(value=>!used.has(value));
       if(slot!==undefined){used.add(slot);result.set(actor.id,slot);}
     }
+    for (const actor of actors.filter(actor=>actor.embarked?.exposed)) result.set(actor.id,result.get(actor.embarked.carrierId) ?? 0);
     return result;
   }
   function squadRow(g, unit) {
@@ -1964,44 +1966,28 @@ const Tactics = (() => {
   }
   function squadSize(members, g=null) {
     const ids=new Set(members.map(u=>u.id));
-    return members.length+(g?.units || []).filter(u=>u.hp>0 && u.embarked?.exposed && ids.has(u.embarked.carrierId) && !ids.has(u.id)).length;
+    return members.filter(u=>!u.embarked || !ids.has(u.embarked.carrierId)).length;
   }
   function canSwapSquad(g,first,second=null) {
     if(!first || g.winner!==null || !onMap(first))return false;
     const deploying=g.deployment && !g.deployment.every(Boolean);
     if(deploying ? g.deployment[ownerOf(first)] : !isUnitTurn(g,first))return false;
     const members=squadAttackMembers(g,first);
-    return members.length>1 && members.length<=6 && (!second || (second.id!==first.id && members.some(u=>u.id===second.id))) &&
+    return members.length>1 && squadFits(members,g) && (!second || (second.id!==first.id && members.some(u=>u.id===second.id))) &&
       members.every(u=>!u.acted && !u.plan && !u.pendingMove && u.attackSkillRound!==g.round && controllerOf(g,u)===controllerOf(g,first));
   }
   function swapSquad(g,first,second) {
     if(!canSwapSquad(g,first,second))throw Error("只能交换同一小队内尚未行动、没有待确认操作的单位");
     const slots=formationSlots(g,first),members=squadAttackMembers(g,first);
     for(const member of members)member.squadSlot=slots.get(member.id);
+    const root=u=>u.embarked?.exposed ? g.units.find(c=>c.id===u.embarked.carrierId) || u : u;
+    first=root(first);second=root(second);
     [first.squadSlot,second.squadSlot]=[second.squadSlot,first.squadSlot];
   }
   function squadCapacity(unit, g = null) {
     const model = modelOf(unit);
-    const sfsHangars = new Set(
-      (model.hangars || []).filter((h) => h.kind === "sfs").map((h) => h.id),
-    );
-    const ownPoints=model.tags?.includes("CB") ? 2 : 1;
-    if (!sfsHangars.size) return ownPoints;
-    // Squad points are independent of the SFS hull's ship-hangar footprint.
-    return (
-      ownPoints +
-      (g?.units || [])
-        .filter(
-          (passenger) =>
-            passenger.hp > 0 &&
-            passenger.embarked?.carrierId === unit.id &&
-            sfsHangars.has(passenger.embarked.hangarId),
-        )
-        .reduce(
-          (sum, passenger) => sum + (modelOf(passenger).tags?.includes("CB") ? 2 : 1),
-          0,
-        )
-    );
+    const sfs = (model.hangars || []).filter(h=>h.kind === "sfs");
+    return sfs.length ? sfs.reduce((n,h)=>n+h.capacity,0)*2 : model.tags?.includes("CB") ? 2 : 1;
   }
   function squadAttackMembers(g, unit) {
     const root = unit?.embarked?.exposed
@@ -2022,30 +2008,30 @@ const Tactics = (() => {
     ];
   }
   const squadBonusDefinitions = [
-    {id:"general_support",name:"泛用×3＋支援×3",description:"小队主射击武器额外攻击1轮；在通常轮数结算后追加。"},
-    {id:"raid_general",name:"突击×3＋泛用×3",description:"小队回避率增加5个百分点，最终受到的伤害额外降低5%。"},
-    {id:"raid_support",name:"突击×3＋支援×3",description:"小队最终造成的伤害提高5%。"},
-    {id:"general",name:"泛用×6",description:"小队最终受到的伤害额外降低10%。"},
-    {id:"raid",name:"突击×6",description:"小队移动距离增加1格。"},
-    {id:"support",name:"支援×6",description:"小队射击武器最终命中率增加5个百分点。"},
+    {id:"general_support",name:"泛用×3＋支援×1",description:"小队主射击武器额外攻击1轮；在通常轮数结算后追加。"},
+    {id:"raid_general",name:"突击×3＋泛用×1",description:"小队回避率增加5个百分点，最终受到的伤害额外降低5%。"},
+    {id:"raid_support",name:"突击×3＋支援×1",description:"小队最终造成的伤害提高5%。"},
+    {id:"general",name:"泛用×4",description:"小队最终受到的伤害额外降低10%。"},
+    {id:"raid",name:"突击×4",description:"小队移动距离增加1格。"},
+    {id:"support",name:"支援×4",description:"小队射击武器最终命中率增加5个百分点。"},
   ];
   function squadBonuses(g, unit) {
     const result = {id:null,rounds:0,evasion:0,reduction:0,damage:0,move:0,accuracy:0};
     if (!g || !onMap(unit) || unit.facility || unit.visualOnly) return result;
     const members = squadAttackMembers(g,unit).filter(other=>onMap(other) && !other.facility && !other.visualOnly);
-    if (members.length !== 6) return result;
+    if (members.length !== 4) return result;
     const counts = {general:0,raid:0,support:0};
     for (const member of members) {
       const role = models[member.model]?.combatRole;
       if (!Object.hasOwn(counts,role)) return result;
       counts[role]++;
     }
-    if (counts.general===3 && counts.support===3) Object.assign(result,{id:"general_support",rounds:1});
-    else if (counts.raid===3 && counts.general===3) Object.assign(result,{id:"raid_general",evasion:5,reduction:.05});
-    else if (counts.raid===3 && counts.support===3) Object.assign(result,{id:"raid_support",damage:.05});
-    else if (counts.general===6) Object.assign(result,{id:"general",reduction:.1});
-    else if (counts.raid===6) Object.assign(result,{id:"raid",move:1});
-    else if (counts.support===6) Object.assign(result,{id:"support",accuracy:5});
+    if (counts.general===3 && counts.support===1) Object.assign(result,{id:"general_support",rounds:1});
+    else if (counts.raid===3 && counts.general===1) Object.assign(result,{id:"raid_general",evasion:5,reduction:.05});
+    else if (counts.raid===3 && counts.support===1) Object.assign(result,{id:"raid_support",damage:.05});
+    else if (counts.general===4) Object.assign(result,{id:"general",reduction:.1});
+    else if (counts.raid===4) Object.assign(result,{id:"raid",move:1});
+    else if (counts.support===4) Object.assign(result,{id:"support",accuracy:5});
     return result;
   }
   function squadPrimaryRounds(g,unit,weapon) {
@@ -2055,14 +2041,15 @@ const Tactics = (() => {
     return primary?.id === weapon.id ? 1 : 0;
   }
   function squadFits(members, g = null) {
-    if (squadSize(members,g) > 6) return false;
-    const costs = members.map((u) => squadCapacity(u, g));
-    // Each hull and exposed passenger occupies one of the six unit positions.
-    return costs.reduce((sum, cost) => sum + cost, 0) <= 12;
+    if (squadSize(members,g) > 4) return false;
+    const ids=new Set(members.map(u=>u.id));
+    const costs = members.filter(u=>!u.embarked || !ids.has(u.embarked.carrierId)).map((u) => squadCapacity(u, g));
+    // Riders share their SFS position and capacity allocation.
+    return costs.reduce((sum, cost) => sum + cost, 0) <= 8;
   }
   const squadEvasion = (g, unit) =>
     onMap(unit) && canEvade(unit)
-      ? Math.round((12 * (6 - Math.min(6, squadAttackMembers(g, unit).filter(onMap).length))) / 5)
+      ? Math.round((12 * (4 - Math.min(4, squadAttackMembers(g, unit).filter(onMap).length))) / 3)
       : 0;
   function squadTarget(g, candidates) {
     return candidates.length ? candidates[Math.floor(random(g) * candidates.length)] : null;
@@ -2116,16 +2103,15 @@ const Tactics = (() => {
       members.findIndex((member) => member.id === unit.id),
     );
     if (members.length < 2) return { x: 0, y: 0, scale: 1 };
-    // Three slots per row; swaps alter the same slots used by melee eligibility.
+    // Three front slots and one rear slot; swaps alter the same slots used by melee eligibility.
     const slots=formationSlots(g,unit),slot=slots.get(unit.id) ?? unit.squadSlot ?? index;
     const ordered=[...members].sort((a,b)=>(slots.get(a.id) ?? a.squadSlot ?? 0)-(slots.get(b.id) ?? b.squadSlot ?? 0));
     const rank=Math.max(0,ordered.findIndex(member=>member.id===unit.id)),count=ordered.length;
     let x,y;
     if(count<=3){x=(rank-(count-1)/2)*.24;y=0;}
-    else if(count===4){[x,y]=[[0,-.16],[-.24,.08],[.24,.08],[0,.28]][rank];}
     else {const rear=slot>=3,row=ordered.filter(member=>((slots.get(member.id) ?? member.squadSlot ?? 0)>=3)===rear);
       x=(row.findIndex(member=>member.id===unit.id)-(row.length-1)/2)*.24;y=rear?.18:-.18;}
-    // The leader defines one shared front for all six slots, including playback.
+    // The leader defines one shared front for all four slots, including playback.
     const angle=(facing ?? members[0]?.angle ?? unit.angle ?? 0)*Math.PI/180;
     return {x:x*Math.cos(angle)-y*Math.sin(angle),y:x*Math.sin(angle)+y*Math.cos(angle),scale:1};
   }
@@ -3285,7 +3271,12 @@ const Tactics = (() => {
         )
     );
   }
+  function sfsProtected(g,u) {
+    const carrier=u?.embarked && g.units.find(c=>c.id===u.embarked.carrierId && c.hp>0);
+    return !!carrier && (modelOf(carrier).hangars || []).some(h=>h.kind==="sfs" && h.id===u.embarked.hangarId);
+  }
   function canAttack(g, a, b, w) {
+    if (sfsProtected(g,b)) return false;
     if (w.type === "melee" && squadRow(g,a) === "rear") return false;
     // Most UI/AI target probes are friendly, dead or outside weapon range.
     // Reject those before evaluating pilot rounds, parts and energy modifiers.
@@ -3484,9 +3475,30 @@ const Tactics = (() => {
     if(d<=min || d>=max)return 1-penalty;
     return 1-penalty*(d<middle?(middle-d)/(middle-min):(d-middle)/(max-middle));
   }
-  function estimate(g, a, b, w, response = "counter", isCounter = false) {
+  const sfsOverflow = new WeakMap();
+  function recordSfsOverflow(carrier,source,weapon,amount) {
+    if (carrier.hp>0 || amount<=0 || !(modelOf(carrier).hangars || []).some(h=>h.kind==="sfs")) return;
+    sfsOverflow.set(carrier,{source,weapon,amount:amount/4});
+  }
+  function applySfsOverflow(g,passenger,carrier) {
+    const spill=sfsOverflow.get(carrier);
+    if (!spill) return;
+    const components=spill.weapon.damageComponents, total=Object.values(components).reduce((a,b)=>a+b,0);
+    if (!total) return;
+    const weapon={...spill.weapon,aimCell:undefined,damageComponents:Object.fromEntries(Object.entries(components).map(([k,v])=>[k,v/total*spill.amount])),attack:{strikes:[{at:0,damageMultiplier:1}]}};
+    const e=estimate(g,spill.source,passenger,weapon,"counter",false,true);
+    const blocked=passenger.shield>0 && random(g)<e.blockChance;
+    const damage=Math.min(passenger.hp,blocked?e.blockedDamage:e.damage);
+    passenger.hp-=damage;
+    if(blocked) passenger.shield=Math.max(0,passenger.shield-e.shieldDamage);
+    consumeIField(passenger,blocked?e.iFieldBlockedDamage:e.iFieldDamage);
+    coatings.consume(modelOf(passenger),passenger,blocked?e.coatingBlockedDamage:e.coatingDamage);
+    parts.applyHit(g,passenger,modelOf(passenger),damage,1);
+    skills.revertDamaged(passenger);
+  }
+  function estimate(g, a, b, w, response = "counter", isCounter = false, overflow = false) {
     if (!canEvade(b) && response === "evade") response = "defend";
-    w = weaponStats(w, a);
+    if (!overflow) w = weaponStats(w, a);
     const attackTalent = pilots.talents.effects(a.pilot, talentContext(a,g,modelOf(a,g),{target:b,targetMaxHP:modelOf(b,g).hp,weapon:w,distance:dist(a,b),attack:!isCounter,isCounter,response}));
     const defenseTalent = pilots.talents.effects(b.pilot, talentContext(b,g,modelOf(b,g),{target:a,targetMaxHP:modelOf(a,g).hp,weapon:w,distance:dist(a,b),defender:true,response}));
     const attacker = modelOf(a, g),
@@ -3571,7 +3583,10 @@ const Tactics = (() => {
         (canEvade(b) && combatRoleAdvantage(defender, attacker) ? 5 : 0) +
         (w.type !== "melee" ? squadBonuses(g,a).accuracy : 0) - (canEvade(b) ? squadBonuses(g,b).evasion : 0))),
       defenseMultiplier = response === "defend" ? 1.25 : 1,
-      finalDamageMultiplier =
+      finalDamageMultiplier = overflow ?
+        (defender.incomingDamageMultiplier ?? 1) / (1 + (defenseTalent.defense || 0)) *
+        (1 - (defenseTalent.finalReduction || 0)) * (defender.pilotModifiers?.defense ?? 1) *
+        (1 - defenseCommand.defense) * (1 - squadBonuses(g,b).reduction) :
         (defender.incomingDamageMultiplier ?? 1) *
         (1 + (attackTalent[w.type === 'melee' ? 'melee' : 'shooting'] || 0)) *
         (1 + (attackTalent.damage || 0)) / (1 + (defenseTalent.defense || 0)) *
@@ -3617,13 +3632,13 @@ const Tactics = (() => {
         const amount =
           Math.max(
             0,
-            value *
+            value * (overflow ? 1 :
               damageMultiplier *
               categoryBonus *
               elementBonus *
               (w.type !== "melee" ? 1 + (attackTalent[element === "beam" ? "beamDamage" : element === "shell" ? "shellDamage" : "unused"] || 0) : 1) *
               sizeModifier.damage *
-              targetFactor *
+              targetFactor) *
               share -
               defenses[flatKey].flat * defenseMultiplier,
           ) *
@@ -3772,6 +3787,7 @@ const Tactics = (() => {
       return dodgeSeed < 0x80000000 ? -1 : 1;
     }
     function fire(from, to, weapon, stance, isCounter = false) {
+      if (sfsProtected(g,to)) return;
       from.opticalCamouflage = false;
       dodgeSlots[from.id] ??= 0;
       dodgeSlots[to.id] ??= 0;
@@ -3815,6 +3831,7 @@ const Tactics = (() => {
         const phaseShiftDamage = hit ? ((blocked ? e.coatingBlockedDamage : e.coatingDamage)?.phaseShift?.loss || 0) : 0;
         if (hit) coatings.consume(modelOf(to), to, blocked ? e.coatingBlockedDamage : e.coatingDamage);
         to.hp -= damage;
+        if(hit) recordSfsOverflow(to,from,{...weapon,damageComponents:step.damageComponents || weapon.damageComponents},(blocked?e.blockedDamage:e.damage)-hpBefore);
         to.shield -= shieldDamage;
         const brokenPart = hit
           ? parts.applyHit(
@@ -3943,7 +3960,7 @@ const Tactics = (() => {
           const victims = g.units.filter(
             (unit) =>
               unit.team !== b.team &&
-              onMap(unit) &&
+              onMap(unit) && !sfsProtected(g,unit) &&
               blastContains(impact, unit, weapon.special.radius, weapon.special.shape),
           );
           const blastId = `counter:${g.round}:${b.id}:${counterProgress?.sequence ?? 0}:${events.length}`;
@@ -4065,7 +4082,7 @@ const Tactics = (() => {
       .filter(
         (other) =>
           other !== unit &&
-          onMap(other) &&
+          onMap(other) && !sfsProtected(g,other) &&
           other.embarked?.carrierId !== unit.id &&
           (skill.radial ? dist(unit, other) <= skill.range : irradiationIntersectsUnit(line.from, line.to, other, skill.areaWidth)),
       )
@@ -4103,6 +4120,7 @@ const Tactics = (() => {
             )
           : 0;
       target.hp -= damage;
+      if(hit) recordSfsOverflow(target,unit,weapon,(blocked?estimateHit.blockedDamage:estimateHit.damage)-before);
       if (blocked) target.shield = Math.max(0, target.shield - estimateHit.shieldDamage);
       if (hit) {
         parts.applyHit(
@@ -4518,8 +4536,8 @@ const Tactics = (() => {
     const members = squadMembers(g, u);
     if (
       !members.every(squadEligible) ||
-      members.length >= 6 ||
-      members.reduce((sum, m) => sum + squadCapacity(m, g), 0) >= 12 ||
+      members.length >= 4 ||
+      members.reduce((sum, m) => sum + squadCapacity(m, g), 0) >= 8 ||
       members.some((m) => m.moved || m.acted || m.plan || m.pendingMove)
     )
       return null;
@@ -4952,6 +4970,7 @@ const Tactics = (() => {
     return best;
   }
   const hangars = hangarModule.create({
+    applySfsOverflow,
     isUnitTurn,
     placementQuery,
     modelOf,
@@ -5125,6 +5144,7 @@ const Tactics = (() => {
     squadEligible,
     squadJoinTarget,
     squadOffset,
+    sfsProtected,
     squadCapacity,
     squadSize,
     formationSlots,

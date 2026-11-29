@@ -3,7 +3,6 @@
   "初始赠送：": "Initial grant:",
   "(临时单位)": "(Temporary Unit)",
   "临时单位不可装备零件，完成目标后自动回收并解除驾驶员配属。": "Temporary units cannot equip parts. They are reclaimed and their pilots unassigned after the objective is completed.",
-
   "任务单位": "Mission Unit",
   "当前暂时仅开放UC_0079_T1和UC_0079_T2年代": "Only UC_0079_T1 and UC_0079_T2 are currently available",
   "剩余次数:{count}次": "Uses remaining: {count}",
@@ -6129,5 +6128,12 @@
   "什么，又成功了？\n很快你就能名震整个联邦，吉翁佬听了你的名字就要尿裤子的那种，哈哈！\n嘿，说着玩的，不过事情干得不错。\n我这个人很容易相处——只要你能把活办成，那就你好我好大家好，明白了吗？\n上面的人觉得可以和你们分享一下这次的成果......有偿。": "What, another success?\nSoon the whole Federation will know your name, and Zeon will wet themselves hearing it. Ha!\nJust kidding, but you did well.\nI am easy to get along with: get the job done, and everybody wins. Understand?\nThe brass thinks we can share some of the results with you... for a price.",
   "嘿，你好啊，佣兵头子！\n上面谈成了一单MS供应的生意，全新类型的家伙什，你之前绝对没见过的那种。\n和量产型钢坦克算是一类玩意儿，但要劲爆得多。\n这种东西可不能随随便便卖给其他人，想要用好它们，必须要有严格的开火纪律，精准的判断力。\n况且库存有限，我就算是想多卖也没货。\n所以啊，如果你真想从我这儿买这种正经的大威力武器，那就得先向我证明你是个真正的爆炸物专家，能把爆炸物精准送到敌人脸上。": "Hey, mercenary boss!\nThe brass secured a new MS supply deal. A brand-new type you have never seen before.\nSomething like a mass-produced Guntank, but with a much bigger punch.\nWe cannot sell it to just anyone. It takes strict fire discipline and precise judgment.\nBesides, stocks are limited. I could not sell more even if I wanted to.\nIf you want this serious heavy weaponry, prove you are a true explosives expert who can deliver the blast right to the enemy.",
   "没错，你的“光辉事迹”连我都听说了，整个战线都知道有个疯子见人就炸。\n相信我，钢加农重装型在你手里只会让你如虎添翼。\n虽然我说过，这种货实在是不好搞，但是我可以在每次补货的时候都给你留几台。": "Your glorious exploits have reached even me. The whole front knows there is a maniac blasting everyone on sight.\nTrust me, a Heavy Guncannon in your hands will only make you more dangerous.\nThese are hard to get, but I can set a few aside for you whenever new stock arrives.",
-  "任务借用机体不能出售或删除，完成任务后自动回收": "Mission loan units cannot be sold or deleted. They are returned automatically after completing the mission."
+  "任务借用机体不能出售或删除，完成任务后自动回收": "Mission loan units cannot be sold or deleted. They are returned automatically after completing the mission.",
+  "每个小队最多4台单位、8容量点": "Maximum 4 units and 8 capacity points per squad",
+  "格纳库出击": "Hangar sortie",
+  "该格纳库暂无可出击单位": "No units in this hangar can launch.",
+  "港口": "Port",
+  "峡谷": "Canyon",
+  "多河道热带雨林": "River-cut rainforest",
+  "舰毁紧急退出损失25%最大耐久和最大盾牌；SFS毁坏仅结算1/4溢出伤害，经乘员正常防御减免。无合法落点或耐久归零则损失载员。": "Emergency ship evacuation costs 25% maximum hull and shield. Destroyed SFS pass on one quarter of overkill damage through passenger defenses. Passengers are lost without a legal exit or remaining HP."
 }

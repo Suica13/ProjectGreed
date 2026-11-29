@@ -168,6 +168,25 @@ const HangarUI = (() => {
             `${h.kind === "sfs" ? "SFS" : I18n.text("格纳库") + " " + (Rules.hangars.of(carrier).indexOf(h) + 1)} · ${Rules.hangars.used(game, carrier, h.id)} / ${h.capacity} ${I18n.text("容量点")}`,
           ),
         );
+        if (carrierMode) {
+          const automatic = button("格纳库出击", () => {
+            const ids = [];
+            for (const passenger of Rules.hangars.cargo(game, carrier, h.id)) {
+              if (!allowed(passenger) || passenger.acted || carrier.embarked ||
+                  (phase !== "deployment" && passenger.embarked?.boardRound === game.round)) continue;
+              const candidates = ids.map(id => getUnit(id)).concat(passenger);
+              if (!Rules.squadFits(candidates, game)) break;
+              ids.push(passenger.id);
+            }
+            if (!ids.length) return note("该格纳库暂无可出击单位");
+            launchSelection.clear();
+            ids.forEach(id => launchSelection.add(id));
+            startLaunch(ids, carrier);
+          }, !!carrier.embarked || !Rules.hangars.cargo(game, carrier, h.id).some(u => allowed(u) && !u.acted &&
+            (phase === "deployment" || u.embarked?.boardRound !== game.round)));
+          automatic.dataset.autoHangarLaunch = h.id;
+          section.append(automatic);
+        }
         const compatible = ART.prefabs.filter(
           (p) => !p.formOnly && Rules.hangarAllowsModel(h, p),
         );
@@ -220,7 +239,7 @@ const HangarUI = (() => {
             const toggle = () => {
               if (launchSelection.has(u.id)) launchSelection.delete(u.id);
               else if (Rules.squadFits([...launchSelection].map(id=>getUnit(id)).concat(u), game)) launchSelection.add(u.id);
-              else return note("每个小队最多6台单位、6容量点");
+              else return note("每个小队最多4台单位、8容量点");
               render();
             };
             icon.onclick = toggle;
@@ -258,7 +277,7 @@ const HangarUI = (() => {
       const valid = new Set(Rules.hangars.cargo(game,selectedUnit).filter(u => allowed(u) && !u.acted).map(u => u.id));
       for (const id of launchSelection) if (!valid.has(id)) launchSelection.delete(id);
       const actions = element("div","hangar-launch-selection");
-      actions.append(element("span","",I18n.text("已选择") + " " + launchSelection.size + " / 6"),
+      actions.append(element("span","",I18n.text("已选择") + " " + launchSelection.size + " / 4"),
         button("小队出击",() => startLaunch([...launchSelection],selectedUnit),!launchSelection.size));
       actions.dataset.squadLaunch = "";
       content.prepend(actions);
@@ -293,7 +312,7 @@ const HangarUI = (() => {
       "搭载结束本次行动，下次己方回合可出击；出击范围使用载员自身移动力。",
       "出击视为已移动，仍可攻击或使用技能；主动出击不减少攻击轮数，所属舰船不能撤回移动。",
       "搭载中每次己方回合恢复25%最大耐久、50%最大EN，不修复受损零件。",
-      "舰毁紧急退出损失25%最大耐久和最大盾牌；无合法落点或耐久归零则损失载员。",
+      "舰毁紧急退出损失25%最大耐久和最大盾牌；SFS毁坏仅结算1/4溢出伤害，经乘员正常防御减免。无合法落点或耐久归零则损失载员。",
     ]) help.append(element("p", "", I18n.text(text)));
     dialog.append(help);
   }

@@ -452,6 +452,7 @@ const EnvironmentVisuals = (() => {
           );
       }
     }
+    if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(fogCanvas);
     smoothRadius = null;
     screenClipKey = null;
   }
@@ -481,6 +482,7 @@ const EnvironmentVisuals = (() => {
       c.filter = `blur(${radius}px)`;
       c.drawImage(fogCanvas, 0, 0);
       c.filter = "none";
+      if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(smoothFogCanvas);
     }
     ctx.save();
     ctx.imageSmoothingEnabled = true;
@@ -501,6 +503,7 @@ const EnvironmentVisuals = (() => {
       gradient.addColorStop(1, "rgba(236,242,248,0)");
       c.fillStyle = gradient;
       c.fillRect(0, 0, 192, 192);
+      if (typeof SceneGraphics !== "undefined") SceneGraphics.cacheSource(smokeStamp);
     }
     ctx.save();
     ctx.imageSmoothingEnabled = true;

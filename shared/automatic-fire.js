@@ -638,7 +638,7 @@ const AutomaticFire = (() => {
             ? game.units.filter(
                 (unit) =>
                   unit.team !== job.source.team &&
-                  G.onMap(unit) &&
+                  G.onMap(unit) && !G.sfsProtected(game,unit) &&
                   G.blastContains(
                     job.impactCell,
                     unit,

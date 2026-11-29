@@ -39,7 +39,7 @@ window.WarehouseUI = (() => {
   };
   byId("warehouseSquadBonuses").onclick = () => {
     const body = openPanel("编组加成");
-    body.append(element("p","muted","同一单元格内，由同一玩家控制的六台存活单位按类型组成小队时自动生效；封闭格纳库内的单位不计入。主射击武器额外轮次仍消耗EN，并遵守武器可用次数。"));
+    body.append(element("p","muted","同一单元格内，由同一玩家控制的四台存活单位按类型组成小队时自动生效；封闭格纳库内的单位不计入。主射击武器额外轮次仍消耗EN，并遵守武器可用次数。"));
     for (const rule of Rules.squadBonusDefinitions) {
       const row = element("article","warehouse-bonus-row");
       row.append(element("strong","",rule.name),element("p","",rule.description)); body.append(row);

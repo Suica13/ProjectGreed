@@ -2,7 +2,7 @@
 function setup(){
  const calls=[],models={};
  for(const [id,weapon,ship,mapScale] of [['Hull__base','short',false,1],['Hull__long','long',false,1],['Other__base','wide',false,1],['Small__base','short',false,0.5],['ShipA__base','gun',true,1],['ShipB__base','cannon',true,1]])models[id]={name:id,ship,weapons:[{id:weapon}],presentation:{mapScale,idle:'Common_Idle'}};
- const context=vm.createContext({assetsReady:true,UnitModels:models,Rules:{mapCellPixels:160},ART:{presentation:{unitMapScale:1.5}},SpriteRenderer:{modelsReady:()=>true,draw:(...args)=>calls.push(args)}});
+ const context=vm.createContext({assetsReady:true,SceneGraphics:{preview:(canvas,paint)=>paint(canvas.getContext())},UnitModels:models,Rules:{mapCellPixels:160},ART:{presentation:{unitMapScale:1.5}},SpriteRenderer:{modelsReady:()=>true,draw:(...args)=>calls.push(args)}});
  vm.runInContext(fs.readFileSync('client/unit-preview.js','utf8')+';globalThis.preview=UnitPreview;',context);
  context.preview.zoom('units',1); context.preview.zoom('ships',0.25);
  const canvas=()=>({width:360,height:320,dataset:{},setAttribute(){},getContext:()=>({clearRect(){}})});

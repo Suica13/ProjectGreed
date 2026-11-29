@@ -2,7 +2,8 @@ const {test,expect}=require('@playwright/test');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
 async function open(page){
  await page.goto(pathToFileURL(path.resolve('public/client.html')).href);
- await expect(page.locator('#openSkirmish')).toBeEnabled();
+ await page.waitForFunction(()=>assetsReady);
+ await page.locator('#profileCompanyName').fill('GPU regression');await page.locator('#profileOnboardingConfirm').click();
 }
 for(const height of [844,667])test('portrait unit information clears the squad dock at 390x'+height,async({page})=>{
  await page.setViewportSize({width:390,height});await open(page);
@@ -31,7 +32,7 @@ test('large armies draw each visible hull and health bar once and use bounded la
    game.tiles.forEach(r=>r.fill('plain'));game.deployment=null;game.winner=null;
    phase='idle';pending=moving=battleView=null;selected=null;mode='select';
    await SpriteRenderer.ensureModels([a.model]);setPageView('game');MapCamera.fit();MapCamera.setPercent(6);update();
-   const canvas=byId('map'),ctx=canvas.getContext('2d'),draw=SpriteRenderer.draw,rect=canvas.getBoundingClientRect.bind(canvas),fill=ctx.fillRect.bind(ctx);
+   const canvas=byId('map'),ctx=SceneGraphics.context(canvas),draw=SpriteRenderer.draw,rect=canvas.getBoundingClientRect.bind(canvas),fill=ctx.fillRect.bind(ctx);
    let draws=0,reads=0,bars=0;const stamps=new Set();
    SpriteRenderer.draw=(...args)=>{draws++;stamps.add([args[1],args[2],args[3]].join(':'));return draw(...args);};
    canvas.getBoundingClientRect=()=>{reads++;return rect();};

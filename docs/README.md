@@ -117,3 +117,5 @@
 - [CE0071T1地球联合军地面部队池](design/contract-force-pools-omni-ce0071t1.md)
 - [CE0071T1扎夫特地面部队池](design/contract-force-pools-zaft-ce0071t1.md)
 - [CE0071T1联络任务链](design/ce-contact.md)
+
+- [WebGL 战场渲染与验证](maintenance/webgl-renderer.md)

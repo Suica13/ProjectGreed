@@ -16,7 +16,7 @@ const ContractForces = (() => {
     (model.unitTags?.includes("MA") || /^MSN_02(?:_|$)/.test(model.prefabId))
       ? 0.025 : model.prefabId === "YMS_16M" ? 0.1 : model.unitTags?.includes("MA") ? 0.1 : 1;
   const marineHull = id => ["MS_14F", "MS_15F"].includes(id);
-  const hullFormation = ([id,kits]) => ({label:id,units:[id,id,id],kits:[kits,kits,kits],budget:75,weight:hullWeight(kits[0])});
+  const hullFormation = ([id,kits]) => ({label:id,units:[id,id,id,id],kits:[kits,kits,kits,kits],budget:100,weight:hullWeight(kits[0])});
   function lateComposition(selected, available, difficulty) {
     if (Number(difficulty)<8) return selected;
     const marines = available.filter(([id])=>marineHull(id));
@@ -65,7 +65,7 @@ const ContractForces = (() => {
         .sort((a,b)=>Math.min(...a[1].map(m=>m.cost))-Math.min(...b[1].map(m=>m.cost)) || a[0].localeCompare(b[0]));
       const step = eras.length===1 ? (n-1)/9 : (Math.min(5,late ? n-5 : n)-1)/4;
       const selected = values.slice(Math.floor(values.length*step*.4), Math.max(1,Math.ceil(values.length*(.4+step*.6))))
-        .map(([id,kits])=>({label:id,units:[id,id,id],kits:[kits,kits,kits],budget:75,
+        .map(([id,kits])=>({label:id,units:[id,id,id,id],kits:[kits,kits,kits,kits],budget:75,
           weight:hullWeight(kits[0])}));
       return late ? lateComposition(selected,values,n) : selected;
     };
@@ -76,6 +76,21 @@ const ContractForces = (() => {
     if (!result.length) throw Error("所选年代和阵营没有可用宇宙兵力");
     cache.set(key,result);
     return result;
+  }
+  // Legacy pool rows describe one or more three-hull groups. Expand each
+  // group with its most common hull, retaining rare commanders/support units.
+  function fourUnitFormation(formation) {
+    const units = [];
+    for (let i = 0; i < formation.units.length; i += 3) {
+      const group = formation.units.slice(i, i + 3);
+      units.push(...group);
+      if (group.length === 3) {
+        const counts = new Map();
+        for (const id of group) counts.set(id, (counts.get(id) || 0) + 1);
+        units.push([...counts].sort((a,b)=>b[1]-a[1])[0][0]);
+      }
+    }
+    return {...formation, units};
   }
   function formations(settings, G) {
     if (settings.sweepEnvironment === "space") return spaceFormations(settings,G);
@@ -88,7 +103,7 @@ const ContractForces = (() => {
       const models = Object.values(G.models);
       cache.set(
         key,
-        level.formations
+        level.formations.map(fourUnitFormation)
           .map((formation) => ({
             ...formation,
             kits: formation.units.map((id) => {
@@ -135,13 +150,44 @@ const ContractForces = (() => {
       const hulls = [...byHull].sort((a,b)=>Math.min(...a[1].map(m=>m.cost))-Math.min(...b[1].map(m=>m.cost)));
       const step = Math.max(0,Number(settings.sweepDifficulty)-6);
       const selected = hulls.slice(Math.floor(hulls.length*(ce ? .5+step*.1 : step*.1)), ce ? hulls.length : Math.max(1,Math.ceil(hulls.length*(.6+step*.1))))
-        .map(([id,kits])=>({label:id,units:[id,id,id],kits:[kits,kits,kits],budget:75,
+        .map(([id,kits])=>({label:id,units:[id,id,id,id],kits:[kits,kits,kits,kits],budget:100,
           weight:hullWeight(kits[0])}));
       const late = lateComposition(selected,hulls,settings.sweepDifficulty);
       const normalize = (values,weight) => { const sum=values.reduce((n,f)=>n+f.weight,0);return values.map(f=>({...f,weight:f.weight/sum*weight})); };
       cache.set(mixedKey,[...normalize(early,late.length ? 1-share : 1),...normalize(late,share)].filter(f=>f.weight>0));
     }
     return cache.get(mixedKey);
+  }
+  // Tilt selection toward a 25% lower mean COST, bounded by the cheapest
+  // eligible hull. Original stats, rare-unit weights and era availability survive.
+  function qualityWeights(costs, weights, scale=.75) {
+    if (!costs.length || scale===1) return weights.slice();
+    const minimum=Math.min(...costs), span=Math.max(1,Math.max(...costs)-minimum);
+    const total=weights.reduce((a,b)=>a+b,0), mean=costs.reduce((a,c,i)=>a+c*weights[i],0)/total;
+    const target=Math.max(minimum,mean*scale);
+    const tilted=k=>weights.map((w,i)=>w*Math.exp(-k*(costs[i]-minimum)/span));
+    let low=0,high=80;
+    for(let i=0;i<32;i++) {const k=(low+high)/2, ws=tilted(k),sum=ws.reduce((a,b)=>a+b,0);
+      if(costs.reduce((a,c,j)=>a+c*ws[j],0)/sum>target)low=k;else high=k;}
+    const ws=tilted(high),sum=ws.reduce((a,b)=>a+b,0);
+    return ws.map(w=>w/sum*total);
+  }
+  const qualityCache=new WeakMap();
+  function selectionFormations(settings,G) {
+    const source=formations(settings,G);
+    if(!source || settings.friendlyForces)return source;
+    if(qualityCache.has(source))return qualityCache.get(source);
+    // Preserve the configured T1/T2 transition while lowering quality within each era.
+    const familyEras=family(settings.sweepEra), groups=new Map();
+    source.forEach((f,i)=>{const late=familyEras.length===2 && f.kits.every(k=>k.every(m=>m.tags.includes(familyEras[1])&&!m.tags.includes(familyEras[0])));
+      const key=late?'late':'early';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i);});
+    const result=source.map(f=>({...f}));
+    for(const indices of groups.values()) {
+      const costs=indices.map(i=>source[i].kits.reduce((n,k)=>n+k.reduce((a,m)=>a+m.cost,0)/k.length,0)/source[i].kits.length);
+      const ws=qualityWeights(costs,indices.map(i=>source[i].weight));
+      indices.forEach((id,j)=>result[id].weight=ws[j]);
+    }
+    qualityCache.set(source,result);return result;
   }
   function weighted(values, rng) {
     let roll = rng() * values.reduce((sum, item) => sum + item.weight, 0);
@@ -158,7 +204,7 @@ const ContractForces = (() => {
     allows = () => true,
     capacity = Infinity,
   ) {
-    const source = formations(settings, G);
+    const source = selectionFormations(settings, G);
     if (!source) return null;
     const result = [];
     let remaining = budget,
@@ -188,7 +234,7 @@ const ContractForces = (() => {
     return result;
   }
   function pick(settings, G, rng, allows = () => true) {
-    const source = formations(settings, G);
+    const source = selectionFormations(settings, G);
     if (!source) return null;
     const available = source.filter((f) => f.kits.some((kits) => kits.some(allows)));
     if (!available.length) throw Error("合约部队池没有符合条件的单位");
@@ -199,19 +245,21 @@ const ContractForces = (() => {
   }
   const countQuotas = new WeakMap();
   const countScale = difficulty => Number(difficulty) >= 4 ? .75 : 1;
-  function selectCount(room, formations, reinforcement = false) {
+  function selectCount(room, formations, reinforcement = false, minimumFormations = 0) {
     const scale = reinforcement ? countScale(room.settings.sweepDifficulty) : 1;
     if (scale === 1) return formations;
     let quotas = countQuotas.get(room.game);
     if (!quotas) countQuotas.set(room.game, quotas = {});
     const key = reinforcement ? "reinforcement" : "initial";
     const quota = quotas[key] ||= { proposed: 0, retained: 0 };
+    let retainedFormations=0;
     return formations.filter(formation => {
       const count = formation.models.length;
       quota.proposed += count;
       const target = quota.proposed * scale;
       // Keep whole configured formations, carrying rounding error into later waves.
-      if (Math.abs(quota.retained + count - target) <= Math.abs(quota.retained - target)) {
+      if (retainedFormations < minimumFormations || Math.abs(quota.retained + count - target) <= Math.abs(quota.retained - target)) {
+        retainedFormations++;
         quota.retained += count;
         return true;
       }
@@ -228,8 +276,8 @@ const ContractForces = (() => {
     const multiplier = 1 + 0.25 * Math.max(0, players - 1);
     // Use integer percentages so a half-step cannot drift below the rounding boundary.
     const percent = Math.round(difficultyScale(room.settings.sweepDifficulty) * 100);
-    return Math.round(amount * multiplier * percent * eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) / 2500) * 25;
+    return Math.round(amount * 1.25 * multiplier * percent * eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) / 2500) * 25;
   }
-  return { profile, formations, draw, pick, budget, aiKitAllowed, difficultyScale, eraPressure, countScale, selectCount, unified0079, tenLevels, family, t2Share, enemyEras, modelAllowed };
+  return { qualityWeights, selectionFormations, profile, formations, draw, pick, budget, aiKitAllowed, difficultyScale, eraPressure, countScale, selectCount, unified0079, tenLevels, family, t2Share, enemyEras, modelAllowed };
 })();
 if (typeof module !== "undefined") module.exports = ContractForces;
