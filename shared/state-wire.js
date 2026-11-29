@@ -88,13 +88,15 @@ const StateWire = (() => {
           order = JSON.stringify(state.game.units.map((unit) => unit.id)),
           current = { fields, game, units, order, identity: identity(state) },
           next = ++sequence;
-        const board = jsonObject([
-          ...game,
-          ["units", "[" + [...units.values()].map((unit) => unit.json).join(",") + "]"],
-        ]);
-        const full = jsonObject([...fields, ["game", board], ["wireSequence", String(next)]]);
-        let encoded = full;
-        if (before && sequence % 128 !== 0 && before.identity === current.identity) {
+        // Compare encoded lengths without allocating a complete board for each
+        // tiny delta. Terrain and unchanged armies can dominate the full frame.
+        const unitLength = 2 + Math.max(0, units.size - 1) + [...units.values()].reduce((n, unit) => n + unit.json.length, 0);
+        const boardLength = jsonObjectLength([...game].map(([key, value]) => [key, value.length]).concat([["units", unitLength]]));
+        const fullLength = jsonObjectLength([...fields].map(([key, value]) => [key, value.length]).concat([["game", boardLength], ["wireSequence", String(next).length]]));
+        let encoded;
+        // Ordered WebSockets retain every delta baseline; explicit sync and identity changes still force a full state.
+        const keyframeInterval = units.size >= 48 ? 512 : 128;
+        if (before && sequence % keyframeInterval !== 0 && before.identity === current.identity) {
           const updates = [];
           for (const [id, unit] of units) {
             const old = before.units.get(id);
@@ -112,7 +114,11 @@ const StateWire = (() => {
             ...(order !== before.order ? [["order", order]] : []),
           ]);
           const message = `{"type":"state_delta","sequence":${next},"baseSequence":${next - 1},"patch":${patch}}`;
-          if (message.length < full.length * 0.9) encoded = message;
+          if (message.length < fullLength * 0.9) encoded = message;
+        }
+        if (!encoded) {
+          const board = jsonObject([...game, ["units", "[" + [...units.values()].map(unit => unit.json).join(",") + "]"]]);
+          encoded = jsonObject([...fields, ["game", board], ["wireSequence", String(next)]]);
         }
         before = current;
         return encoded;
@@ -132,6 +138,9 @@ const StateWire = (() => {
       if (encoded !== undefined) fields.set(key, encoded);
     }
     return fields;
+  }
+  function jsonObjectLength(fields) {
+    return 2 + Math.max(0, fields.length - 1) + fields.reduce((n, [key, length]) => n + JSON.stringify(key).length + 1 + length, 0);
   }
   function jsonObject(fields) {
     return (

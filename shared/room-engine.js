@@ -1360,11 +1360,12 @@ function createRoomEngine({
     if (actor?.ws?.reliableActions)
       send(actor.ws, { type: "action_receipt", id: ack, revision: room.revision });
     const intelCache = new Map();
-    G.withModelQuery(() => captureRecord(room, intelCache));
-    advanceReplay(room);
-    room.updated = Date.now();
-    // Respond to the acting player before building unrelated recipients' views.
+    // Share derived model queries across replay capture and all recipient views.
     G.withModelQuery(() => {
+      captureRecord(room, intelCache);
+      advanceReplay(room);
+      room.updated = Date.now();
+      // Respond to the acting player before building unrelated recipients' views.
       if (actor) send(actor.ws, state(room, ack, actor, intelCache), intelCache);
       for (const member of recipients)
         if (member !== actor) send(member.ws, state(room, ack, member, intelCache), intelCache);
@@ -2667,13 +2668,18 @@ function createRoomEngine({
   }
   const movementTiming =
     typeof MovementTiming !== "undefined" ? MovementTiming : require("./movement-timing.js");
-  const aiMoveJitter = () => Math.min(1000, Math.max(0, Math.floor(randomAIMoveDelay())));
+  const largeContractAI = (room) => room.settings.mode === "sweep" && Number(room.settings.sweepDifficulty) >= 6;
+  const aiMoveJitter = (room) => Math.min(largeContractAI(room) ? 120 : 1000, Math.max(0, Math.floor(randomAIMoveDelay())));
+  const movingAISquads = (room, now) => new Set(room.game.units.filter(u =>
+    u.hp > 0 && u.team === room.game.team && (aiUnitMoves(room).get(u.id) || 0) > now &&
+    aiControlled(room, room.seats[G.controllerOf(room.game, u)])
+  ).map(u => G.controllerOf(room.game, u) + ":" + (u.squadId || u.id))).size;
   function aiMoveUntil(room, seat) {
     let moves = aiMovement.get(room);
     if (!moves) aiMovement.set(room, (moves = new Map()));
     let move = moves.get(seat);
     if (move?.matchId !== room.matchId || move.round !== room.game.round) {
-      move = { matchId: room.matchId, round: room.game.round, until: Date.now() + aiMoveJitter() };
+      move = { matchId: room.matchId, round: room.game.round, until: Date.now() + aiMoveJitter(room) };
       moves.set(seat, move);
     }
     return move.until;
@@ -3424,9 +3430,12 @@ function createRoomEngine({
       if (gather)
         return { player, action: "move", fields: { unitId: actor.id, x: gather.x, y: gather.y } };
     }
-    const u = room.game.units.find(
+    const readyActors = room.game.units.filter(
       (u) => G.controllerOf(room.game, u) === player.seat && G.onMap(u) && canPlanMore(u),
     );
+    // Keep the three movement lanes occupied before processing stationary
+    // squad members' individual attack/wait decisions.
+    const u = (largeContractAI(room) && readyActors.find(actor => !actor.moved)) || readyActors[0];
     const contractOrder = Contract.aiOrder(room.game, G, u);
     if (contractOrder && !contractOrder.alerted) {
       const step = yield* G.aiChoiceSteps(room.game, u);
@@ -3721,7 +3730,7 @@ function createRoomEngine({
             movementDelay > 0
               ? movementDelay
               : room.phase === "idle"
-                ? Math.max(80, Math.min(160, aiDelayMs))
+                ? Math.max(largeContractAI(room) ? 40 : 80, Math.min(largeContractAI(room) ? 40 : 160, aiDelayMs))
                 : aiDelayMs,
             room.phase === "idle" ? aiPacing(room).nextAt - Date.now() : 0,
             (room.turnNotBefore || 0) - Date.now(),
@@ -3764,7 +3773,7 @@ function createRoomEngine({
             event.unitId === intent.fields?.unitId &&
             event.path?.length
           ) {
-            const until = Date.now() + movementTiming.duration(event.path) + aiMoveJitter();
+            const until = Date.now() + movementTiming.duration(event.path) + aiMoveJitter(room);
             const actor = unit(room, event.unitId);
             for (const member of G.squadMembers(room.game, actor)) {
               aiUnitMoves(room).set(member.id, until);
@@ -3812,15 +3821,16 @@ function createRoomEngine({
           const lanes = pivot < 0 ? ordered : [...ordered.slice(pivot), ...ordered.slice(0, pivot)];
           for (const player of lanes) {
             if (room.turnDone[player.seat] || aiMoveUntil(room, player.seat) > now) continue;
+            if (largeContractAI(room) && movingAISquads(room, now) >= 3) continue;
             const army = room.game.units.filter(
               (u) => u.hp > 0 && G.controllerOf(room.game, u) === player.seat,
             );
             const parallel = army.length < 8 ? 1 : Math.min(4, Math.ceil(army.length / 4));
             const moving = army.filter((u) => (aiUnitMoves(room).get(u.id) || 0) > now).length;
-            if (moving >= parallel) continue;
+            if (!largeContractAI(room) && moving >= parallel) continue;
             pacing.seat = player.seat;
             await advancePlayer(player.seat, new Set());
-            pacing.nextAt = Date.now() + 120 + Math.floor(aiMoveJitter() * 0.08);
+            pacing.nextAt = Date.now() + (largeContractAI(room) ? 40 : 120 + Math.floor(aiMoveJitter(room) * 0.08));
             break;
           }
         } else await advancePlayer();

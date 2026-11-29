@@ -5,7 +5,7 @@ const vm = require("node:vm");
 test("playback retains actors visible before resolution, excludes unseen fire and ground markers, and resets", () => {
   const a = { id: "a", hp: 100, model: "a" },
     b = { id: "b", hp: 100, model: "b" };
-  const context = vm.createContext({ game: { units: [a] }, byId: () => ({}), battleView: null });
+  const context = vm.createContext({ game: { units: [a] }, byId: () => ({}), battleView: null, Rules: { modelOf: () => ({}) } });
   vm.runInContext(
     fs.readFileSync("client/map-combat.js", "utf8") + ";globalThis.api=MapCombat",
     context,
