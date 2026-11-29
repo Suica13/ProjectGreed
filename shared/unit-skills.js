@@ -1061,10 +1061,12 @@ const UnitSkills = (() => {
         delete unit.overdrive;
         delete unit.snipeOrder;
         delete unit.rotationPivot;
-        const baseForm = unit.defaultFormModel || unit.model;
+        const remembered = models[unit.defaultFormModel];
+        const baseForm = remembered?.formOnly && !modelOf(unit).formOnly
+          ? unit.model : (unit.defaultFormModel || unit.model);
         Object.assign(unit, plan.source);
         delete unit.flying;
-        if (skill.type === "transform" && unit.model !== baseForm) unit.defaultFormModel = baseForm;
+        if (skill.type === "transform" && unit.model !== baseForm && !models[baseForm]?.formOnly) unit.defaultFormModel = baseForm;
         else delete unit.defaultFormModel;
       } else game.units.splice(index, 1);
       if (spawned) game.units.push(spawned);
@@ -1087,6 +1089,17 @@ const UnitSkills = (() => {
       if (unit.overdrive && unit.brokenParts?.head) {
         endOverdrive(unit);
         changed = true;
+      }
+      // Never restore a damaged MS to a remembered MA form (including old saves).
+      if (unit.defaultFormModel && models[unit.defaultFormModel]?.formOnly && !modelOf(unit).formOnly)
+        delete unit.defaultFormModel;
+      if (!unit.defaultFormModel && modelOf(unit).formOnly) {
+        const transform = of(unit).find(s => {
+          if (s.type !== "transform") return false;
+          const target = models[s.source.unitId + "__" + (s.source.kitMap?.[modelOf(unit).kitId] ?? s.source.kitId)];
+          return target && !target.formOnly;
+        });
+        if (transform) unit.defaultFormModel = transform.source.unitId + "__" + (transform.source.kitMap?.[modelOf(unit).kitId] ?? transform.source.kitId);
       }
       if (unit.defaultFormModel) {
         unit.model = unit.defaultFormModel;

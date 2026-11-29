@@ -4047,9 +4047,19 @@ const Tactics = (() => {
   }
   // A finite oriented strip against a unit footprint, including diagonal fire.
   // Strict overlap prevents a 3-cell beam from also hitting the adjacent row
-  // whose edge only touches the strip. The old zero-width ray remains exact.
+  // whose edge only touches the strip. Single-cell rays test occupied cell centers.
   function irradiationIntersectsUnit(from, to, unit, width = 0) {
-    if (!width) return lineIntersectsUnit(from, to, unit);
+    if (width <= 1) {
+      // One-cell rays use occupied cell centers, not touched corners of cells.
+      const dx = to.x - from.x, dy = to.y - from.y, length = Math.hypot(dx, dy);
+      if (!length) return false;
+      return cells(unit).some(cell => {
+        const x = cell.x - from.x, y = cell.y - from.y;
+        const along = (x * dx + y * dy) / length;
+        const across = (x * dy - y * dx) / length;
+        return along >= 0 && along <= length && across >= -0.5 && across < 0.5;
+      });
+    }
     const dx = to.x - from.x,
       dy = to.y - from.y,
       length = Math.hypot(dx, dy);
@@ -4081,7 +4091,7 @@ const Tactics = (() => {
     const victims = g.units
       .filter(
         (other) =>
-          other !== unit &&
+          other.id !== unit.id &&
           onMap(other) && !sfsProtected(g,other) &&
           other.embarked?.carrierId !== unit.id &&
           (skill.radial ? dist(unit, other) <= skill.range : irradiationIntersectsUnit(line.from, line.to, other, skill.areaWidth)),
@@ -4210,7 +4220,7 @@ const Tactics = (() => {
           const line = irradiationLine(unit, cell, skill.range);
           const crossed = g.units.filter(
             (other) =>
-              other !== unit &&
+              other.id !== unit.id &&
               onMap(other) &&
               other.embarked?.carrierId !== unit.id &&
               (other.team === unit.team || enemies.includes(other)) &&

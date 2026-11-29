@@ -3625,9 +3625,10 @@ function openMenu() {
     byId(id).hidden = true;
   for (const id of ["map", "battleCanvas"]) {
     const canvas = byId(id),
-      context = canvas.getContext("2d");
+      context = SceneGraphics.begin(canvas);
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.clearRect(0, 0, canvas.width, canvas.height);
+    SceneGraphics.end(canvas);
   }
   byId("skirmishSetup").hidden = true;
   setPageView("menu");
