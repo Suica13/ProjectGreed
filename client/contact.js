@@ -375,7 +375,8 @@ window.ContactUI = (() => {
       "primary",
     );
     action.id = acceptedOnly ? "acceptedContactTaskAction" : "contactTaskAction";
-    action.disabled = Net.started || !available || (!!entry && entry.status !== "ready");
+    // Prerequisites gate acceptance, not delivery of an already accepted commission.
+    action.disabled = Net.started || (entry ? entry.status !== "ready" : !available);
     const actions=element("div","contact-task-actions");
     actions.append(action);
     if(!available && !entry) {

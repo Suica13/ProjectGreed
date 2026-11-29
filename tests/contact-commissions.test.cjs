@@ -374,3 +374,19 @@ test("unlicensed Pale Rider rewards remain repairable even when completely destr
  const quote=restored.repairQuote([item.id]);assert.equal(quote.items.length,1);assert(restored.repairAllStoredUnits(quote));
  assert.equal(restored.quantity('RX_80PR'),1);assert.equal(restored.hasLicense('RX_80PR'),false);
 });
+
+test("completed progress recovers delivery without rechecking changed prerequisites",()=>{
+ const C=require('../shared/contact-tasks'),task=C.byId.get('efsf-11');
+ for(const status of ['accepted','ready']) {
+  const state=funded().E.snapshot();state.contactIntro=true;
+  state.contactTasks=[{id:task.id,status,progress:1,progressVersion:task.progressVersion}];
+  const {E}=load(state),before=E.snapshot().money;
+  assert.equal(E.snapshot().contactTasks[0].status,'ready');
+  assert.equal(C.unlocked(task,E.snapshot().contactTasks,E.snapshot()),false);
+  E.completeContactTask(task.id);assert.equal(E.snapshot().money,before+task.money);
+  assert(E.hasLicense('RGM_79'));assert.throws(()=>E.completeContactTask(task.id));
+  assert.equal(load(E.snapshot()).E.snapshot().contactTasks[0].status,'claimed');
+ }
+ assert.equal(C.normalize([{id:task.id,status:'accepted',progress:0,progressVersion:task.progressVersion}])[0].status,'accepted');
+ assert.equal(C.normalize([{id:task.id,status:'accepted',progress:1,progressVersion:task.progressVersion-1}])[0].status,'accepted');
+});

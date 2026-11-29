@@ -56,7 +56,9 @@ const ContactTasks = (() => {
       const entry=task.id === "efsf-20" && saved?.status === "ready" && saved.progressVersion !== task.progressVersion
         ? {...saved,progress:task.required,progressVersion:task.progressVersion} : saved;
       const reset = task.progressVersion && entry && entry.status !== "claimed" && entry.progressVersion !== task.progressVersion;
-      return entry?[{id:task.id,status:reset?"accepted":entry.status,progress:entry.status==="claimed"?task.required:reset?0:Math.max(0,Math.min(task.required,Math.floor(Number(entry.progress)||0))),
+      const progress=entry?.status==="claimed"?task.required:reset?0:Math.max(0,Math.min(task.required,Math.floor(Number(entry?.progress)||0)));
+      const status=reset?"accepted":entry?.status==="accepted" && progress>=task.required?"ready":entry?.status;
+      return entry?[{id:task.id,status,progress,
         ...(task.progressVersion ? {progressVersion:task.progressVersion} : {}),
         ...(task.moneyPerKill ? {rewardKills:Math.min(768,Math.max(0,Math.floor(Number(entry.rewardKills)||0)))} : {}),
         ...(task.reclaim && entry.loanTracking===true ? {loanTracking:true} : {}),
