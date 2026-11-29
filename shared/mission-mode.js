@@ -837,6 +837,7 @@ const MissionMode = (() => {
       const p = commissions.progress({game,settings:{mapId:game.mapId}},G);
       victory.push({...row("group_targets",p.current,p.total),label:mission.commission.label});
       if(mission.commission.extraction)victory.push({...row("extraction",p.extracted?1:0,1),label:"完成目标后全队返回西侧撤离区"});
+      if(mission.commission.deadlineRound)victory.push({...row("survive",Math.min(game.round,mission.commission.deadlineRound),mission.commission.deadlineRound),label:"任务时限"});
       if(mission.commission.surviveRound)victory.push({...row("survive",Math.min(game.round,mission.commission.surviveRound),mission.commission.surviveRound),label:"坚守回合"});
     } else if(target.type==="extract"){
       const group=expectedActors({game,settings:{mapId:game.mapId}},G,target.group);

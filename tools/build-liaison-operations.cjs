@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),M=require('../shared/map-document'),B=require('./rebuild-biome-maps.cjs'),G=require('../shared/rules'),C=require('../shared/contact-tasks');
 const ids=['efsf-13','efsf-15','efsf-16','zeon-12','zeon-14','zeon-18','zeon-22','zeon-25'];
-const scenarioSettings={'efsf-13':{costLimit:6000},'efsf-15':{costLimit:6000},'efsf-16':{costLimit:12000},'zeon-12':{costLimit:12000},'zeon-14':{costLimit:15000},'zeon-18':{costLimit:21000,genericPilot:'veteran'},'zeon-22':{costLimit:15000},'zeon-25':{costLimit:27000,genericPilot:'veteran'}};
+const scenarioSettings={'efsf-13':{costLimit:6000},'efsf-15':{costLimit:6000},'efsf-16':{costLimit:12000},'zeon-12':{costLimit:12000},'zeon-14':{costLimit:15000},'zeon-18':{costLimit:21000,genericPilot:'veteran'},'zeon-22':{costLimit:15000},'zeon-25':{era:'UC_0079_T2',costLimit:27000,genericPilot:'veteran'}};
 for(const id of ids){
  const task=C.byId.get(id),zeon=task.contactId==='zeon',space=id==='zeon-25',city=['efsf-13','efsf-15'].includes(id),recon=id==='efsf-16',salvage=id==='zeon-12',coastal=['zeon-12','zeon-14'].includes(id);
  const width=city?56:48,height=city?48:40,location=city?(id==='efsf-13'?'马卡丹':'马卡丹中心区'):recon?'战区59':task.name;
@@ -13,7 +13,7 @@ for(const id of ids){
  doc.deploymentAreas=doc.spawns.map(s=>s.team?{x:width-13,y:height-12,width:12,height:11}:{x:1,y:height-12,width:12,height:11});
  const extraction={x:0,y:height-12,width:14,height:12};
  const commission={kind:recon?'recon':salvage?'retrieve':'command',label:task.objectiveText,...(recon||salvage||task.requiresExtraction?{extraction}:{}),...(recon||salvage?{nodes:[]}:{} )};
- const m={version:1,era:'UC_0079_T1',contactTask:id,commission,noRewards:true,technologyLimitEnabled:false,technologyLimit:0,scenarioFaction:zeon?'ZEON':'EFSF',costLimit:scenarioSettings[id].costLimit,unitLimit:36,fleetLimit:5,enemyResourcePerPlayer:.25,rewards:{technology:0,money:0,supplies:0,inventory:{}},victory:{type:'commission'},protect:[],actors:[],events:[]};
+ const m={version:1,era:scenarioSettings[id].era || 'UC_0079_T1',contactTask:id,commission,noRewards:true,technologyLimitEnabled:false,technologyLimit:0,scenarioFaction:zeon?'ZEON':'EFSF',costLimit:scenarioSettings[id].costLimit,unitLimit:36,fleetLimit:5,enemyResourcePerPlayer:.25,rewards:{technology:0,money:0,supplies:0,inventory:{}},victory:{type:'commission'},protect:[],actors:[],events:[]};
  const positions=[];
  for(let y=5;y<height-15;y+=5)for(let x=16;x<width-3;x+=5)positions.push({x,y});
  function actor(actorId,unitId,pos,team=1,initial=true,group='targets',extra={}){

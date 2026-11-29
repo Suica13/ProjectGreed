@@ -3341,7 +3341,8 @@ function createRoomEngine({
     }
     const pendingMover = room.game.units.find(
       (u) =>
-        u.pendingMove &&
+        u.hp > 0 && !u.contractExtracted && G.isUnitTurn(room.game, u) &&
+        u.pendingMove && !room.turnDone[u.pendingMove.seat] &&
         !u.pendingMove.launchMemberOf &&
         aiControlled(room, room.seats[u.pendingMove.seat]) &&
         allowed(room.seats[u.pendingMove.seat]),
@@ -5218,7 +5219,8 @@ function createRoomEngine({
       send(ws, state(room, undefined, member));
       return;
     }
-    const pendingMove = room.game.units.find((u) => u.pendingMove?.seat === seat);
+    // Destroyed or extracted actors cannot confirm a move and must not lock the seat.
+    const pendingMove = room.game.units.find((u) => u.hp > 0 && !u.contractExtracted && u.pendingMove?.seat === seat);
     if (
       pendingMove &&
       !(msg.action === "rotate" && pendingMove.id === msg.unitId && pendingMove.pendingMove.rotation && G.modelOf(pendingMove).ship) &&

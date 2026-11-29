@@ -34,7 +34,7 @@
   "deploymentRadius": 4,
   "mission": {
     "version": 1,
-    "era": "UC_0079_T1",
+    "era": "UC_0079_T2",
     "contactTask": "zeon-25",
     "commission": {
       "kind": "command",
@@ -14441,7 +14441,7 @@
     },
     "mission": {
       "version": 1,
-      "era": "UC_0079_T1",
+      "era": "UC_0079_T2",
       "contactTask": "zeon-25",
       "commission": {
         "kind": "command",

@@ -14,10 +14,10 @@ for(const task of tasks){
  doc.spawns=doc.spawns.map(s=>({...s,...point(s.x,s.y)}));
  doc.deploymentAreas=doc.deploymentAreas.map(region);
  for(const t of doc.tiles)t.environment='space';
- const c=colony?{kind:'retrieve',label:task.objectiveText,clearTargets:true,deadlineRound:24,nodes:[{id:'engine-a',x:48,y:8,label:'北侧姿态控制'},{id:'engine-b',x:48,y:34,label:'南侧姿态控制'},{id:'bridge',x:56,y:21,label:'修改坠落轨道'}]}:{kind:'kills',label:task.objectiveText,required:1,killReward:true,surviveRound:18,extraction:{x:0,y:4,width:10,height:34}};
+ const c=colony?{kind:'command',label:task.objectiveText,deadlineRound:20}:{kind:'kills',label:task.objectiveText,required:1,killReward:true,surviveRound:18,extraction:{x:0,y:4,width:10,height:34}};
  if(c.extraction)c.extraction=region(c.extraction);
- const m={version:1,era:task.era,contactTask:task.id,commission:c,noRewards:true,technologyLimitEnabled:false,technologyLimit:0,scenarioFaction:'EFSF',costLimit:scenarioCosts[task.number],unitLimit:36,fleetLimit:5,enemyResourcePerPlayer:.25,rewards:{technology:0,money:0,supplies:0,inventory:{}},victory:{type:'commission'},protect:colony?['albion']:[],actors:[],events:[]};
- const group=(team,wave)=>team===1&&wave===0?'targets':(team?'enemy':'allied')+'-wave-'+wave;
+ const m={version:1,era:task.era,contactTask:task.id,commission:c,noRewards:true,technologyLimitEnabled:false,technologyLimit:0,scenarioFaction:'EFSF',costLimit:scenarioCosts[task.number],unitLimit:36,fleetLimit:5,enemyResourcePerPlayer:.25,rewards:{technology:0,money:0,supplies:0,inventory:{}},victory:{type:'commission'},protect:[],actors:[],events:[]};
+ const group=(team,wave)=>team===1&&wave===0&&!colony?'targets':(team?'enemy':'allied')+'-wave-'+wave;
  function actor(id,unitId,x,y,unitGroup,team,initial,extra={}){
   const model=Object.values(G.models).find(m=>m.prefabId===unitId&&!m.formOnly);if(!model)throw Error(unitId);
   m.actors.push({id,unitId,kitId:model.kitId,...point(x,y),group:unitGroup,team,initial,angle:colony?(team?270:90):(team?180:0),...(team===0?{autonomous:true}:{}),...extra});
@@ -34,13 +34,14 @@ for(const task of tasks){
    actor(id,unitId,x,y,unitGroup,team,initial,extra);
   }
   const fleet=team?(colony?['MusaiClassLateType_0083']:['MusaiClassLateType','PapuaClass','MusaiClassLateType']):(colony?['SalamisClassKai','MusaiClassLateType_0083','MagellanClassKai']:['MagellanClassLateType','SalamisClassLateType','ColumbusClass']);
-  for(let i=0;i<ships;i++){
+  for(let i=0;i<(colony&&team===1&&wave>0?0:ships);i++){
    let unitId=fleet[(colony?wave+i:i)%fleet.length],id=unitGroup+'-ship-'+i,name;
    if(initial&&team===0&&i===0){id=colony?'albion':'federation';unitId=colony?'AlbionClass':'MagellanClassLateType';name=colony?'阿鲁比昂舰桥':'联邦舰队指挥部';}
    if(colony&&initial&&team===0&&i===1){id='lili-marleen';unitId='ZanzibarClassKai_0083';name='莉莉·玛莲舰桥';}
-   actor(id,unitId,colony?(team?39:14)+i*8:(team?52:17),colony?35:8+i*12,unitGroup,team,initial,{genericPilot:'veteran',...(name?{name}:{})});
+   actor(id,unitId,colony?(team?39:14)+i*8:(team?52:17),colony?35:8+i*12,colony&&team===1?'targets':unitGroup,team,initial,{genericPilot:'veteran',...(name?{name}:{})});
   }
  }
+ if(colony)actor('gwanzan','GwanzanClass',57,5,'targets',1,true,{genericPilot:'veteran'});
  // Load allied mobile suits into real hangars; the rest escort the fleet.
  if(!colony)for(let wave=0;wave<=5;wave++){
   const members=m.actors.filter(a=>a.group===group(0,wave)),cargo=members.filter(a=>a.squad);
@@ -54,7 +55,7 @@ for(const task of tasks){
   }
  }
  const lines=colony?[
-  {actor:'albion',name:'阿鲁比昂舰桥',text:'殖民卫星仍在下降。各舰掩护突击队，必须在最后的拦截窗口关闭前控制推进装置。'},
+  {actor:'albion',name:'阿鲁比昂舰桥',text:'殖民卫星仍在下降。各舰掩护突击队，必须在20回合内击溃全部敌方战舰。'},
   {actor:'cima',name:'西玛·卡拉豪',text:'西玛舰队已经进入战区。认清识别信号，我们来替你们打开通路。'},
   {actor:'dendrobium',name:'浦木宏',text:'石斛兰出击！大型目标交给我，突击队抓住机会靠近殖民卫星。'},
   {actor:'neue-ziel',name:'阿纳贝尔·卡多',text:'残存的舰队，保持防线！不能让他们接近殖民卫星。'}
@@ -66,9 +67,9 @@ for(const task of tasks){
  m.events.push({id:'briefing',name:'舰队交战通讯',when:{type:'start'},actions:[{type:'dialogue',lines},{type:'message',text:task.rulesText+' 双方各最多五轮增援，每批损失过半后补入下一批。'}]});
  for(let wave=1;wave<=5;wave++)for(const team of [0,1]){
   const ids=m.actors.filter(a=>a.group===group(team,wave)).map(a=>a.id);
-  m.events.push({id:(team?'enemy':'allied')+'-support-'+wave,name:(team?'敌军':'友军')+'第'+wave+'轮支援',when:{type:'defeated_group',group:group(team,wave-1),count:team?17:12,byRound:1000000},actions:[{type:'spawn',actors:ids},{type:'message',text:(team?'敌军':'友军')+'第'+wave+'/5轮支援抵达，'+(team?'33':'22')+'个单位进入战区。'}]});
+  m.events.push({id:(team?'enemy':'allied')+'-support-'+wave,name:(team?'敌军':'友军')+'第'+wave+'轮支援',when:{type:'defeated_group',group:group(team,wave-1),count:team?17:12,byRound:1000000},actions:[{type:'spawn',actors:ids},{type:'message',text:(team?'敌军':'友军')+'第'+wave+'/5轮支援抵达，'+ids.length+'个单位进入战区。'}]});
  }
- if(colony)m.events.push({id:'deadline-warning',name:'坠落轨道警告',when:{type:'round',round:18},actions:[{type:'message',text:'距离不可逆再入只剩6回合！突破守军，接近三个控制点并保全阿鲁比昂。'}]});
+ if(colony)m.events.push({id:'deadline-warning',name:'坠落轨道警告',when:{type:'round',round:18},actions:[{type:'message',text:'距离拦截窗口关闭只剩2回合！击溃剩余敌方战舰。'}]});
  doc.mission=m;const map=M.compile(doc);map.appearance={biome:'space',colors:{}};
  for(let y=0;y<44;y++)for(let x=0;x<64;x++){
   let terrain=x>10&&y>2&&y<41&&(x*13+y*7)%23<3?'rock':'plain';
