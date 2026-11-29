@@ -37,12 +37,11 @@ test('SFS loss applies only quarter overflow through normal armor, with no fixed
  assert.equal(normal.carriers[0].hp,0);assert(normal.damage>0);assert(normal.damage<normal.before/4,JSON.stringify({damage:normal.damage,before:normal.before}));assert.equal(armored.damage,0);assert.equal(exact.damage,0);
  for(const f of [normal,armored,exact]){assert(!f.riders[0].embarked);const hp=f.riders[0].hp;assert.equal(G.hangars.evacuate(f.g).length,0);assert.equal(f.riders[0].hp,hp);}
 });
-test('quality weights target three-quarter mean when available and preserve era transitions',()=>{
- const costs=[100,200,300],weights=F.qualityWeights(costs,[1,1,1]);assert(Math.abs(costs.reduce((n,c,i)=>n+c*weights[i],0)/3-150)<1e-6);
+test('composition weights preserve era transitions and friendly pools',()=>{
+
  for(let n=6;n<=10;n++){
   const s={sweepEra:'UC_0079_T1',sweepFaction:'ZEON',sweepEnvironment:'ground',sweepDifficulty:n},a=F.formations(s,G),b=F.selectionFormations(s,G);
-  const mean=arr=>arr.reduce((v,f)=>v+f.weight*f.kits.reduce((a,k)=>a+k.reduce((n,m)=>n+m.cost,0)/k.length,0)/f.kits.length,0)/arr.reduce((n,f)=>n+f.weight,0);
-  assert(mean(b)<=mean(a));const late=arr=>arr.filter(f=>f.kits.every(k=>k.every(m=>m.tags.includes('UC_0079_T2')&&!m.tags.includes('UC_0079_T1')))).reduce((n,f)=>n+f.weight,0);
+  assert(b.every(f=>Number.isFinite(f.weight)&&f.weight>0));const late=arr=>arr.filter(f=>f.kits.every(k=>k.every(m=>m.tags.includes('UC_0079_T2')&&!m.tags.includes('UC_0079_T1')))).reduce((n,f)=>n+f.weight,0);
   assert(Math.abs(late(a)-late(b))<1e-9);assert.equal(F.selectionFormations({...s,friendlyForces:true},G),a);
  }
 });

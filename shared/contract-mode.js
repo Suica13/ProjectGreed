@@ -617,7 +617,7 @@ const ContractMode = (() => {
     if (room.settings.sweepEra.startsWith('UC_0087')) {
       const hulls=[...new Set(candidates.map(m=>m.prefabId))].sort((a,b)=>Math.min(...candidates.filter(m=>m.prefabId===a).map(m=>m.cost))-Math.min(...candidates.filter(m=>m.prefabId===b).map(m=>m.cost)));
       const n=Number(room.settings.sweepDifficulty),step=n<=5?n-1:n-6;
-      const selected=new Set(hulls.slice(Math.floor(hulls.length*step*.1),Math.max(1,Math.ceil(hulls.length*(.6+step*.1)))));
+      const selected=new Set(hulls.slice(0,Math.max(1,Math.ceil(hulls.length*(.6+step*.1)))));
       candidates=candidates.filter(m=>selected.has(m.prefabId));
     }
     const early = room.settings.sweepEra === "UC_0079_T1" && config(room.settings.sweepDifficulty).id <= 3;
@@ -626,7 +626,7 @@ const ContractMode = (() => {
     const groups=[[],[]];
     for(const model of candidates) groups[enemyStage(room,G,model)].push(model);
     const phase=config(room.settings.sweepDifficulty).id<=3?0:1;
-    let eligible=groups[phase];
+    let eligible=phase===1 ? candidates : groups[phase];
     if(!eligible.length) eligible=groups[1-phase];
     if(!eligible?.length) throw Error("所选难度阶段没有适应该环境的敌军单位");
     if (early) {
@@ -656,7 +656,7 @@ const ContractMode = (() => {
       const scale=Math.min(.25,ordinaryWeight/(9*maWeight));
       for (let index=0;index<weights.length;index++) if(maIds.has(ids[index])) weights[index]*=scale;
     }
-    weights=forces.qualityWeights(costs,weights,room.settings.friendlyForces?1:.75);
+    if(!room.settings.friendlyForces) weights=forces.tierWeights(costs,weights,room.settings.sweepDifficulty,ids.map(id=>maIds.has(id) || /^MSN_02(?:_|$)/.test(id)));
     let roll=rng()*weights.reduce((sum,weight)=>sum+weight,0);
     const id=ids.find((id,index)=>(roll-=weights[index])<0)||ids[ids.length-1],kits=eligible.filter(model=>model.prefabId===id);
     return kits[Math.floor(rng()*kits.length)];

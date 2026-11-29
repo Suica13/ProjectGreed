@@ -10435,16 +10435,19 @@ const ContractForces = (() => {
   const hullWeight = model => model.tags?.some(tag=>/_T2$/.test(tag)) &&
     (model.unitTags?.includes("MA") || /^MSN_02(?:_|$)/.test(model.prefabId))
       ? 0.025 : model.prefabId === "YMS_16M" ? 0.1 : model.unitTags?.includes("MA") ? 0.1 : 1;
-  const marineHull = id => ["MS_14F", "MS_15F"].includes(id);
   const hullFormation = ([id,kits]) => ({label:id,units:[id,id,id,id],kits:[kits,kits,kits,kits],budget:100,weight:hullWeight(kits[0])});
-  function lateComposition(selected, available, difficulty) {
-    if (Number(difficulty)<8) return selected;
-    const marines = available.filter(([id])=>marineHull(id));
-    if (!marines.length) return selected;
-    const support = selected.filter(f=>!marineHull(f.units[0]));
-    const total = support.reduce((sum,f)=>sum+f.weight,0);
-    // Preserve marine MS even when a COST percentile would cut them from the pool.
-    return [...support,...marines.map(row=>({...hullFormation(row),weight:total ? total*0.7/0.3/marines.length : 1}))];
+  function lateComposition(selected, available, difficulty, settings) {
+    if (!unified0079(settings.sweepEra) || settings.sweepFaction !== "ZEON" || Number(difficulty)<6) return selected;
+    const medium=["MS_06FZ","MS_09R2"], upper=["MS_14F","MS_15F"], core=new Set([...medium,...upper]);
+    const rows=available.filter(([id])=>core.has(id));
+    if (!rows.length) return selected;
+    const rest=selected.filter(f=>!core.has(f.units[0]));
+    const reserve=rest.length?.04:0, upperShare=.25+.0625*(Math.min(10,Number(difficulty))-6);
+    const groups=[{ids:medium,share:1-upperShare},{ids:upper,share:upperShare}].map(group=>({...group,rows:rows.filter(([id])=>group.ids.includes(id))})).filter(group=>group.rows.length);
+    const shares=groups.reduce((n,g)=>n+g.share,0), total=rest.reduce((n,f)=>n+f.weight,0);
+    return [...rest.map(f=>({...f,weight:f.weight/total*reserve,compositionLocked:true})),
+      ...groups.flatMap(group=>group.rows.map(row=>({...hullFormation(row),budget:settings.sweepEnvironment==="space"?75:100,
+        weight:(1-reserve)*group.share/shares/group.rows.length,compositionLocked:true})))];
   }
   function aiKitAllowed(model) {
     return !/nuclear|nuke|核弹|核爆/i.test(model.kitId || "") &&
@@ -10484,10 +10487,11 @@ const ContractForces = (() => {
         (!late || !kits[0].tags.includes(eras[0])))
         .sort((a,b)=>Math.min(...a[1].map(m=>m.cost))-Math.min(...b[1].map(m=>m.cost)) || a[0].localeCompare(b[0]));
       const step = eras.length===1 ? (n-1)/9 : (Math.min(5,late ? n-5 : n)-1)/4;
-      const selected = values.slice(Math.floor(values.length*step*.4), Math.max(1,Math.ceil(values.length*(.4+step*.6))))
+      const availableCount=Math.max(1,Math.ceil(values.length*(.4+step*.6)));
+      const selected = values.filter(([id],index)=>index<availableCount || ["MS_06F","RGM_79"].includes(id))
         .map(([id,kits])=>({label:id,units:[id,id,id,id],kits:[kits,kits,kits,kits],budget:75,
           weight:hullWeight(kits[0])}));
-      return late ? lateComposition(selected,values,n) : selected;
+      return late ? lateComposition(selected,values,n,settings) : selected;
     };
     const early=tier(eras[0],false), late=eras.length>1 && n>=6 ? tier(eras[1],true) : [];
     const share=late.length ? (early.length ? t2Share(n) : 1) : 0;
@@ -10512,6 +10516,32 @@ const ContractForces = (() => {
     }
     return {...formation, units};
   }
+  function retainedFormations(settings, current) {
+    // Earlier mainstream hulls remain available as newer formations enter the pool.
+    const result=new Map();
+    for(let n=1;n<=Number(settings.sweepDifficulty);n++) {
+      const previous=profile({...settings,sweepDifficulty:n});
+      for(const f of previous?.formations || []) result.set(f.units.join(":")+":"+f.budget,f);
+    }
+    return result.size?[...result.values()]:current.formations;
+  }
+  function tierWeights(costs,weights,difficulty,rare=costs.map(()=>false)) {
+    if(!costs.length)return [];
+    const result=costs.map(()=>0), total=weights.reduce((a,b)=>a+b,0);
+    const common=costs.map((c,i)=>i).filter(i=>!rare[i]);
+    if(!common.length)return weights.slice();
+    const values=[...new Set(common.map(i=>costs[i]))].sort((a,b)=>a-b);
+    const progress=(Math.max(1,Math.min(10,Number(difficulty)))-1)/9;
+    const shares=[.7-.5*progress,.25+.35*progress,.05+.15*progress];
+    const bands=[[],[],[]];
+    for(const i of common){const rank=values.indexOf(costs[i])/Math.max(1,values.length-1);bands[rank<1/3?0:rank<2/3?1:2].push(i);}
+    const rareIds=costs.map((c,i)=>i).filter(i=>rare[i]);
+    const reserve=rareIds.length?.01+.02*progress:0;
+    const present=shares.reduce((n,s,b)=>n+(bands[b].length?s:0),0);
+    bands.forEach((ids,b)=>{const sum=ids.reduce((n,i)=>n+weights[i],0);for(const i of ids)result[i]=weights[i]/sum*shares[b]/present*(1-reserve)*total;});
+    const rareTotal=rareIds.reduce((n,i)=>n+weights[i],0);for(const i of rareIds)result[i]=weights[i]/rareTotal*reserve*total;
+    return result;
+  }
   function formations(settings, G) {
     if (settings.sweepEnvironment === "space") return spaceFormations(settings,G);
     const level = profile(settings);
@@ -10523,7 +10553,7 @@ const ContractForces = (() => {
       const models = Object.values(G.models);
       cache.set(
         key,
-        level.formations.map(fourUnitFormation)
+        retainedFormations(settings, level).map(fourUnitFormation)
           .map((formation) => ({
             ...formation,
             kits: formation.units.map((id) => {
@@ -10569,42 +10599,41 @@ const ContractForces = (() => {
       }
       const hulls = [...byHull].sort((a,b)=>Math.min(...a[1].map(m=>m.cost))-Math.min(...b[1].map(m=>m.cost)));
       const step = Math.max(0,Number(settings.sweepDifficulty)-6);
-      const selected = hulls.slice(Math.floor(hulls.length*(ce ? .5+step*.1 : step*.1)), ce ? hulls.length : Math.max(1,Math.ceil(hulls.length*(.6+step*.1))))
+      const selected = hulls.slice(0, ce ? hulls.length : Math.max(1,Math.ceil(hulls.length*(.6+step*.1))))
         .map(([id,kits])=>({label:id,units:[id,id,id,id],kits:[kits,kits,kits,kits],budget:100,
           weight:hullWeight(kits[0])}));
-      const late = lateComposition(selected,hulls,settings.sweepDifficulty);
+      const late = lateComposition(selected,hulls,settings.sweepDifficulty,settings);
       const normalize = (values,weight) => { const sum=values.reduce((n,f)=>n+f.weight,0);return values.map(f=>({...f,weight:f.weight/sum*weight})); };
       cache.set(mixedKey,[...normalize(early,late.length ? 1-share : 1),...normalize(late,share)].filter(f=>f.weight>0));
     }
     return cache.get(mixedKey);
-  }
-  // Tilt selection toward a 25% lower mean COST, bounded by the cheapest
-  // eligible hull. Original stats, rare-unit weights and era availability survive.
-  function qualityWeights(costs, weights, scale=.75) {
-    if (!costs.length || scale===1) return weights.slice();
-    const minimum=Math.min(...costs), span=Math.max(1,Math.max(...costs)-minimum);
-    const total=weights.reduce((a,b)=>a+b,0), mean=costs.reduce((a,c,i)=>a+c*weights[i],0)/total;
-    const target=Math.max(minimum,mean*scale);
-    const tilted=k=>weights.map((w,i)=>w*Math.exp(-k*(costs[i]-minimum)/span));
-    let low=0,high=80;
-    for(let i=0;i<32;i++) {const k=(low+high)/2, ws=tilted(k),sum=ws.reduce((a,b)=>a+b,0);
-      if(costs.reduce((a,c,j)=>a+c*ws[j],0)/sum>target)low=k;else high=k;}
-    const ws=tilted(high),sum=ws.reduce((a,b)=>a+b,0);
-    return ws.map(w=>w/sum*total);
   }
   const qualityCache=new WeakMap();
   function selectionFormations(settings,G) {
     const source=formations(settings,G);
     if(!source || settings.friendlyForces)return source;
     if(qualityCache.has(source))return qualityCache.get(source);
-    // Preserve the configured T1/T2 transition while lowering quality within each era.
+    // Preserve era shares and explicit rosters; balance ordinary MS by COST bands.
     const familyEras=family(settings.sweepEra), groups=new Map();
     source.forEach((f,i)=>{const late=familyEras.length===2 && f.kits.every(k=>k.every(m=>m.tags.includes(familyEras[1])&&!m.tags.includes(familyEras[0])));
       const key=late?'late':'early';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i);});
     const result=source.map(f=>({...f}));
     for(const indices of groups.values()) {
       const costs=indices.map(i=>source[i].kits.reduce((n,k)=>n+k.reduce((a,m)=>a+m.cost,0)/k.length,0)/source[i].kits.length);
-      const ws=qualityWeights(costs,indices.map(i=>source[i].weight));
+      if(indices.some(i=>source[i].compositionLocked)) continue;
+      const rare=indices.map(i=>source[i].kits.every(k=>k.every(m=>hullWeight(m)<1)));
+      const main=indices.map((i,j)=>j).filter(j=>!rare[j] && source[indices[j]].kits.some(k=>k.some(m=>m.unitTags?.includes("MS"))));
+      const support=indices.map((i,j)=>j).filter(j=>!main.includes(j));
+      let ws;
+      if(main.length && support.length){
+        ws=indices.map(()=>0);
+        const total=indices.reduce((n,i)=>n+source[i].weight,0);
+        const supportShare=support.every(j=>rare[j])?.02:.15;
+        for(const [ids,share] of [[main,1-supportShare],[support,supportShare]]) {
+          const partial=tierWeights(ids.map(j=>costs[j]),ids.map(j=>source[indices[j]].weight),settings.sweepDifficulty,ids.map(j=>rare[j]));
+          const sum=partial.reduce((a,b)=>a+b,0);ids.forEach((j,k)=>ws[j]=partial[k]/sum*share*total);
+        }
+      } else ws=tierWeights(costs,indices.map(i=>source[i].weight),settings.sweepDifficulty,rare);
       indices.forEach((id,j)=>result[id].weight=ws[j]);
     }
     qualityCache.set(source,result);return result;
@@ -10698,7 +10727,7 @@ const ContractForces = (() => {
     const percent = Math.round(difficultyScale(room.settings.sweepDifficulty) * 100);
     return Math.round(amount * 1.25 * multiplier * percent * eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) / 2500) * 25;
   }
-  return { qualityWeights, selectionFormations, profile, formations, draw, pick, budget, aiKitAllowed, difficultyScale, eraPressure, countScale, selectCount, unified0079, tenLevels, family, t2Share, enemyEras, modelAllowed };
+  return { tierWeights, selectionFormations, profile, formations, draw, pick, budget, aiKitAllowed, difficultyScale, eraPressure, countScale, selectCount, unified0079, tenLevels, family, t2Share, enemyEras, modelAllowed };
 })();
 if (typeof module !== "undefined") module.exports = ContractForces;
 
@@ -11322,7 +11351,7 @@ const ContractMode = (() => {
     if (room.settings.sweepEra.startsWith('UC_0087')) {
       const hulls=[...new Set(candidates.map(m=>m.prefabId))].sort((a,b)=>Math.min(...candidates.filter(m=>m.prefabId===a).map(m=>m.cost))-Math.min(...candidates.filter(m=>m.prefabId===b).map(m=>m.cost)));
       const n=Number(room.settings.sweepDifficulty),step=n<=5?n-1:n-6;
-      const selected=new Set(hulls.slice(Math.floor(hulls.length*step*.1),Math.max(1,Math.ceil(hulls.length*(.6+step*.1)))));
+      const selected=new Set(hulls.slice(0,Math.max(1,Math.ceil(hulls.length*(.6+step*.1)))));
       candidates=candidates.filter(m=>selected.has(m.prefabId));
     }
     const early = room.settings.sweepEra === "UC_0079_T1" && config(room.settings.sweepDifficulty).id <= 3;
@@ -11331,7 +11360,7 @@ const ContractMode = (() => {
     const groups=[[],[]];
     for(const model of candidates) groups[enemyStage(room,G,model)].push(model);
     const phase=config(room.settings.sweepDifficulty).id<=3?0:1;
-    let eligible=groups[phase];
+    let eligible=phase===1 ? candidates : groups[phase];
     if(!eligible.length) eligible=groups[1-phase];
     if(!eligible?.length) throw Error("所选难度阶段没有适应该环境的敌军单位");
     if (early) {
@@ -11361,7 +11390,7 @@ const ContractMode = (() => {
       const scale=Math.min(.25,ordinaryWeight/(9*maWeight));
       for (let index=0;index<weights.length;index++) if(maIds.has(ids[index])) weights[index]*=scale;
     }
-    weights=forces.qualityWeights(costs,weights,room.settings.friendlyForces?1:.75);
+    if(!room.settings.friendlyForces) weights=forces.tierWeights(costs,weights,room.settings.sweepDifficulty,ids.map(id=>maIds.has(id) || /^MSN_02(?:_|$)/.test(id)));
     let roll=rng()*weights.reduce((sum,weight)=>sum+weight,0);
     const id=ids.find((id,index)=>(roll-=weights[index])<0)||ids[ids.length-1],kits=eligible.filter(model=>model.prefabId===id);
     return kits[Math.floor(rng()*kits.length)];
