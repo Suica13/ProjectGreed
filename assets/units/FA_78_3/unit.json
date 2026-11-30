@@ -706,7 +706,7 @@
               "delay": 0.45
             },
             {
-              "delay": 1.0
+              "delay": 1
             }
           ],
           "startAnimation": "Common_Push_A"
@@ -1185,10 +1185,10 @@
               "swingEffects": [
                 "Cqb_Fire_1_Pink_L"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
-              "delay": 1.0
+              "delay": 1
             }
           ],
           "startAnimation": "Common_Melee_A"
@@ -1305,7 +1305,7 @@
     {
       "id": "kit_0",
       "name": "标准套件",
-      "cost": 75,
+      "cost": 50,
       "weapons": [
         "EF_RX_78_7_BR",
         "EF_RX_77_4_BeamCannon",
@@ -1316,7 +1316,8 @@
         "Common_DoubleVulcan_MS",
         "EF_BeamSaber_Double_AALDF",
         "Common_Push_A"
-      ]
+      ],
+      "conversionBaseCost": 75
     }
   ],
   "description": "加装全装备规格的高达七号机",

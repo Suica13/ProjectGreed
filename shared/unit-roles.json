@@ -3548,6 +3548,13 @@
       "source": "GundamWars_Duel_A0/Units/BattleUnits/FA-78-1_TB/FA-78-1_TB_NA.ini",
       "nativeId": "FA-78-1_TB_NA",
       "nativeCategory": 2
+    },
+    "HFA_78_3": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78-7/HFA-78-3.ini",
+      "nativeId": "HFA-78-3",
+      "nativeCategory": 3
     }
   }
 }

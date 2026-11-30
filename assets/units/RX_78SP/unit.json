@@ -601,7 +601,7 @@
               "delay": 0.45
             },
             {
-              "delay": 1.0
+              "delay": 1
             }
           ],
           "startAnimation": "Common_Push_A"
@@ -666,10 +666,10 @@
       "overrides": {
         "name": "狙击蓄力",
         "slot": "skill",
-        "damagePerShot": 8000.0,
+        "damagePerShot": 8000,
         "damageComponents": {
-          "beam": 4000.0,
-          "beamAP": 4000.0
+          "beam": 4000,
+          "beamAP": 4000
         },
         "attack": {
           "steps": [
@@ -888,14 +888,15 @@
     {
       "id": "kit_0",
       "name": "标准套件",
-      "cost": 75,
+      "cost": 50,
       "weapons": [
         "EF_RX_78SP_BR",
         "EF_RX_78SP_BR_Sniper_Aim",
         "EF_BeamSaber_BF_B",
         "Common_DoubleVulcan_MS",
         "Common_Push_A"
-      ]
+      ],
+      "conversionBaseCost": 75
     }
   ],
   "description": "高达的电子战用版本,保持机动性的同时强化了火力与机动性",

@@ -15,6 +15,7 @@ function apply(prefab,rules,adjustments){
   w.damageComponents=Object.fromEntries(Object.entries(components).map(([k,v])=>[k,v*ratio]));
   w.damagePerShot=Object.values(w.damageComponents).reduce((s,n)=>s+n,0);
   w.hit=rules.weapons.chargedSniperHit;w.hitScale=2;
+  w.min=3;w.max=8;
   const emissions=w.attack.steps.reduce((n,s)=>n+(s.shots||0)*(s.repeat||1),0);
   for(const s of w.attack.steps){if(s.shots){delete s.damageComponents;s.damageMultiplier=1/emissions;}if(s.accuracy!==undefined)s.accuracy=w.hit;}
   w.chargedSniperPolicy={baseWeapon:w.special.baseWeapon,multiplier:ratio,baseVolleyComponents:components,baseHit:w.hit};

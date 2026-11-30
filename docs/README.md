@@ -20,6 +20,7 @@
 - [0079T1吉翁陆地部队池](design/contract-force-pools-zeon-0079t1.md)
 - [0079T1联邦陆地部队池](design/contract-force-pools-efsf-0079t1.md)
 - [战斗行动2天人4级机体移植](imports/gbo2-gn-level4.md)
+- [重型全装甲7号机移植](imports/gbo2-hfa7.md)
 - [Thunderbolt移植与舰船价格调整](imports/thunderbolt-duel.md)
 - [补给扭蛋机奖池与代币](rules/supply.md)
 - [合约事件HTML策划编辑器](tools/contract-event-editor.md)
