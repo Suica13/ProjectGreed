@@ -463,7 +463,7 @@ const Tactics = (() => {
       return "not_developed";
     if (restrictions.environment && (model.adaptability?.[restrictions.environment] ?? 100) <= 0)
       return "not_allowed";
-    if (!(restrictions.allowGrowthEraBypass && model.growthElite==="cognitive_filter") && restrictions.allowedEras?.length && !model.tags.some((tag) => restrictions.allowedEras.some(era => technologyEras.normalize(era) === tag)))
+    if (!(restrictions.allowGrowthEraBypass && (model.growthElite==="cognitive_filter" || model.pluginEraBypass)) && restrictions.allowedEras?.length && !model.tags.some((tag) => restrictions.allowedEras.some(era => technologyEras.normalize(era) === tag)))
       return "not_allowed";
     if (
       model.movementType === "naval" &&

@@ -15,8 +15,19 @@ test('linear seat uses counter reaction and constant incoming damage reduction',
  assert.equal(modified.mobility,base.mobility);
 });
 test('all live parts have categorized 32 by 32 PNG icons and five numbered spares exist',()=>{
- const categories=new Set(['攻击','防御','机动','辅助','特殊']);assert.equal(P.catalog.length,53);
+ const categories=new Set(['攻击','防御','机动','辅助','特殊']);assert.equal(P.catalog.length,54);
  for(const name of [...P.catalog.map(p=>{assert(categories.has(p.category));return p.id;}),...['22','29','36','55','56'].map(n=>'reserved-'+n)]){
   const png=fs.readFileSync('assets/ui/unit-plugins/'+name+'.png');assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png.readUInt32BE(16),32);assert.equal(png.readUInt32BE(20),32);
  }
+});
+
+test('cognitive filter bypasses only mission era limits and cannot be purchased',()=>{
+ const base=G.models.RGM_79__beam_spray,model=P.apply(base,['cognitive_filter'],{level:1});
+ assert.equal(model.cost,Math.round((base.cost+(base.chassisCost??base.cost)*.1)/25)*25);
+ const restrictions={allowedEras:['UC_0087_T1'],ignoreDevelopment:true};
+ assert.equal(G.restrictionReason(model,restrictions),'not_allowed');
+ assert.equal(G.restrictionReason(model,{...restrictions,allowGrowthEraBypass:true}),null);
+ const {E}=economy();for(const merchant of E.merchants)assert.equal(E.pluginOffer(merchant.id,'cognitive_filter'),null);
+ E.creditActivity({id:'filter',matchId:'filter',money:0,supplies:0,inventory:{RGM_79:1},pluginInventory:{cognitive_filter:1}});
+ E.receiveDeliveries();assert(E.setStoredPlugin(E.snapshot().storage.units[0].id,0,'cognitive_filter'));
 });

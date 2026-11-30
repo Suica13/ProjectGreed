@@ -8210,7 +8210,7 @@
   "自律机器": "Autonomous Machine",
   "免除机体维护费，驾驶员经验+10%": "No chassis maintenance cost; pilot XP +10%",
   "认知滤镜": "Cognitive Filter",
-  "合约模式和任务模式无视年代限制出击": "Ignore era restrictions in contract and mission modes",
+  "合约模式和任务模式无视年代限制出击": "Ignore era restrictions when deploying in Contract and Mission modes.",
   "战斗续行": "Battle Continuation",
   "击破敌人恢复10%EN与5%HP，每回合一次": "Restore 10% EN and 5% HP on an enemy kill, once per round",
   "格斗大师": "Melee Master",
@@ -8235,5 +8235,7 @@
   "单位特性或精英技能不可更换": "Unit traits and elite skills cannot be changed",
   "零件槽位尚未解锁": "This part slot is level-locked",
   "零件分类数量超出上限": "Part category limit exceeded",
-  "剩余可装 / 分类上限": "Available / category limit"
+  "剩余可装 / 分类上限": "Available / category limit",
+  "认知滤镜装置": "Cognitive Filter Device",
+  "暂不可购买": "Not available for purchase"
 }

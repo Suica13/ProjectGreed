@@ -83,6 +83,7 @@ const UnitPlugins = (() => {
       cost: Math.max(25,Math.round((base.cost*(1+add("growthCostPercent"))+cost)/25)*25),
       unitGrowth:progression,
       growthElite:progression?.elite,
+      pluginEraBypass:!!add("eraBypass"),
       growthDefense:add("growthDefense"),
       commandEffectMultiplier:1+add("commandPercent"),
       commandRangeBonus: (base.commandRangeBonus || 0) + add("commandRange"),

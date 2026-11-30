@@ -910,5 +910,21 @@
       "speed": -15,
       "shellPercent": 0.05
     }
+  },
+  {
+    "id": "cognitive_filter",
+    "number": 133,
+    "name": "认知滤镜装置",
+    "rarity": 5,
+    "cost": 0,
+    "costPercent": 0.1,
+    "era": null,
+    "merchant": null,
+    "category": "特殊",
+    "applicability": "所有",
+    "description": "合约模式和任务模式无视年代限制出击",
+    "effects": {
+      "eraBypass": 1
+    }
   }
 ]
