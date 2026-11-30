@@ -1,0 +1,25 @@
+﻿const {test,expect}=require('@playwright/test'),{pathToFileURL}=require('node:url'),path=require('node:path');
+for(const width of [1440,390])test(`V167 equipment and supply ${width}`,async({page})=>{
+ test.setTimeout(120000);await page.setViewportSize({width,height:1000});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve('public/client.html')).href);await page.waitForFunction(()=>assetsReady);
+ await page.evaluate(()=>localStorage.setItem(Economy.key,SaveCodec.stringify(Economy.initial('EFSF'))));
+ await page.reload();await page.waitForFunction(()=>assetsReady);
+ const info=await page.evaluate(()=>{I18n.setLanguage('zh');const item=Economy.snapshot().storage.units.find(i=>i.unitId==='RGM_79');WarehouseUI.openItem(item.id);const p=ART.prefabs.find(p=>p.id===item.unitId);return {id:item.id,kit:p.weaponKits.find(k=>k.id!==item.kitId).id};});
+ await expect(page.locator('.warehouse-plugin-slot')).toHaveCount(8);await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(6);
+ const boxes=await page.locator('.warehouse-plugin-slot').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y};}));
+ expect(boxes[0].y).toBe(boxes[1].y);expect(boxes[1].x).toBeGreaterThan(boxes[0].x);expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
+ await page.locator('#warehouseChangeKit').click();await page.locator('#warehouseKitSelect').selectOption(info.kit);
+ await page.locator('#warehouseDialog').getByRole('button',{name:'确认',exact:true}).click();
+ expect(await page.evaluate(id=>Economy.snapshot().storage.units.find(i=>i.id===id).kitId,info.id)).toBe(info.kit);
+ await page.evaluate(id=>{const item=Economy.snapshot().storage.units.find(i=>i.id===id);Economy.creditAward({id:'v167-xp',matchId:'v167',money:0,supplies:0,unitExperience:[{stockId:id,points:UnitModels[item.unitId+'__'+item.kitId].cost*107}]});Economy.chooseUnitGrowth(id,'trait','hp');WarehouseUI.openItem(id);},info.id);
+ await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(0);
+ await expect(page.locator('.unit-growth-choices')).toContainText('+15%');
+ await page.locator('#warehouseClose').click();
+ await page.locator('#shellMissions').click();await page.locator('#shellContactSupply').click();
+ const cover=page.locator('.supply-cover canvas[data-preview-model="HFA_78_3__default"]');await expect(cover).toHaveAttribute('data-shooting','true');
+ await cover.evaluate(c=>c.spriteReady);await cover.screenshot({path:`tmp/verification/screenshots/v167-supply-${width}.png`});
+ expect(await page.evaluate(()=>Economy.supplyPools[0].grades.find(g=>g.id==='S').rewards.some(r=>r.kind==='unit'&&r.unitIds.includes('HFA_78_3')))).toBe(true);
+ expect(await page.evaluate(()=>{const m=Object.values(UnitModels).find(m=>m.prefabId==='MS_14JG'&&m.weapons.some(w=>w.special?.type==='snipe'));const w=m.weapons.find(w=>w.id==='ZN_MS_14JG_BMG'),s=m.weapons.find(w=>w.special?.type==='snipe');return [w.attackRounds,w.damagePerShot,s.damagePerShot];})).toEqual([3,1500,30000]);
+ expect(errors).toEqual([]);
+});

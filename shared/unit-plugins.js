@@ -13,9 +13,9 @@ const UnitPlugins = (() => {
     (!part.shipOnly || !!model.ship) && (!part.factionOnly || model.faction === part.factionOnly || model.tags?.includes(part.factionOnly));
   function normalize(value, model, progression) {
     if (value === undefined) value=[];
-    if (!Array.isArray(value) || value.length > 6) throw Error("零件槽位无效");
+    if (!Array.isArray(value) || value.length > 8) throw Error("零件槽位无效");
     const seen = new Set();
-    const slots = Array.from({ length: 6 }, (_, index) => value[index] ?? null);
+    const slots = Array.from({ length: 8 }, (_, index) => value[index] ?? null);
     for (const id of slots) {
       if (id === null) continue;
       if (typeof id !== "string" || !allowed(byId.get(id), model) || seen.has(id))
@@ -23,7 +23,7 @@ const UnitPlugins = (() => {
       seen.add(id);
     }
     if(progression!==undefined){
-      const level=growth.normalize(progression).level,counts={},caps=growth.categoryCaps(model.combatRole);
+      const level=growth.slotCount(progression),counts={},caps=growth.categoryCaps(model.combatRole);
       slots.forEach((id,index)=>{if(!id)return;if(index>=level)throw Error("零件槽位尚未解锁");const category=byId.get(id).category;counts[category]=(counts[category]||0)+1;if(counts[category]>caps[category])throw Error("零件分类数量超出上限");});
     }
     return slots;

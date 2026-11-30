@@ -629,7 +629,7 @@ function createActivityService({ rules, send, storePath = null, now = Date.now,
         name: player.name,
         online: online.has(id),
       })),
-      unitGrowth: {traits:require("../shared/unit-growth.js").traits,elites:require("../shared/unit-growth.js").elites},
+      unitGrowth: {slots:Array.from({length:6},(_,i)=>require("../shared/unit-growth.js").slotCount({level:i+1})),traits:require("../shared/unit-growth.js").traits,elites:require("../shared/unit-growth.js").elites},
       plugins:[...pluginMap.values()].map(({id,name,rarity,description})=>({id,name,rarity,description})),
       aces: [...aceMap.values()].map((p) => ({
         id: p.id,

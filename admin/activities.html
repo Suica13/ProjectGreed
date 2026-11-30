@@ -1023,7 +1023,7 @@
         for(const [id,min] of [["rewardUnitTrait",2],["rewardUnitElite",6]]){
           byId(id).disabled=level<min;if(level<min)byId(id).value="";
         }
-        [...byId("rewardRentalPlugins").children].forEach((select,index)=>{select.disabled=index>=level;if(select.disabled)select.value="";});
+        [...byId("rewardRentalPlugins").children].forEach((select,index)=>{select.disabled=index>=snapshot.unitGrowth.slots[level-1];if(select.disabled)select.value="";});
       }
       byId("rewardUnitLevel").onchange=updateGrowthFields;
       function openUnitConfig(id,editing) {
@@ -1042,7 +1042,7 @@
           byId(field).replaceChildren(new Option("未选择（由玩家选择）",""),...(list||[]).map(t=>new Option(t.name,t.id)));
           byId(field).value=entry?.unitGrowth?.[key]||"";
         }
-        byId("rewardRentalPlugins").replaceChildren(...Array.from({length:6},(_,index)=>{
+        byId("rewardRentalPlugins").replaceChildren(...Array.from({length:8},(_,index)=>{
           const select=document.createElement("select");select.setAttribute("aria-label","预设零件"+(index+1));select.add(new Option("空槽位",""));
           for(const part of snapshot.plugins||[])select.add(new Option(part.name,part.id));select.value=entry?.plugins?.[index]||"";return select;
         }));

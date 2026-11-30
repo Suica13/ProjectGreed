@@ -3,8 +3,7 @@
     "id": "gundam-04-05",
     "name": "0079年代扭蛋机",
     "featured": [
-      "RX_78_4",
-      "RX_78_5"
+      "HFA_78_3"
     ],
     "eras": [
       "UC_0079_T1",
@@ -24,7 +23,8 @@
             "unitIds": [
               "RX_78_2_ACE",
               "Thoroughbred",
-              "BlancRival"
+              "BlancRival",
+              "HFA_78_3"
             ]
           },
           {

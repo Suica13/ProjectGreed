@@ -73,6 +73,25 @@ const ProfileSave = (() => {
       development: Development.validateProgress(value.development),
       economy: Economy.validate(ProfileMigrations.economy(value.economy)),
     };
+    // Formation equipment is a cached view of physical stock. Reconcile it before
+    // strict battle validation, after warehouse migration has unlocked/removed slots.
+    const stock = new Map([...result.economy.storage.units, ...result.economy.storage.ships,
+      ...result.economy.storage.deliveries].map(item => [item.id, item]));
+    const migrateUnit = entry => {
+      const item = stock.get(entry.stockId);
+      if (item && item.unitId === entry.unitId)
+        return { ...entry, plugins: item.plugins, unitGrowth: item.unitGrowth };
+      if (entry.unitGrowth === undefined) {
+        const prefab = Rules.catalog.prefabs.find(p => p.id === entry.unitId);
+        const kit = prefab?.kitAliases?.[entry.kitId] || entry.kitId;
+        const model = Rules.models[entry.unitId + "__" + kit];
+        if (model) {
+          const migrated = Warehouse.condition(entry, model);
+          return { ...entry, plugins: migrated.plugins, unitGrowth: migrated.unitGrowth };
+        }
+      }
+      return entry;
+    };
     for (const faction of factions) {
       // Older exports predate later UC and CE factions. Missing new stores are
       // empty, while the original PMC/EFSF/ZEON stores remain required.
@@ -119,7 +138,7 @@ const ProfileSave = (() => {
             units:
               Array.isArray(squad.units) && !squad.units.length
                 ? []
-                : Rules.validateFleetFormation(squad.units, Infinity, Rules.catalog.formation.maxUnits),
+                : Rules.validateFleetFormation(squad.units.map(migrateUnit), Infinity, Rules.catalog.formation.maxUnits),
           };
         }),
       };

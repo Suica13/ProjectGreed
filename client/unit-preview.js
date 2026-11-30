@@ -10,10 +10,19 @@ const UnitPreview = (() => {
     bar.append(fill,element("span","warehouse-resource-label",`Lv${g.level} ${max?g.experience+"/"+max:"MAX"}`));
     bar.setAttribute("role","meter");bar.setAttribute("aria-label",I18n.text("单位经验"));bar.setAttribute("aria-valuenow",max?g.experience:1);bar.setAttribute("aria-valuemax",max||1);bar.setAttribute("aria-valuemin",0);return bar;
   }
+  function growthDescription(feature,kind,value){
+    if(kind!=="trait")return I18n.text(feature.description);
+    const g=UnitGrowth.normalize(value),effects=UnitGrowth.effects({...g,level:Math.max(2,g.level),trait:feature.id,elite:null});
+    const labels={beamPercent:"光束加成",shellPercent:"实弹加成",melee:"格斗加成",shooting:"射击加成",speedPercent:"机动",reactionPercent:"反应",accuracyPercent:"命中",shieldPercent:"盾牌耐久",blockChance:"格挡率",hpPercent:"耐久",enPercent:"EN",growthCostPercent:"COST",partPercent:"零件强度",experience:"驾驶员经验",commandPercent:"驾驶员指挥效果",adaptability:"全地形适应性"};
+    return Object.entries(effects).map(([key,value])=>{
+      const n=Number((value*(["melee","shooting","adaptability"].includes(key)?1:100)).toFixed(2));
+      return I18n.text(labels[key])+(n>=0?"+":"")+n+"%";
+    }).join(" / ");
+  }
   function growthTags(item){
     const g=UnitGrowth.normalize(item?.unitGrowth),tags=element("span","unit-growth-tags");
     for(const [kind,list] of [["elite",UnitGrowth.elites],["trait",UnitGrowth.traits]]){
-      const feature=list.find(t=>t.id===g[kind]);if(feature){const tag=element("span","unit-growth-tag "+kind,I18n.text(feature.name));tag.title=I18n.text(feature.description);tags.append(tag);}
+      const feature=list.find(t=>t.id===g[kind]);if(feature){const tag=element("span","unit-growth-tag "+kind,I18n.text(feature.name));tag.title=growthDescription(feature,kind,g);tags.append(tag);}
     }return tags;
   }
   // One percentage always means the same world scale. Start ordinary chassis
@@ -616,5 +625,5 @@ const UnitPreview = (() => {
     }
     return tags;
   }
-  return { levelBadge,growthBar,growthTags,renderPreview, unitSummaryTags, unitTags, identityTags, zoom, fitModels, storageScale, roleIcon, attributePages, pluginCard, pluginCategoryFilter, pluginCategoryBadge };
+  return { growthDescription,levelBadge,growthBar,growthTags,renderPreview, unitSummaryTags, unitTags, identityTags, zoom, fitModels, storageScale, roleIcon, attributePages, pluginCard, pluginCategoryFilter, pluginCategoryBadge };
 })();

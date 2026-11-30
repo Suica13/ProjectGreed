@@ -589,10 +589,10 @@
       "overrides": {
         "name": "狙击蓄力",
         "slot": "skill",
-        "damagePerShot": 11250.0,
+        "damagePerShot": 11250,
         "damageComponents": {
-          "beam": 7500.0,
-          "beamAP": 3750.0
+          "beam": 7500,
+          "beamAP": 3750
         },
         "attack": {
           "steps": [
@@ -707,7 +707,7 @@
               "delay": 0.45
             },
             {
-              "delay": 1.0
+              "delay": 1
             }
           ],
           "startAnimation": "Common_Push_A"
@@ -1069,7 +1069,8 @@
         "EF_BeamSaber_BF_Yellow_B",
         "Common_DoubleVulcan_MS",
         "Common_Push_A"
-      ]
+      ],
+      "conversionBaseCost": 0
     }
   ],
   "description": "加强了推进能力与射击能力的勇士,几乎是一年战争的顶级机体",

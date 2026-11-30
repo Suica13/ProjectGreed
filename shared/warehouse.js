@@ -45,7 +45,7 @@ const Warehouse = (() => {
       throw Error("租赁剩余次数无效");
     const unitGrowth=growth.normalize(value.unitGrowth),oldModel=plugins.apply(model,value.plugins);
     let installed=plugins.normalize(value.plugins,model);
-    if(value.unitGrowth===undefined)installed=installed.map((id,index)=>index<unitGrowth.level?id:null);
+    if(value.unitGrowth===undefined)installed=installed.map((id,index)=>index<growth.slotCount(unitGrowth)?id:null);
     installed=plugins.normalize(installed,model,unitGrowth);
     model=plugins.apply(model,installed,unitGrowth);
     if(value.unitGrowth===undefined && value.plugins?.filter(Boolean).length>1){

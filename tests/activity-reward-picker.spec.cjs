@@ -38,6 +38,8 @@ for (const width of [1280, 390])
       await page.screenshot({path:testInfo.outputPath("reward-config.png")});
       await page.locator("#rewardChassisCount").fill("2");
       await page.locator("#rewardUnitLevel").selectOption("6");
+      await expect(page.locator("#rewardRentalPlugins select")).toHaveCount(8);
+      await expect(page.locator("#rewardRentalPlugins select:disabled")).toHaveCount(0);
       await page.locator("#rewardUnitTrait").selectOption("hp");
       await page.locator("#rewardUnitElite").selectOption("guts");
       await page.locator("#rewardRentalPlugins select").nth(0).selectOption("frame");
@@ -91,6 +93,8 @@ for (const width of [1280, 390])
       await page.locator("#rewardUnitType").selectOption("");
       await choose("RGM_79");
       await page.locator("#rewardUnitLevel").selectOption("6");
+      await expect(page.locator("#rewardRentalPlugins select")).toHaveCount(8);
+      await expect(page.locator("#rewardRentalPlugins select:disabled")).toHaveCount(0);
       await expect(page.locator("#rewardUnitTrait")).toHaveValue("");
       await expect(page.locator("#rewardUnitElite")).toHaveValue("");
       await page.locator("#rewardRentalUses").fill("3");

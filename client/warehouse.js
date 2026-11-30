@@ -86,10 +86,10 @@ window.WarehouseUI = (() => {
     const box=element("section","unit-growth-choices"),g=UnitGrowth.normalize(item.unitGrowth);
     for(const [kind,list,level,title] of [["trait",UnitGrowth.traits,2,"单位特性"],["elite",UnitGrowth.elites,6,"精英技能"]]){
       box.append(element("h3","",I18n.text(title)));
-      if(g[kind]){const selected=list.find(t=>t.id===g[kind]);box.append(element("p","",I18n.text(selected.name)+" · "+I18n.text(selected.description)));continue;}
+      if(g[kind]){const selected=list.find(t=>t.id===g[kind]);box.append(element("p","",I18n.text(selected.name)+" · "+UnitPreview.growthDescription(selected,kind,g)));continue;}
       if(g.level<level){box.append(element("p","","Lv"+level+" · "+I18n.text("升级后解锁")));continue;}
       const select=element("select","unit-growth-choice");select.dataset.growthKind=kind;
-      for(const feature of list){const option=element("option","",I18n.text(feature.name)+" — "+I18n.text(feature.description));option.value=feature.id;select.append(option);}
+      for(const feature of list){const option=element("option","",I18n.text(feature.name)+" — "+UnitPreview.growthDescription(feature,kind,g));option.value=feature.id;select.append(option);}
       const button=element("button","",I18n.text("选择并固定"));button.disabled=Net.started;
       button.onclick=async()=>{
         if(Net.started)return;
@@ -363,6 +363,21 @@ window.WarehouseUI = (() => {
       } catch (error) { note(error.message); showUnit(currentItem(item)); }
     };
     actions.append(relocate, sell);
+    const prefab=ART.prefabs.find(p=>p.id===item.unitId);
+    if(prefab.weaponKits.length>1){
+      const kitButton=element("button","","武器套件");
+      kitButton.id="warehouseChangeKit";kitButton.disabled=busy;
+      kitButton.onclick=()=>{
+        const panel=openPanel("武器套件"),select=element("select");
+        select.id="warehouseKitSelect";
+        for(const kit of prefab.weaponKits){const option=element("option","",UnitModels[item.unitId+"__"+kit.id].kitName);option.value=kit.id;select.append(option);}
+        select.value=item.kitId;
+        const apply=element("button","","确认"),back=element("button","","取消");
+        apply.onclick=()=>{try{if(Economy.changeStoredKit(item.id,select.value)){render();showUnit(currentItem(item));}}catch(error){note(error.message);}};
+        back.onclick=()=>showUnit(currentItem(item));panel.append(select,apply,back);
+      };
+      formActions.prepend(kitButton);
+    }
     stats.append(formActions, pilotRow, actions);
     info.append(stats);
     const basic = UnitPreview.attributePages(model, "warehouse", pilot ? { model: item.unitId + "__" + item.kitId, pilot, unitGrowth:item.unitGrowth,plugins:item.plugins } : null, {
@@ -383,10 +398,10 @@ window.WarehouseUI = (() => {
     const grid=element("div","warehouse-plugin-slots");
     UnitPlugins.normalize(item.plugins,model).forEach((id,index)=>{
       const button=element("button","warehouse-plugin-slot"),part=UnitPlugins.byId.get(id);
-      button.type="button";button.dataset.pluginSlot=index;button.disabled=index>=UnitGrowth.normalize(item.unitGrowth).level || busy || !!item.rentalUses;
+      button.type="button";button.dataset.pluginSlot=index;button.disabled=index>=UnitGrowth.slotCount(item.unitGrowth) || busy || !!item.rentalUses;
       if(item.rentalUses)button.title=I18n.text("租赁单位不能调整零件");
       if(part)button.append(pluginCard(part));
-      else button.append(element("span","plugin-slot-plus",index>=UnitGrowth.normalize(item.unitGrowth).level?"Lv"+(index+1):"+"));
+      else button.append(element("span","plugin-slot-plus",index>=UnitGrowth.slotCount(item.unitGrowth)?"Lv"+UnitGrowth.slotLevel(index):"+"));
       button.onclick=()=>showPluginPicker(item,index);grid.append(button);
     });
     slots.append(grid);

@@ -61,13 +61,15 @@ const UnitGrowth=(()=>{
   }
   return e;
  }
- const categoryCaps=role=>({'攻击':role==='general'?1:2,'防御':role==='raid'?1:2,'机动':role==='support'?1:2,'辅助':2,'特殊':1});
+ const slotCount=value=>{const level=normalize(value).level;return level===6?8:level+1;};
+ const slotLevel=index=>index<2?1:Math.min(6,index);
+ const categoryCaps=role=>({'攻击':role==='general'?2:3,'防御':role==='raid'?2:3,'机动':role==='support'?2:3,'辅助':3,'特殊':2});
  function uncappedWeapon(unit,weapon){return weapon?.slot!=='skill' && unit?.unitGrowth?.elite===(weapon?.type==='melee'?'melee_master':'shooting_master');}
  function survive(unit){if(unit.hp<=0&&unit.unitGrowth?.elite==='guts'&&!unit.growthGutsUsed){unit.hp=1;unit.growthGutsUsed=true;return true;}return false;}
  function kill(game,actor,target,model){
   if(actor.hp<=0||target.hp>0||actor.team===target.team||actor.unitGrowth?.elite!=='continuation'||actor.growthRecoveryRound===game.round)return;
   actor.growthRecoveryRound=game.round;actor.hp=Math.min(model.hp,actor.hp+Math.round(model.hp*.05));actor.en=Math.min(model.en,actor.en+Math.round(model.en*.1));
  }
- return {traits,elites,normalize,required,gain,choose,effects,categoryCaps,uncappedWeapon,survive,kill};
+ return {traits,elites,normalize,required,gain,choose,effects,slotCount,slotLevel,categoryCaps,uncappedWeapon,survive,kill};
 })();
 if(typeof module!=="undefined")module.exports=UnitGrowth;

@@ -721,14 +721,14 @@ const Economy = (() => {
     return commit(next);
   }
   function setStoredPlugin(id, slot, pluginId) {
-    if (!Number.isInteger(slot) || slot < 0 || slot > 5) throw Error("零件槽位无效");
+    if (!Number.isInteger(slot) || slot < 0 || slot > 7) throw Error("零件槽位无效");
     return changeStoredPlugins(id, slot, pluginId);
   }
   function clearStoredPlugins(id) {
     return changeStoredPlugins(id, null, null);
   }
   function changeStoredPlugins(id, slot, pluginId) {
-    if (slot !== null && (!Number.isInteger(slot) || slot < 0 || slot > 5)) throw Error("零件槽位无效");
+    if (slot !== null && (!Number.isInteger(slot) || slot < 0 || slot > 7)) throw Error("零件槽位无效");
     const next = snapshot(),
       item = [...next.storage.units, ...next.storage.ships].find((item) => item.id === id);
     if (!item) throw Error("库存单位不存在");

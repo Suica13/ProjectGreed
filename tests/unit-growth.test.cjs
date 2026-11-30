@@ -11,16 +11,16 @@ test('separate COST thresholds, surplus and immutable selections',()=>{
 test('legacy slots are returned to inventory without repairing chassis',()=>{
  const {E}=economy();E.creditActivity({id:'old',matchId:'old',money:0,supplies:0,inventory:{RGM_79:1},pluginInventory:{frame:1,armor:1,generator:1}});E.receiveDeliveries();
  const save=E.snapshot(),item=save.storage.units[0];delete item.unitGrowth;item.plugins=['frame','armor','generator',null];const old=P.apply(base,item.plugins);item.hp=Math.round(old.hp*.5);item.en=Math.round(old.en*.5);delete save.pluginInventory;
- const migrated=economy(save).E,s=migrated.snapshot().storage.units[0];assert.equal(s.unitGrowth.level,1);assert.deepEqual(Array.from(s.plugins),['frame',null,null,null,null,null]);assert.equal(migrated.pluginQuantity('armor'),1);assert.equal(migrated.pluginQuantity('generator'),1);assert.equal(s.hp,Math.round(P.apply(base,s.plugins,s.unitGrowth).hp*.5));
- assert.throws(()=>migrated.setStoredPlugin(s.id,1,'armor'));
+ const migrated=economy(save).E,s=migrated.snapshot().storage.units[0];assert.equal(s.unitGrowth.level,1);assert.deepEqual(Array.from(s.plugins),['frame','armor',null,null,null,null,null,null]);assert.equal(migrated.pluginQuantity('armor'),0);assert.equal(migrated.pluginQuantity('generator'),1);assert.equal(s.hp,Math.round(P.apply(base,s.plugins,s.unitGrowth).hp*.5));
+ assert.throws(()=>migrated.setStoredPlugin(s.id,2,'generator'));
 });
 test('category caps and physical level are enforced by formation rules',()=>{
  for(const role of ['raid','general','support','normal']){
-  const model={...base,combatRole:role},caps=U.categoryCaps(role);assert.equal(caps['特殊'],1);
+  const model={...base,combatRole:role},caps=U.categoryCaps(role);assert.equal(caps['特殊'],2);
   const defense=P.catalog.filter(p=>p.category==='防御'&&P.allowed(p,model)).slice(0,caps['防御']+1).map(p=>p.id);
   assert.throws(()=>P.normalize(defense,model,level(6)));
  }
- assert.throws(()=>G.validateFormation([{unitId:'RGM_79',kitId:'beam_spray',plugins:['frame','antenna']}],Infinity));
+ assert.throws(()=>G.validateFormation([{unitId:'RGM_79',kitId:'beam_spray',plugins:['frame','antenna','generator']}],Infinity));
  assert.equal(G.validateFormation([{unitId:'RGM_79',kitId:'beam_spray',unitGrowth:level(2),plugins:['frame','antenna']}],Infinity).length,1);
 });
 test('trait scaling, elite attributes and base-cost requirements',()=>{
@@ -91,4 +91,16 @@ test('active contact loans migrate to level six, can fit parts and choose perman
  const ready=reload.snapshot();ready.contactTasks[0].status='ready';ready.contactTasks[0].progress=999;
  const deliver=economy(ready).E;assert(deliver.completeContactTask('anaheim-8'));assert.equal(deliver.pluginQuantity('frame'),1);
  assert(!deliver.snapshot().storage.units.some(i=>i.id===loan.id));
+});
+
+test('slot progression opens two initial slots and both final slots at level six',()=>{
+ assert.deepEqual([1,2,3,4,5,6].map(n=>U.slotCount(level(n))),[2,3,4,5,6,8]);
+ for(const index of [6,7]){
+  const slots=Array(8).fill(null);slots[index]='frame';
+  assert.throws(()=>P.normalize(slots,base,level(5)));
+  assert.equal(P.normalize(slots,base,level(6))[index],'frame');
+ }
+ const {E}=economy();E.creditActivity({id:'eight-slots',matchId:'eight-slots',money:0,supplies:0,unitRewards:[{unitId:'RGM_79',count:1,unitGrowth:level(6)}],pluginInventory:{frame:1}});E.receiveDeliveries();
+ const id=E.snapshot().storage.units[0].id;assert(E.setStoredPlugin(id,7,'frame'));
+ assert.equal(economy(E.snapshot()).E.snapshot().storage.units[0].plugins[7],'frame');
 });

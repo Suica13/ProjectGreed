@@ -823,6 +823,11 @@
     "RX_80PR_SpaceType": {
       "/weapons/EF_Minigun/attackRounds": -1,
       "/weapons/EF_Minigun_L/attackRounds": -1
+    },
+    "MS_14JG": {
+      "/weapons/ZN_MS_14JG_BMG/damageComponents/beam": 187.5,
+      "/weapons/ZN_MS_14JG_BMG/attackRounds": 1,
+      "/weapons/ZN_MS_14JG_BMG_Sniper_Aim/damageComponents/beam": 6000
     }
   },
   "weapons": {
