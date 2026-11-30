@@ -250,11 +250,11 @@ const ContractUI = (() => {
     if (dialog.open) renderList();
     receivePresentation(value);
   }
-  function drawCoverage(ctx, geo) {
+  function drawCoverage(ctx, geo, intel = snapshot?.game?.intel) {
     const state = snapshot?.contract;
     if (!state || snapshot.game?.winner !== null) return;
     ctx.save();
-    for(const box of state.containers||[]){
+    for(const box of ContractMode.visibleContainers(state, intel)){
       const size=Math.max(6,geo.tile*.9);
       const x=geo.ox+(box.x+.5)*geo.tile,y=geo.oy+(box.y+.5)*geo.tile;
       const texture=ContainerTexture.get(box.itemId);

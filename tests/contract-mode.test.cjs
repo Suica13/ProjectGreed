@@ -1883,3 +1883,38 @@ for(const difficulty of [1,4,6,7,8,9,10]) test(`rebalanced N${difficulty} defens
   if(o.type==='factory')for(const id of o.targets){const u=g.units.find(u=>u.id===id);assert(Math.abs(u.hp-(20000+(difficulty-1)*5000)*.65)<=1);}
  }
 });
+
+
+test("reward containers follow team fog visibility in both snapshot paths", (t) => {
+  const f = fixture(t);
+  f.room.game.fogMode = "full";
+  const intel = G.sensors.view(f.room.game, 0);
+  const visible = new Set(intel.visibleCells);
+  const seen = intel.visibleCells[0].split(",").map(Number);
+  let hidden;
+  for (let y = 0; y < f.room.game.tiles.length && !hidden; y++)
+    for (let x = 0; x < f.room.game.tiles[y].length; x++)
+      if (!visible.has(x + "," + y)) { hidden = [x, y]; break; }
+  assert(hidden);
+  const boxes = [
+    { id: "seen-box", x: seen[0], y: seen[1], itemId: "reward" },
+    { id: "hidden-box", x: hidden[0], y: hidden[1], itemId: "reward" },
+  ];
+  f.room.game.contract.containers = boxes;
+  const check = (ids) => {
+    f.engine.broadcast(f.room);
+    const frame = f.frames.get(f.clients[0]);
+    assert.deepEqual(frame.contract.containers.map(b => b.id), ids);
+    assert.deepEqual(frame.game.contract.containers.map(b => b.id), ids);
+    assert.equal(f.room.game.contract.containers.length, 2);
+  };
+  check(["seen-box"]);
+  boxes[1].x = seen[0]; boxes[1].y = seen[1];
+  check(["seen-box", "hidden-box"]);
+  boxes[1].x = hidden[0]; boxes[1].y = hidden[1];
+  check(["seen-box"]);
+  f.room.game.fogMode = "disabled";
+  check(["seen-box", "hidden-box"]);
+  assert.equal(C.visibleContainers({containers: boxes}, null).length, 2);
+  assert.deepEqual(C.visibleContainers({containers: boxes}, {visibleCells: []}), []);
+});

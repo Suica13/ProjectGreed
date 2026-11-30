@@ -782,7 +782,7 @@ function createRoomEngine({
     let { seed, partSeed, ...view } = game;
     if (game.contract) {
       const {seed: contractSeed, ...contract} = game.contract;
-      view.contract = contract;
+      view.contract = { ...contract, containers: Contract.visibleContainers(contract, intel) };
     }
     if (game.mission?.protect)
       view.mission = { ...game.mission, objectives: Mission.objectives(game, G) };
@@ -1058,7 +1058,7 @@ function createRoomEngine({
         .filter((battle) => !combats.includes(battle))
         .map(effectBattle),
       phase: room.phase,
-      contract: Contract.view(room, G, roomBattleEconomy().settlementMultipliers(getRewardMultipliers())),
+      contract: Contract.view(room, G, roomBattleEconomy().settlementMultipliers(getRewardMultipliers()), intel),
       contactTaskStatus: Contract.commissionStatus(room, G, recipient),
       pending,
       reactions,

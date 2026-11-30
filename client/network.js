@@ -263,11 +263,8 @@ const Net = (() => {
       ...intent.fields,
     };
     if (profileActions.has(intent.action) && n.snapshot?.settings.mode !== "campaign") {
-      message.licenses = Economy.snapshot().licenses;
-      message.crewStock = Economy.snapshot().crewStock;
-      message.contactTasks = Economy.snapshot().contactTasks;
+      Object.assign(message, Economy.connectionProfile());
       if (!n.snapshot?.started || n.snapshot?.phase === "assembly") message.storedUnits = Economy.storedUnits();
-      Object.assign(message, Economy.normalizeStock(Economy.snapshot()));
       message.technologyPoints = Development.pointSnapshot();
       if (!n.snapshot?.started) message.researched = Development.researchSnapshot();
     }
@@ -595,11 +592,8 @@ const Net = (() => {
           researched: Development.researchSnapshot(),
           technologyPoints: Development.pointSnapshot(),
           technologyLimitFaction: DevelopmentUI.selectedFaction(),
-          licenses: Economy.snapshot().licenses,
-          crewStock: Economy.snapshot().crewStock,
+          ...Economy.connectionProfile(),
           storedUnits: Economy.storedUnits(),
-          contactTasks: Economy.snapshot().contactTasks,
-          ...Economy.normalizeStock(Economy.snapshot()),
           roomMode: mode === "create" ? byId("newRoomMode").value : undefined,
           mode,
           room,

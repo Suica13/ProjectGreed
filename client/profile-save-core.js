@@ -6,6 +6,7 @@ const ProfileSave = (() => {
   const { packClaims, unpackClaims } = SaveCodec;
   function encodeData(value = exportData()) {
     const clean = validate(value);
+    const economy = SaveCodec.packStorage(packClaims(clean.economy));
     const roster = Object.values(clean.pilots).flatMap((store) => store.pilots);
     const formations = Object.fromEntries(
       Object.entries(clean.formations).map(([faction, formation]) => [
@@ -17,17 +18,17 @@ const ProfileSave = (() => {
     );
     return {
       ...clean,
-      schemaVersion: 3,
+      schemaVersion: economy.storagePacked ? 4 : 3,
       createdAt: value.createdAt || new Date().toISOString(),
       formations,
       development: packClaims(clean.development),
-      economy: packClaims(clean.economy),
+      economy,
     };
   }
   function validate(value) {
     // Detect the file format, independently of the client receiving it.
     if (value?.format === "ProjectGreed-app-store") return fromNativeSnapshot(value);
-    if (value?.format !== "ProjectGreed-profile" || ![1, 2, 3].includes(value.schemaVersion))
+    if (value?.format !== "ProjectGreed-profile" || ![1, 2, 3, 4].includes(value.schemaVersion))
       throw Error("不支持的个人存档格式");
     if (value.schemaVersion >= 2)
       value = {
@@ -37,7 +38,7 @@ const ProfileSave = (() => {
       };
     if (typeof ProfileReset !== "undefined" && ProfileReset.needsReset(value.economy))
       value=ProfileReset.portable(value,Economy.initial());
-    if (value.schemaVersion === 3) {
+    if (value.schemaVersion >= 3) {
       const roster = Object.values(value.pilots || {}).flatMap((store) => store?.pilots || []);
       const ids = new Set(roster.map((pilot) => pilot?.id));
       for (const formation of Object.values(value.formations || {}))

@@ -23,15 +23,15 @@ test("MS command activates strictly above 100 and its painted cells match actual
 });
 test("MS command range draws for its selection or an affected ally and leaves supply visuals independent",()=>{
   const {game,a,b,enemy}=fixture();
-  const context=vm.createContext({Rules:G,game});
+  const context=vm.createContext({Rules:G,game,MapCamera:{rangeVisible:()=>true}});
   vm.runInContext(fs.readFileSync("client/unit-identity.js","utf8")+";globalThis.identity=UnitIdentity;",context);
   let fills=0;
-  const ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},fillRect(){fills++;}};
+  const ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},setLineDash(){},stroke(){fills++;},fillRect(){assert.fail("aura must not fill terrain");}};
   const draw=selected=>{fills=0;context.identity.drawCommandAura(ctx,a,{x:0,y:0},32,selected);return fills;};
   assert.equal(draw(a),0);
   a.pilot.stats.leadership=101;
-  assert.equal(draw(a),G.commandCells(game,a).length);
-  assert.equal(draw(b),G.commandCells(game,a).length);
+  assert.equal(draw(a),1);
+  assert.equal(draw(b),1);
   assert.equal(draw(enemy),0);assert.equal(draw(null),0);
   b.x=20;assert.equal(draw(b),0);
 });

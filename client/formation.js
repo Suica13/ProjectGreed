@@ -71,6 +71,7 @@ const Formation = (() => {
   } else {
     pilotStore.pilots = pilotStore.pilots.map((pilot) => PilotSystem.custom(pilot));
   }
+  function storedItems() { const storage=Economy.storageSnapshot(); return [...storage.units,...storage.ships]; }
   function activePilots() { return pilotStore.pilots.filter(p=>!p.inDormStorage); }
   for(const ace of [false,true]) {
     const limit=ace?Economy.acePilotLimit():Economy.customPilotLimit();
@@ -95,9 +96,27 @@ const Formation = (() => {
       return false;
     }
   }
+  async function compactSavedPortraits() {
+    const replacements=[], cache=new Map();
+    for (const pilot of pilotStore.pilots) {
+      const source=pilot.uploadedPortrait;
+      if (!source || source.length<=ProfileStorage.portraitTargetLength) continue;
+      try {
+        if (!cache.has(source)) cache.set(source,ProfileStorage.compactPortrait(source));
+        const compact=await cache.get(source);
+        replacements.push({pilot,source,compact});
+      } catch { /* Keep unreadable legacy images intact. */ }
+    }
+    const applied=replacements.filter(({pilot,source})=>pilotStore.pilots.includes(pilot)&&pilot.uploadedPortrait===source);
+    if (!applied.length) return;
+    for (const {pilot,compact} of applied) pilot.uploadedPortrait=compact;
+    if (!savePilots()) for (const {pilot,source} of applied) pilot.uploadedPortrait=source;
+  }
+  // Decode asynchronously so a large roster never blocks room connection.
+  setTimeout(()=>compactSavedPortraits(),0);
   function hydratePilots(entries) {
     entries = ProfileMigrations.formationUnits(entries);
-    const items = [...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships];
+    const items = storedItems();
     const assigned = entries.map((entry) => {
       let index = entry.stockId ? items.findIndex((item) => item.id === entry.stockId) : items.findIndex((item) => item.unitId === entry.unitId && item.kitId === entry.kitId);
       if (index < 0 && !entry.stockId) index = items.findIndex((item) => item.unitId === entry.unitId);
@@ -153,7 +172,7 @@ const Formation = (() => {
   }
   function saveStoredPilot(entry, profile) {
     const entries = draft.length ? draft : current(),
-      items = [...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships].filter((item) => !item.destroyed);
+      items = storedItems().filter((item) => !item.destroyed);
     for (const candidate of entries) {
       let index = candidate.stockId ? items.findIndex((item) => item.id === candidate.stockId) : items.findIndex((item) => item.unitId === candidate.unitId && item.kitId === candidate.kitId);
       if (index < 0 && !candidate.stockId) index = items.findIndex((item) => item.unitId === candidate.unitId);
@@ -218,7 +237,7 @@ const Formation = (() => {
     const pickerOpen = !byId("formationUnitPicker").hidden;
     byId("formationMain").inert = true;
     const opened = WarehouseUI.openItem(stockId, () => {
-      const available = new Set([...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships].map((item) => item.id));
+      const available = new Set(storedItems().map((item) => item.id));
       for (let i = draft.length - 1; i >= 0; i--) if (draft[i].stockId && !available.has(draft[i].stockId)) removeEntry(i);
       draft = hydratePilots(draft);
       saveDraft();
@@ -323,7 +342,7 @@ const Formation = (() => {
     const id = byId("formationPrefab").value,
       prefab = Rules.catalog.prefabs.find((p) => p.id === id);
     const kit = prefab && (pickerKits.get(id) || Economy.defaultKit(id) || prefab.weaponKits[0].id);
-    const stored = [...Economy.snapshot().storage.units,...Economy.snapshot().storage.ships].find(item=>item.id===selectedStoredId);
+    const stored = storedItems().find(item=>item.id===selectedStoredId);
     const unit = kit && UnitPlugins.apply(UnitModels[id + "__" + kit],stored?.plugins,stored?.unitGrowth);
     const count = element(
       "span",
@@ -1122,7 +1141,7 @@ const Formation = (() => {
       "inventory-attention",
       !!shortagePlan.items.length,
     );
-    const storedById = new Map([...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships].map(item=>[item.id,item]));
+    const storedById = new Map(storedItems().map(item=>[item.id,item]));
     const list = byId("formationUnits"),
       scrollTop = list.scrollTop;
     list.replaceChildren();
@@ -1289,7 +1308,7 @@ const Formation = (() => {
       board.onclick = () => openBoarding(i);
       const kitButton = element("button", "formation-kit-button", "切换套件");
       kitButton.onclick = () => openKitPicker(i);
-      const physical = [...Economy.snapshot().storage.units,...Economy.snapshot().storage.ships].find(item=>item.id===entry.stockId);
+      const physical = storedItems().find(item=>item.id===entry.stockId);
       const forms = NormalForms.options(ART, entry.unitId, physical?.armorOrigin);
       const transform = element("button", "formation-transform-button", "变形");
       transform.hidden = !forms.length;
@@ -1615,7 +1634,7 @@ const Formation = (() => {
       (byId("formationPilotSort").value === "level" ? b.level - a.level : 0) ||
       I18n.pilotName(a).localeCompare(I18n.pilotName(b), I18n.language));
     const personalPilots = document.createDocumentFragment();
-    const storedAssignments = [...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships];
+    const storedAssignments = storedItems();
     for (const profile of [PilotSystem.generalPMC("pmc-general-" + (entry.stockId || "formation-" + index), command), ...available]) {
       const id = profile?.id || null,
         selected = (entry.customPilot?.id || null) === id,
@@ -1916,7 +1935,7 @@ const Formation = (() => {
   byId("addFormationUnit").onclick = () => {
     const prefab = Rules.catalog.prefabs.find((p) => p.id === byId("formationPrefab").value);
     if (!prefab || !pickerCompatible(prefab)) return;
-    const stored = [...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships].find((item) => item.id === selectedStoredId && !item.destroyed);
+    const stored = storedItems().find((item) => item.id === selectedStoredId && !item.destroyed);
     if (!stored || stored.unitId !== prefab.id || draft.some((entry) => entry.stockId === stored.id)) return note("出战库存不足");
     if (!canAddUnit(UnitPlugins.apply(UnitModels[stored.unitId+"__"+stored.kitId],stored.plugins,stored.unitGrowth))) return note("单位禁用，或与当前阵营不匹配。");
     if (points(draft) + pickerWeight() > unitLimit()) return note("已达到编组单位点数上限。");
@@ -1958,7 +1977,7 @@ const Formation = (() => {
     const previous = byId("formationCatalog").querySelector('[aria-selected="true"]');
     if (previous !== card) previous?.setAttribute("aria-selected", "false");
     card.setAttribute("aria-selected", "true");
-    const stored = [...Economy.snapshot().storage.units,...Economy.snapshot().storage.ships].find(item=>item.id===selectedStoredId);
+    const stored = storedItems().find(item=>item.id===selectedStoredId);
     byId("addFormationUnit").disabled =
       points(draft) + pickerWeight() > unitLimit() || !canAddUnit(stored?UnitPlugins.apply(UnitModels[stored.unitId+"__"+stored.kitId],stored.plugins,stored.unitGrowth):prefab);
     renderPickerCost();
@@ -1968,7 +1987,7 @@ const Formation = (() => {
       allowed = new Set(UnitCatalog.select(byId("formationSearch").value, catalogFilters, PlayerProfile.allows, true).map((prefab) => prefab.id)),
       prefabs = new Map(Rules.catalog.prefabs.map((prefab) => [prefab.id, prefab])),
       used = new Set(draft.map((entry) => entry.stockId).filter(Boolean)),
-      storage = Economy.snapshot().storage,
+      storage = Economy.storageSnapshot(),
       stored = [...storage.units.slice().sort((a,b)=>a.slot-b.slot), ...storage.ships.slice().sort((a,b)=>a.slot-b.slot)],
       order = new Map(stored.map((item,index)=>[item.id,index])), sort = byId("formationSort").value,
       items = stored.filter((item) => allowed.has(item.unitId) && pickerCompatible(prefabs.get(item.unitId)));
@@ -2227,7 +2246,7 @@ const Formation = (() => {
     return proceed();
   }
   function checkLicenses(entries, proceed) {
-    const stock = new Map([...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships].filter((item) => !item.destroyed).map((item) => [item.id, item]));
+    const stock = new Map(storedItems().filter((item) => !item.destroyed).map((item) => [item.id, item]));
     if (entries.some((entry) => !entry.stockId || stock.get(entry.stockId)?.unitId !== entry.unitId || stock.get(entry.stockId)?.kitId !== entry.kitId)) {
       GameDialog.alert("编组包含不在格纳库中的单位，请重新编组。");
       return;
@@ -2690,7 +2709,7 @@ const Formation = (() => {
     if (Net.started || Net.awaiting || revivalPending || !canEditRoom()) return;
     const member = Net.snapshot?.members?.find(m => m.id === Net.snapshot.you?.id),
       entries = member?.formationPreset?.units || current(),
-      stored = Economy.snapshot().storage,
+      stored = Economy.storageSnapshot(),
       available = [...stored.units, ...stored.ships], selected = [];
     for (const entry of entries) {
       const index = entry.stockId ? available.findIndex(u => u.id === entry.stockId)
@@ -3030,28 +3049,7 @@ const Formation = (() => {
         });
         img = await load(dataURL);
       }
-      const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 128;
-      const ctx = canvas.getContext("2d"),
-        side = Math.min(img.naturalWidth, img.naturalHeight);
-      ctx.fillStyle = "#152430";
-      ctx.fillRect(0, 0, 128, 128);
-      ctx.drawImage(
-        img,
-        (img.naturalWidth - side) / 2,
-        (img.naturalHeight - side) / 2,
-        side,
-        side,
-        0,
-        0,
-        128,
-        128,
-      );
-      let data;
-      for (const quality of [0.85, 0.65, 0.4, 0.2]) {
-        data = canvas.toDataURL("image/jpeg", quality);
-        if (data.length <= PilotSystem.maxPortraitLength) break;
-      }
+      const data = ProfileStorage.encodePortrait(img);
       PilotSystem.portraitData(data);
       if (pilotEdit !== editing) return;
       savePilotIdentity({ uploadedPortrait: data });

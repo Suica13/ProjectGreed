@@ -2012,7 +2012,13 @@ const ContractMode = (() => {
     log("[合约模式] 完成事件：" + objective.name + (arrived ? "，敌方运输机搭载追击部队入场。" : "。"));
   }
 
-  function view(room, G, multipliers = { money: 1, supplies: 1, technology: 1 }) {
+  function visibleContainers(state, intel) {
+    const containers = state?.containers || [];
+    if (!intel) return containers;
+    const cells = new Set(intel.visibleCells || []);
+    return containers.filter(box => cells.has(box.x + "," + box.y));
+  }
+  function view(room, G, multipliers = { money: 1, supplies: 1, technology: 1 }, intel = null) {
     const state = room.game?.contract;
     if (!state) return null;
     const round = (n) => Math.round(n / 25) * 25,
@@ -2020,6 +2026,7 @@ const ContractMode = (() => {
     const { seed: privateSeed, ...publicState } = structuredClone(state);
     return {
       ...publicState,
+      containers: visibleContainers(publicState, intel),
       difficulty: scenarioConfig(room.settings),
       completed: state.objectives.filter((o) => o.status === "completed").length,
       participants: progress(room, G),
@@ -2061,6 +2068,7 @@ const ContractMode = (() => {
     poll,
     action,
     view,
+    visibleContainers,
     reward,
     canExtract,
     extractionZones,

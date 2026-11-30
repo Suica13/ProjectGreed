@@ -2456,3 +2456,10 @@ body.replay-active #gameScene .hud-terrain-strip {
     flex-wrap:wrap;
   }
 }
+
+/* Keep range inspection on its own row at narrow viewport widths. */
+#gameScene #mapRangeFilter { width:130px; min-width:0; min-height:32px; padding:3px; font-size:12px; }
+@media(max-width:700px) {
+  #gameScene .hud-phase-controls > .map-camera-controls { flex-wrap:wrap; }
+  #gameScene #mapRangeFilter { order:10; flex-basis:100%; width:100%; }
+}

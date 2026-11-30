@@ -1959,18 +1959,22 @@ function drawMapFrame(now) {
           ctx.fillRect(px + sx * (tile - size), py + sy * (tile - size), size, size);
         }
       }
-      if (!immersive && moveHighlights.has(Rules.key(x, y))) {
+      if (!immersive && MapCamera.rangeVisible("move") && moveHighlights.has(Rules.key(x, y))) {
         ctx.fillStyle = "#63caff2d";
         ctx.fillRect(px + 2, py + 2, tile - 4, tile - 4);
         ctx.strokeStyle = "#6ac6f05f";
         ctx.strokeRect(px + 2, py + 2, tile - 4, tile - 4);
       }
-      if (!immersive && attackArea.has(Rules.key(x, y))) {
-        ctx.fillStyle = "rgba(242, 107, 115, 0.25)";
-        ctx.fillRect(px + 2, py + 2, tile - 4, tile - 4);
-        ctx.strokeStyle = "#f26b73aa";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(px + 2, py + 2, tile - 4, tile - 4);
+      if (!immersive && MapCamera.rangeVisible("attack") && attackArea.has(Rules.key(x, y))) {
+        // Corner marks preserve the movement fill in overlapping cells.
+        ctx.strokeStyle = "#ff8790";
+        ctx.lineWidth = 1.5;
+        const inset = Math.min(3, tile * .15), length = Math.max(1, tile * .22);
+        ctx.beginPath();
+        for (const [cx, cy, dx, dy] of [[px+inset,py+inset,1,1],[px+tile-inset,py+tile-inset,-1,-1]]) {
+          ctx.moveTo(cx, cy + dy * length);ctx.lineTo(cx, cy);ctx.lineTo(cx + dx * length, cy);
+        }
+        ctx.stroke();
       }
       if (!immersive && chosen && mode === "attack-weapons") {
         const aiming = AttackControls.targetFor(chosen);
@@ -2029,7 +2033,7 @@ function drawMapFrame(now) {
   const intel =
     Net.snapshot?.phase === "playback" ? Net.snapshot.combatIntel || game.intel : game.intel;
   EnvironmentVisuals.fog(ctx, intel, ox, oy, tile);
-  ContractUI.drawCoverage(ctx, {ox,oy,tile});
+  ContractUI.drawCoverage(ctx, {ox,oy,tile}, intel);
   window.BattlefieldUI?.draw(ctx, ox, oy, tile);
   // The clip remains available for individual effects opting out of fog visibility.
   const visibilityClip = EnvironmentVisuals.visibilityClip(intel, ox, oy, tile);

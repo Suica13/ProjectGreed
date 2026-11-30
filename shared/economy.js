@@ -455,6 +455,12 @@ const Economy = (() => {
     next.claimed = { ...next.claimed, [award.id]: award.matchId };
     return commit(next);
   }
+  function connectionProfile() {
+    // Only the fields used by room validation; omit receipts and base UI state.
+    return structuredClone({licenses:state.licenses,crewStock:state.crewStock,
+      contactTasks:state.contactTasks,...normalizeStock(state)});
+  }
+  function storageSnapshot() { return structuredClone(state.storage); }
   function storedUnits() {
     return warehouse.profile([...state.storage.units, ...state.storage.ships], modelsForUnits());
   }
@@ -1354,6 +1360,8 @@ const Economy = (() => {
     facilityUpgradeOffer,
     upgradeFacility,
     storedUnits,
+    connectionProfile,
+    storageSnapshot,
     setStoredPilot,
     dismissPilot,
     reorderStoredUnits,

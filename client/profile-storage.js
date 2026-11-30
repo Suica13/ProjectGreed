@@ -113,6 +113,29 @@ const ProfileStorage = (() => {
       }),
     }));
   }
-  return { inspect, replace, compactSquads, expandSquads };
+  // UI portraits are tiny; cap new data at 4 KiB while accepting legacy saves.
+  const portraitTargetLength = 4096;
+  function encodePortrait(image) {
+    const canvas=document.createElement("canvas"), side=Math.min(image.naturalWidth,image.naturalHeight);
+    if (!side) throw Error("头像尺寸无效");
+    const size=128;
+    canvas.width=canvas.height=size;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#152430";ctx.fillRect(0,0,size,size);
+    ctx.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,size,size);
+    for (const quality of [.72,.55,.4,.25,.15,.08,.04]) {
+      const data=canvas.toDataURL("image/jpeg",quality);
+      if (data.length<=portraitTargetLength) return data;
+    }
+    throw Error("头像压缩失败");
+  }
+  async function compactPortrait(data) {
+    if (!data || data.length<=portraitTargetLength) return data;
+    const image=await new Promise((resolve,reject)=>{
+      const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error("无法读取头像"));img.src=data;
+    });
+    return encodePortrait(image);
+  }
+  return { inspect, replace, compactSquads, expandSquads, encodePortrait, compactPortrait, portraitTargetLength };
 })();
 if (typeof module !== "undefined") module.exports = ProfileStorage;

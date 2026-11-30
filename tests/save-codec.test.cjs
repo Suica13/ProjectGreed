@@ -9,6 +9,7 @@ const G = require("../shared/rules.js"),
 function api() {
   const context = vm.createContext({
     SaveCodec: codec,
+    Warehouse: require("../shared/warehouse.js"),
     Rules: G,
     PilotSystem,
     structuredClone,
@@ -179,4 +180,20 @@ test("portable and native imports preserve a carrier formation exceeding the for
   );
   const native = { format: "ProjectGreed-app-store", version: 1, revision: 3, values };
   assert.equal(save.validate(native).formations.PMC.squads[0].units.length, units.length);
+});
+
+test('v4 portable and native saves retain full warehouses, pilots and exact chassis condition',()=>{
+ const save=api(),input=fixture(),E=require('../shared/economy'),W=require('../shared/warehouse');
+ input.economy=E.initial();input.economy.baseFacilities={version:2,levels:{hq:5,factory:5,giantFactory:5,beacon:3,academy:5}};
+ input.economy.inventory={RGM_79:110,Medea:44};input.economy.storage=W.empty();
+ const clean=save.validate(input),item=clean.economy.storage.units[0];
+ item.hp=25;item.brokenParts={head:true};item.pilotId='custom-codec';item.rentalUses=2;
+ const expected=save.validate(clean),packed=save.encodeData(expected);
+ assert.equal(packed.schemaVersion,4);assert(packed.economy.storagePacked);
+ assert.deepEqual(plain(save.validate(packed)),plain(expected));
+ const writes=Object.fromEntries(save.storageEntries(packed));
+ assert.deepEqual(codec.parse(writes[E.key]),plain(expected.economy));
+ assert.equal(plain(save.validate(packed)).pilots.PMC.pilots[0].uploadedPortrait,input.pilots.PMC.pilots[0].uploadedPortrait);
+ const broken=plain(packed);broken.economy.storagePacked.storage.units[0][0]=-1;
+ assert.throws(()=>save.validate(broken));
 });

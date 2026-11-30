@@ -114,6 +114,7 @@ test("supply ranges use footprint cells below sprites, appear for selected enemy
       key: (x, y) => x + "," + y,
       models: { ship: { ship: true } },
     },
+    MapCamera: {rangeVisible: () => true},
     game: {},
     Deployment: {},
     Math,
@@ -130,11 +131,10 @@ test("supply ranges use footprint cells below sprites, appear for selected enemy
       beginPath() {},
       moveTo() {},
       lineTo() {},
-      fillRect(...a) {
-        arcs.push(a);
-      },
+      fillRect() { assert.fail("aura must not fill terrain"); },
+      setLineDash(dash) { this.dash = dash; },
       fill() {},
-      stroke() {},
+      stroke() { arcs.push(this.dash); },
     };
   const ship = { id: "s", model: "ship", ownerSeat: 1, team: 1 };
   sandbox.identity.drawCommandAura(ctx, ship, { x: 0, y: 0 }, 64, null);
@@ -147,8 +147,8 @@ test("supply ranges use footprint cells below sprites, appear for selected enemy
   assert.equal(arcs.length, 2);
   sandbox.identity.drawCommandAura(ctx, ship, { x: 0, y: 0 }, 64, { id: "c", team: 0, x: 0, y: 0 });
   assert.equal(arcs.length, 2);
-  assert.equal(arcs[0][2], 64);
-  assert.equal(ctx.fillStyle, "#35d6c130");
+  assert.deepEqual(Array.from(arcs[0]), [2, 4]);
+  assert.equal(ctx.strokeStyle, "#51e5d3");
   for (const p of G.catalog.prefabs) assert.ok(!p.layers.some((l) => /^Ring/.test(l.texture)));
   const app = fs.readFileSync("client/app.js", "utf8");
   assert.ok(

@@ -104,7 +104,7 @@ const Warehouse = (() => {
   // Profile import only. Match actions never accept replacement combat resources.
   function profile(items, models) {
     if (items === undefined) return undefined;
-    if (!Array.isArray(items) || items.length > 80) throw Error("库存单位状态无效");
+    if (!Array.isArray(items) || items.length > 154) throw Error("库存单位状态无效");
     const ids = new Set();
     return items.map((item) => {
       const model = models[item.unitId + "__" + item.kitId];

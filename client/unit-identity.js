@@ -190,26 +190,23 @@ const UnitIdentity = (() => {
     if (!selectedUnit) return;
     const self = selectedUnit.id === unit.id, ally = selectedUnit.team === unit.team,
       aura = Rules.commandAura(unit);
-    if (aura.active && (self || (ally && Rules.dist(unit, selectedUnit) <= aura.radius))) {
-      const colors = {cmdAtk:["#f5797130","#f57971bb"],cmdDef:["#f3ce6830","#f3ce68bb"],cmdCom:["#73baff30","#73baffbb"]},
-        palette = colors[aura.kinds[0]?.type] || colors.cmdCom;
-      drawAuraArea(ctx, unit, position, tile, Rules.commandCells(game, unit), ...palette);
+    if (MapCamera.rangeVisible("command") && aura.active && (self || (ally && Rules.dist(unit, selectedUnit) <= aura.radius))) {
+      drawAuraArea(ctx, unit, position, tile, Rules.commandCells(game, unit), "#f3ce68", [8, 5]);
     }
-    if (Rules.modelOf(unit).supplyAura && (self || (ally && Rules.inSupplyRange(unit, selectedUnit))))
-      drawAuraArea(ctx, unit, position, tile, Rules.supplyCells(game, unit), "#35d6c130", "#51e5d3bb");
+    if (MapCamera.rangeVisible("supply") && Rules.modelOf(unit).supplyAura && (self || (ally && Rules.inSupplyRange(unit, selectedUnit))))
+      drawAuraArea(ctx, unit, position, tile, Rules.supplyCells(game, unit), "#51e5d3", [2, 4]);
   }
-  function drawAuraArea(ctx, unit, position, tile, area, fill, stroke) {
+  function drawAuraArea(ctx, unit, position, tile, area, stroke, dash) {
     const center = Rules.center(unit);
     const occupied = new Set(area.map((c) => Rules.key(c.x, c.y)));
     ctx.save();
-    ctx.fillStyle = fill;
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dash);
     ctx.beginPath();
     for (const c of area) {
       const x = position.x + (c.x - center.x - 0.5) * tile;
       const y = position.y + (c.y - center.y - 0.5) * tile;
-      ctx.fillRect(x, y, tile, tile);
       for (const [dx, dy, ax, ay, bx, by] of [
         [0, -1, 0, 0, 1, 0],
         [1, 0, 1, 0, 1, 1],

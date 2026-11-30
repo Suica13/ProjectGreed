@@ -1,6 +1,14 @@
 /* 地图视图与格子坐标分开；缩放和平移不会改变单位实际位置。 */
 const MapCamera = (() => {
   const canvas = byId("map");
+  const rangeFilter = byId("mapRangeFilter");
+  rangeFilter.onchange = () => drawMap(performance.now());
+  function rangeVisible(kind) {
+    // Action previews stay visible even when hidden by the inspection filter.
+    if (kind === "move" && mode === "move") return true;
+    if (kind === "attack" && ["attack-target", "attack-weapons", "target"].includes(mode)) return true;
+    return rangeFilter.value === "all" || rangeFilter.value === kind;
+  }
   const cellScale = ART.presentation.mapCellScale || 1;
   const gridScale = Rules.mapCellPixels / 64;
   const zoomStep = 1.25;
@@ -312,6 +320,7 @@ const MapCamera = (() => {
           box,
         );
     },
+    rangeVisible,
     pilotLabelsAt: (width, height) => zoomPercent(width, height) >= 50 - zoomEpsilon,
     get maxZoom() {
       return maximumZoom();

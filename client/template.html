@@ -2070,6 +2070,14 @@
               <span id="mapZoomLabel">100%</span>
               <button id="mapZoomIn" aria-label="放大地图">＋</button>
               <button id="mapZoomReset">复位</button>
+              <select id="mapRangeFilter" aria-label="地图范围显示" title="选择要查看的范围；执行移动或攻击时仍显示当前操作范围">
+                <option value="all">范围：全部</option>
+                <option value="move">移动 · 蓝底</option>
+                <option value="attack">攻击 · 红角</option>
+                <option value="command">指挥 · 金虚线</option>
+                <option value="supply">补给 · 青点线</option>
+                <option value="none">范围：隐藏</option>
+              </select>
             </div>
             <canvas data-ui-node="node-36" id="map" aria-label="24乘18格战术地图"></canvas
             ><span data-ui-node="node-37" class="map-label" id="mapSectorLabel">GROUND COMBAT</span
