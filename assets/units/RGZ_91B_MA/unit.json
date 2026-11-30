@@ -1058,8 +1058,6 @@
       "cost": 0,
       "weapons": [
         "EF_RGZ_91_BWS_DBC",
-        "EF_RGZ_91B_BR",
-        "EF_RGZ_91B_CrotchBeamCannon",
         "EF_RGZ_91B_MS",
         "EF_RGZ_91B_HighBeamCannon",
         "Common_Push_A"

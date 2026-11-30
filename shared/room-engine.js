@@ -2892,7 +2892,8 @@ function createRoomEngine({
     const reasons = {};
     units.forEach((unit, index) => {
       if (unit.hp <= 0) return;
-      const reason = G.restrictionReason(G.models[unit.model], restrictions);
+      const model = G.models[unit.model];
+      const reason = G.formationRestrictionReason({unitId:model.prefabId,kitId:model.kitId,plugins:unit.plugins,unitGrowth:unit.unitGrowth}, restrictions);
       if (reason) reasons[index] = reason;
     });
     return {

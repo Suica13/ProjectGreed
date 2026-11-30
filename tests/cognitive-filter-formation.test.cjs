@@ -9,6 +9,11 @@ for(const mode of ['sweep','mission']) for(const variant of ['plugin','elite']) 
   const plan=(e,r=restrictions,budget=Infinity)=>G.planFormation([e],budget,r);
   assert.equal(plan(base).reasons[0],'not_allowed');
   assert.deepEqual(plan(entry).disabled,[]);
+  const formations=G.getMap().spawns.map((_,i)=>i===0?[entry]:null);
+  const game=G.create(false,1,formations,true,{costLimit:99999,seatFormationRules:{0:restrictions}});
+  assert.equal(game.units.length,1);
+  assert.equal(G.formationRestrictionReason(entry,restrictions),null);
+
   assert.equal(plan(entry,{...restrictions,allowGrowthEraBypass:false}).reasons[0],'not_allowed');
   assert.equal(plan(entry,{...restrictions,bannedFactions:[G.models.RGM_89__kit_0.faction]}).reasons[0],'not_allowed');
   assert.equal(plan(entry,restrictions,1).reasons[0],'cost');

@@ -484,6 +484,16 @@ const Tactics = (() => {
     return null;
   }
   // 先排除被禁标签和超出单机 COST 的单位，再从编组末尾向前停用直到预算允许。
+  function formationRestrictionReason(entry, restrictions = {}) {
+    const equipped = formationModel(entry);
+    const chassis = {
+      ...models[formationModelId(entry)],
+      growthElite: equipped.growthElite,
+      pluginEraBypass: equipped.pluginEraBypass,
+    };
+    return restrictionReason(chassis, restrictions) ||
+      restrictionReason(equipped, { ...restrictions, characterFaction: null });
+  }
   function planFormation(
     entries,
     maxCost = catalog.formation.maxCost,
@@ -506,17 +516,7 @@ const Tactics = (() => {
     const totalCost = costs.reduce((sum, value) => sum + value, 0);
     const reasons = {};
     clean.forEach((entry, index) => {
-      const equipped = formationModel(entry);
-      // Chassis checks retain faction/cost rules, but era access belongs to the
-      // actual unit, including its installed device and selected elite skill.
-      const chassis = {
-        ...models[entry.unitId + "__" + entry.kitId],
-        growthElite: equipped.growthElite,
-        pluginEraBypass: equipped.pluginEraBypass,
-      };
-      const reason =
-        restrictionReason(chassis, restrictions) ||
-        restrictionReason(equipped, { ...restrictions, characterFaction: null });
+      const reason = formationRestrictionReason(entry, restrictions);
       if (reason) reasons[index] = reason;
       if (
         formationModel(entry).requiredPilotId &&
@@ -2537,7 +2537,7 @@ const Tactics = (() => {
       );
       if (!placements) throw Error("出生区没有足够位置容纳编组，请检查目录配置（席位 " + seat + "）");
       placements.forEach(({ entry, i, position, heading }) => {
-        if (restrictionReason(models[entry.unitId + "__" + entry.kitId], rulesForSeat(seat)))
+        if (formationRestrictionReason(entry, rulesForSeat(seat)))
           throw Error("编组包含不被允许的单位");
         if (
           rulesForSeat(seat).characterFaction &&
@@ -5085,6 +5085,7 @@ const Tactics = (() => {
     contractMode,
     formationRestrictions,
     restrictionReason,
+    formationRestrictionReason,
     technologyUnitId: id => technologyIds.get(id) || id,
     aiTechnologyAllows,
     normalizeLicenses,

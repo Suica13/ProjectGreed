@@ -2,7 +2,7 @@
 
 > 按武器类型和技能机制整理的现行规则，由 tools/export-combat-rules.cjs 维护和生成。
 
-规则指纹：`a7847a509843cc47563bea98a7f556ec4fc0a1ea55bbdbe889ddadacabb040f7`。
+规则指纹：`c312a576e2fb7c1c6d8b9c5f1bd2caee24051853b67672812c734b47c8d302b6`。
 
 MA标签单位耐久额外乘0.75，向上取整；通用耐久倍率先应用，人工差值随后应用，变形与衍生形态按自身MA标签判定。
 

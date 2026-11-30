@@ -21,7 +21,22 @@ def result(unit_id, prefab, recovery=0, repair=False, inherit=True):
         inheritResources=inherit,hpRecoveryPercent=recovery,enRecoveryPercent=recovery,
         shieldRecoveryPercent=0,repairAllParts=repair)
 
+def apply_regz_custom_loadout(prefab, native):
+    """Inherited fire actions are not usable when this form disables their trigger."""
+    if prefab["id"] not in ("RGZ_91B", "RGZ_91B_MA"):
+        return prefab
+    disabled = {
+        weapon for weapon in prefab.get("weapons", {})
+        if native.get("hiddenAction_" + weapon + "_Trigger", {})
+        .get("requireConditional", "").strip().lower() == "false"
+    }
+    for kit in prefab.get("weaponKits", []):
+        kit["weapons"] = [weapon for weapon in kit["weapons"] if weapon not in disabled]
+    return prefab
+
+
 def attach(prefab,native):
+    apply_regz_custom_loadout(prefab,native)
     attach_deployment(prefab,native)
     ident=prefab["id"]
     for skill in prefab.get("skills",[]):
