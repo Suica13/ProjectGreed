@@ -310,7 +310,15 @@
 .plugin-slot-plus { font-size:38px;line-height:1;color:#7acfee; }
 .plugin-card { display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;gap:10px;min-width:0;width:100%; }
 .plugin-card-visual { display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0; }
-.plugin-card-visual > img { width:64px;height:64px;object-fit:contain;flex:none;border:1px solid #53758b;background:#0a1a29; }
+.plugin-card-icon { position:relative;display:block;width:64px;height:64px;flex:none; }
+.plugin-card-icon > img { width:64px;height:64px;object-fit:contain;border:1px solid #53758b;background:#0a1a29;image-rendering:pixelated; }
+.plugin-category-badge { position:absolute;left:3px;bottom:3px;max-width:calc(100% - 6px);box-sizing:border-box;padding:1px 3px;border:1px solid #ffffff55;border-radius:2px;color:#fff;font-size:10px;font-weight:bold;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;background:#455769; }
+.plugin-category-badge[data-category="攻击"] { background:#a33f42; }
+.plugin-category-badge[data-category="防御"] { background:#345e9a; }
+.plugin-category-badge[data-category="机动"] { background:#23755c; }
+.plugin-category-badge[data-category="辅助"] { background:#756022; }
+.plugin-category-badge[data-category="特殊"] { background:#704b99; }
+.item-storage-slot .plugin-category-badge { max-width:calc(100% - 30px); }
 .plugin-card-info { display:flex;flex-direction:column;gap:5px;min-width:0; }
 .plugin-card-info strong { color:#d4efff;font-size:13px;overflow-wrap:anywhere; }
 .plugin-cost { font-size:11px;color:#f5d77e;border:1px solid #a18d52;padding:1px 4px;border-radius:3px;white-space:nowrap; }
@@ -423,3 +431,15 @@
 @media (prefers-reduced-motion: reduce) {
   #warehouseDeliveries.has-deliveries { animation: none; background-color: #6a5120; }
 }
+
+.unit-level-badge{position:absolute;top:2px;left:2px;z-index:4;padding:1px 4px;border-radius:3px;background:#13354e;color:#e4f5ff;font-size:12px;line-height:18px;font-weight:bold;pointer-events:none}.unit-level-badge.elite{color:#ffdc55;background:#493c12;font-size:18px}.formation-icon,.warehouse-relocate-card{position:relative}.unit-growth-tags{position:absolute;bottom:3px;left:3px;z-index:4;display:flex;flex-direction:column;gap:2px;pointer-events:none}.unit-growth-tag{background:#175b9b;color:white;font-size:11px;padding:2px 5px;border-radius:3px}.unit-growth-tag.elite{background:#735719;color:#ffdf65}.unit-experience .warehouse-resource-fill{background:#277ab8}.unit-growth-choices{min-width:0}.unit-growth-choice{width:100%;max-width:100%;margin-bottom:6px}.unit-growth-choices button{margin-bottom:8px}
+
+.warehouse-detail-status{height:auto;min-height:500px}.warehouse-detail-preview .warehouse-preview-cost{top:auto;left:auto;right:10px;bottom:10px}.unit-growth-choices{padding:12px;border:1px solid #345b6c;background:#0d202a;margin:12px 0}.warehouse-relocate-icon{position:relative;display:block;width:96px;height:96px;flex:none}.warehouse-relocate-icon>img{width:100%;height:100%;object-fit:contain;background:#0d1c2a;image-rendering:pixelated}.warehouse-plugin-slots{grid-template-rows:repeat(6,minmax(112px,auto))}
+
+.warehouse-detail-status > .warehouse-card-resources { align-self:start; }
+.warehouse-icon-frame > .unit-level-badge { top:auto;bottom:3px;left:3px; }
+.warehouse-icon-frame > .unit-growth-tags { bottom:29px; }
+.warehouse-detail-preview > .unit-level-badge { top:10px;left:10px; }
+.warehouse-detail-preview > .unit-level-badge,.warehouse-icon-frame > .unit-level-badge { min-width:22px;height:24px;box-sizing:border-box;text-align:center;border:1px solid #77c7f0;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);padding:1px 4px 4px; }
+
+.warehouse-plugin-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px}.warehouse-plugin-heading h3{margin:0}.warehouse-plugin-capacity{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto}.warehouse-plugin-capacity .plugin-category-badge{position:static;max-width:none;font-size:11px;line-height:18px;padding:1px 5px;pointer-events:auto}.warehouse-plugin-capacity [data-remaining="0"]{opacity:.55}

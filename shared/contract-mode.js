@@ -58,7 +58,7 @@ const ContractMode = (() => {
     },
     {
       type: "defend", name: "防守友军据点",
-      hint: "PMC进入5×5覆盖范围启动，保护据点核心五回合。友军自动防守，敌军分批来袭；核心被毁则事件失败。",
+      hint: "PMC进入5×5覆盖范围启动，保护据点核心三回合。友军自动防守，敌军分批来袭；核心被毁则事件失败。",
     },
     {
       type: "upload", name: "上传战场数据",
@@ -69,6 +69,25 @@ const ContractMode = (() => {
       hint: "击毁雷达设施。靠近或攻击后会引来一批守卫增援。",
     },
   ];
+  const advancedKinds = [
+    {type:"factory",eventKind:"medium_base",minimumDifficulty:4,name:"中型敌人基地",hint:"摧毁基地设施，成功撤离后结算资金额外增加5%。",moneyBonus:.05,baseCount:3},
+    {type:"salvage",eventKind:"valuable_salvage",minimumDifficulty:4,name:"回收高价值物资",hint:"回收物资后掉落绿色集装箱；友军回收后，成功撤离的玩家各获一个当前年代与T级的随机零件。",partReward:true},
+    {type:"command",eventKind:"valuable_target",minimumDifficulty:4,name:"消灭高价值目标",hint:"击沉标记航母后掉落绿色集装箱；友军回收后，成功撤离的玩家各获一个当前年代与T级的随机零件。",partReward:true,carrierCount:1},
+    {type:"factory",eventKind:"large_base",minimumDifficulty:6,name:"大型敌人基地",hint:"摧毁基地设施，成功撤离后结算资金额外增加10%。",moneyBonus:.10,baseCount:5},
+    {type:"command",eventKind:"enemy_fleet",minimumDifficulty:6,name:"敌方舰队",hint:"击沉三艘满载量产MS的敌方航母，撤离结算资金增加15%。0079年代掉落绿色集装箱；友军回收后，成功撤离的玩家各获一枚0079补给代币。",moneyBonus:.15,carrierCount:3,tokenReward:true},
+  ];
+  const rewardEra = settings => forces.family(settings.sweepEra)[Number(settings.sweepDifficulty)>=6 ? 1 : 0] || settings.sweepEra;
+  const pluginData = () => typeof UnitPlugins !== "undefined" ? UnitPlugins.catalog : require("./unit-plugins.json");
+  const rewardParts = settings => pluginData().filter(part=>part.era===rewardEra(settings));
+  function eventKinds(settings,G=null){
+    const factions=settings.sweepFaction==="NONE"&&G?enemyFactions(G,settings):[settings.sweepFaction];
+    return [...kinds,...advancedKinds.filter(kind=>Number(settings.sweepDifficulty)>=kind.minimumDifficulty && (!kind.partReward || rewardParts(settings).length) &&
+      (!kind.carrierCount||!G||factions.every(faction=>eventCarriers(G,settings,faction).length)))];
+  }
+  function eventCarriers(G,settings,faction){
+    return Object.values(G.models).filter(m=>m.ship&&!m.formOnly&&!m.wip&&!m.requiredPilotId&&m.hangars?.length&&
+      (m.availableFactions||[m.faction]).includes(faction)&&forces.modelAllowed(settings,m)&&suitableEnvironment(m,settings.sweepEnvironment));
+  }
   // Server-only patrol routes, awareness and damage history never enter snapshots.
   const brains = new WeakMap();
   const pools = new WeakMap();
@@ -696,7 +715,7 @@ const ContractMode = (() => {
     if (!available) return 0;
     const before = state.reinforcementBaseCount || 0;
     state.reinforcementBaseCount = before + count;
-    const multiplier = 1.25 * forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * 0.75 * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
+    const multiplier = 1.25 * forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * 0.75 * 0.75 * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
       (1 + 0.25 * Math.max(0, state.players - 1));
     return Math.min(available, Math.round((before + count) * multiplier) - Math.round(before * multiplier));
   }
@@ -717,7 +736,7 @@ const ContractMode = (() => {
   }
   function normalizeInitialEnemies(room, G) {
     const game = room.game, state = game.contract, b = brain(game);
-    const scripted = new Set(state.objectives.filter(o => o.contactTaskId).map(o => o.id));
+    const scripted = new Set(state.objectives.filter(o => o.contactTaskId || o.carrierCount).map(o => o.id));
     const eligible = () => game.units.filter(u => u.team > 0 && !u.facility &&
       !G.modelOf(u).facility && !scripted.has(u.contractObjectiveId));
     const target = initialEnemyTarget(room);
@@ -874,7 +893,10 @@ const ContractMode = (() => {
         for (let x = point.x - r; x <= point.x + r; x++)
           if (Math.max(Math.abs(x - point.x), Math.abs(y - point.y)) === r)
             positions.push({ x, y });
-    const target = positions.find((p) => G.fits(game, u, p.x, p.y, 180));
+    const target = positions.find((p) => (!point.edgeEntry || (
+      Math.min(p.x,p.y,mapWidth(game)-1-p.x,mapHeight(game)-1-p.y) <= 5 &&
+      !deploymentZones(state).some(entry=>inside(p,{x:entry.x-3,y:entry.y-3,width:entry.width+6,height:entry.height+6}))
+    )) && G.fits(game, u, p.x, p.y, 180));
     if (!target) return null;
     Object.assign(u, target);
     game.units.push(u);
@@ -982,7 +1004,7 @@ const ContractMode = (() => {
       const objective=state.objectives.find(o=>o.id===wave.objectiveId);
       if(!objective || ["completed","failed"].includes(objective.status))continue;
       if(wave.due>state.turn || b.dropLastTurn[wave.objectiveId]===state.turn){pending.push(wave);continue;}
-      const [dx,dy]=[[1,0],[0,-1],[-1,0],[0,1]][wave.side],point={x:Math.max(1,Math.min(mapWidth(game)-2,objective.x+dx*5)),y:Math.max(1,Math.min(mapHeight(game)-2,objective.y+dy*5))};
+      const point={...edge(room,true),edgeEntry:true};
       const ids=factionRoom(room,wave.faction,()=>{
         if(!wave.formation)return patrol(room,G,point,wave.count,false,"pursuit",wave.objectiveId,true);
         const spawned=[];for(const model of wave.formation.models){const u=spawn(room,G,model,point,false,true);if(!u)break;spawned.push(u.id);}
@@ -990,11 +1012,11 @@ const ContractMode = (() => {
         groupSquads(room,G,spawned,point,"pursuit",wave.objectiveId);return spawned;
       });
       b.dropLastTurn[wave.objectiveId]=state.turn;
-      for(const id of ids){const u=game.units.find(u=>u.id===id);u.airdropRound=game.round;u.airdropDirection=wave.side;}
+      if(!ids.length){pending.push({...wave,due:state.turn+1});continue;}
       for(const group of b.groups.filter(group=>group.ids.some(id=>ids.includes(id)))){
         group.goal={x:objective.x,y:objective.y};if(wave.formation)group.budget=wave.formation.budget;
       }
-      if(ids.length)log("[合约模式] 敌方空降增援分批抵达："+objective.name+"（"+["东","北","西","南"][wave.side]+"侧）。");
+      if(ids.length)log("[合约模式] 敌方边缘增援分批抵达："+objective.name);
     }
     b.airborneWaves=pending;
   }
@@ -1017,7 +1039,6 @@ const ContractMode = (() => {
       for (const model of formation.models) {
         const unit = spawn(room,G,model,point,elite,reinforcement);
         if (!unit) break;
-        if (airborne) unit.airdropRound = room.game.round;
         spawned.push(unit.id);
       }
       // A blocked placement must not leave half of a configured formation.
@@ -1081,7 +1102,7 @@ const ContractMode = (() => {
         objective.type === "upload" ? "airdrop" : trigger;
       const amount = profile.waves[objective.type+"."+phase];
       if (!amount) throw Error("合约事件增援预算缺失："+objective.type+"."+phase);
-      const point = airborne ? {x:objective.x+5,y:objective.y} : edge(room);
+      const point = edge(room,true);
       const ids = budgetPatrol(room,G,point,amount,false,"pursuit",objective.id,true,airborne);
       for (const force of brain(room.game).groups.filter(f=>f.ids.some(id=>ids.includes(id))))
         force.goal = {x:objective.x,y:objective.y};
@@ -1092,16 +1113,11 @@ const ContractMode = (() => {
     const before = game.units.length;
     if(airborne && !transport){queueAirborne(room,objective.id,Array.from({length:squads},()=>({count:4})));return 0;}
     for (let i = 0; i < squads; i++) {
-      const point = airborne ? { x: objective.x + 5, y: objective.y + (i - 1) * 3 } : edge(room);
+      const point = edge(room,true);
       if (!transport) {
         const ids = patrol(room, G, point, 4, false, "pursuit", objective.id, true);
         for (const force of b.groups.filter(force => force.ids.some(id => ids.includes(id))))
           force.goal = { x: objective.x, y: objective.y };
-        if (airborne)
-          for (const id of ids) {
-            const u = game.units.find((u) => u.id === id);
-            u.airdropRound = game.round;
-          }
         continue;
       }
       if (reinforcementSlots(room, objective.id) < 2) continue;
@@ -1280,6 +1296,67 @@ const ContractMode = (() => {
     }
     return { alerted: false, goal: force.goal };
   }
+  function spawnEventFleet(room,G,objective,rng){
+    const models=Object.values(G.models),faction=room.settings.sweepFaction;
+    const ships=eventCarriers(G,room.settings,faction);
+    const preferred={EFSF:"PegasusClass",ZEON:"ZanzibarClass",AEUG:"ArgamaClass",NEO_ZEON:"ZanzibarClassKai_0087",OMNI:"ArchangelClass"}[faction];
+    ships.sort((a,b)=>Number(b.prefabId===preferred)-Number(a.prefabId===preferred)||Number(suitableEnvironment(b,"space")&&suitableEnvironment(b,"ground"))-Number(suitableEnvironment(a,"space")&&suitableEnvironment(a,"ground"))||a.cost-b.cost);
+    const model=ships[0];
+    if(!model)throw Error("该阵营没有可用的两栖航母");
+    const infantry=models.filter(m=>!m.ship&&!m.formOnly&&!m.wip&&!m.requiredPilotId&&m.unitTags?.includes("MS")&&
+      (m.availableFactions||[m.faction]).includes(faction)&&forces.modelAllowed(room.settings,m)&&forces.aiKitAllowed(m)&&
+      suitableEnvironment(m,room.settings.sweepEnvironment)&&model.hangars.some(h=>G.hangarAllowsModel(h,m)))
+      .sort((a,b)=>a.cost-b.cost||a.prefabId.localeCompare(b.prefabId));
+    const production=infantry.filter(m=>/^(RGM_|MS_0[569]|MS_14|MS_15F|RMS_|MSA_|AMX_|GAT_0[12]|ZGMF_(1017|1000))/.test(m.prefabId));
+    const source=production.length?production:infantry;
+    const common=source.slice(0,Math.max(1,Math.ceil(source.length*.5)));
+    if(!common.length)throw Error("航母没有可搭载的量产MS");
+    for(let index=0;index<objective.carrierCount;index++){
+      const carrier=spawn(room,G,model,{x:objective.x+(index-1)*5,y:objective.y},false,false);
+      if(!carrier)throw Error("无法部署事件航母");
+      const ids=[carrier.id];objective.targets.push(carrier.id);
+      for(const h of G.hangars.of(carrier)){
+        for(let slot=0;slot<h.capacity;slot++){
+          const available=common.filter(m=>G.hangarAllowsModel(h,m)&&(m.transport?.slotCost||1)<=h.capacity-G.hangars.used(room.game,carrier,h.id));
+          if(!available.length)break;
+          const passenger=spawn(room,G,available[Math.floor(rng()*available.length)],carrier);
+          if(!passenger)throw Error("无法部署航母载员");
+          passenger.embarked={carrierId:carrier.id,hangarId:h.id};ids.push(passenger.id);
+        }
+      }
+      G.hangars.sync(room.game);group(room,ids,objective,"guard",objective.id);
+    }
+  }
+  function scatterCargo(room,G,rng){
+    const game=room.game,state=game.contract;state.containers=[];
+    const occupied=new Set(game.units.filter(G.onMap).flatMap(u=>G.cells(u).map(p=>p.x+","+p.y)));
+    const difficulty=config(room.settings.sweepDifficulty).id;
+    const count=6+difficulty*2+Math.floor(rng()*(difficulty+1));
+    const redChance=.01+difficulty*.009,yellowChance=.12+difficulty*.018;
+    for(let attempt=0;state.containers.length<count&&attempt<3000;attempt++){
+      const x=2+Math.floor(rng()*(mapWidth(game)-4)),y=2+Math.floor(rng()*(mapHeight(game)-4)),key=x+","+y;
+      if(occupied.has(key)||["mountain","water"].includes(game.tiles[y][x])||deploymentZones(state).some(zone=>inside({x,y},zone)))continue;
+      const roll=rng(),itemId=roll<redChance?"cargo-red":roll<redChance+yellowChance?"cargo-yellow":"cargo-white";
+      state.containers.push({id:"container-"+state.containers.length,itemId,x,y});occupied.add(key);
+    }
+  }
+  function collectCargo(room,G,member,msg){
+    const game=room.game,actor=game.units.find(u=>u.id===msg.unitId),state=game.contract;
+    if(!actor||G.ownerOf(actor)!==member.seat||!G.onMap(actor))throw Error("请选择自己的舰船");
+    actor.cargoHold ||= [];
+    const available=G.hangars.cargoCapacity(actor)-actor.cargoHold.length;
+    const nearby=[];
+    for(const box of state.containers||[]){
+      if(!G.cells(actor).some(cell=>distance(cell,box)<=2))continue;
+      if(box.objectiveId || nearby.filter(b=>!b.objectiveId).length<available)nearby.push(box);
+    }
+    if(!nearby.length)throw Error("附近没有货柜或货舱已满");
+    for(const box of nearby){
+      if(box.objectiveId){const objective=state.objectives.find(o=>o.id===box.objectiveId);if(objective)objective.rewardRecovered=true;}
+      else actor.cargoHold.push({...box,ownerId:member.id});
+    }
+    state.containers=state.containers.filter(box=>!nearby.includes(box));
+  }
   function friendlyGarrison(room, G, objective) {
     const state = room.game.contract, difficulty = config(room.settings.sweepDifficulty).id;
     const faction = alliedFaction(G, room.settings);
@@ -1303,9 +1380,9 @@ const ContractMode = (() => {
       objective.coreId = core.id;
       for (const dx of [-2,2]) add(G.models.Facility_MG__standard, {x:objective.x+dx,y:objective.y-2}, "mg");
     }
-    for (let squad=0;squad<2;squad++) {
+    for (let squad=0;squad<2+Math.floor((difficulty-1)/3);squad++) {
       const model = pick(friendlyRoom,G,rng,candidates.length ? candidates : pool(friendlyRoom,G));
-      const point = {x:objective.x+(squad ? 2 : -2),y:objective.y+2};
+      const point = {x:objective.x+(squad % 2 ? 2 : -2),y:objective.y+2+Math.floor(squad/2)*2};
       const leader = add(model,point);
       for (let i=1;i<3;i++) {
         const unit = add(model,point);
@@ -1342,7 +1419,7 @@ const ContractMode = (() => {
       commissions: Object.fromEntries(room.seats.filter(p=>p&&!p.bot&&p.seat%2===0).map(p=>[p.id,contacts.active(p.contactTasks)])),
     };
     const state = game.contract,
-      types = kinds.filter(kind=>!state.noAllies || kind.type!=="defend"),
+      types = eventKinds(room.settings,G).filter(kind=>!state.noAllies || kind.type!=="defend"),
       initial = game.units.filter((u) => u.team === 1);
     // Seats provide AI ownership, not an extra full army per human participant.
     const planned = forces.profile(room.settings);
@@ -1352,6 +1429,12 @@ const ContractMode = (() => {
     for (let i = types.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
       [types[i], types[j]] = [types[j], types[i]];
+    }
+    // Every eligible contract includes at least one newly unlocked event.
+    const unlocked=types.filter(kind=>kind.minimumDifficulty===(d.id>=6?6:4));
+    if(unlocked.length && !types.slice(0,d.events).some(kind=>unlocked.includes(kind))){
+      const index=types.indexOf(unlocked[Math.floor(rng()*unlocked.length)]);
+      [types[d.events-1],types[index]]=[types[index],types[d.events-1]];
     }
     const special = contacts.specialTasks(room).flatMap(task => task.stages?.length
       ? task.stages.map(stage => ({...task, ...stage})) : [task]);
@@ -1385,10 +1468,11 @@ const ContractMode = (() => {
         objective = {
           id: "event-" + i,
           ...definition,
+          tokenReward:!!definition.tokenReward && forces.unified0079(room.settings.sweepEra),
           ...point,
           status: "available",
           progress: 0,
-          required: task?.eventRequired ?? (["capture","defend"].includes(definition.type) ? 5 : definition.type === "upload" ? 3 : 1),
+          required: definition.type === "defend" ? 3 : task?.eventRequired ?? (definition.type === "capture" ? 5 : definition.type === "upload" ? 3 : 1),
           targets: [],
           protected: [],
           destroyed: [],
@@ -1409,7 +1493,7 @@ const ContractMode = (() => {
           game.tiles[y][x] = "plain";
       if (definition.type === "defend") friendlyGarrison(room,G,objective);
       if (["factory","radar","enemybase"].includes(definition.type)) {
-        const count = ["radar","enemybase"].includes(definition.type) ? 1 : task?.targetCount || (task?.id === "efsf-5" ? 4 : 2 + Math.floor((Math.min(5,d.id) - 1) / 4));
+        const count = definition.baseCount || (["radar","enemybase"].includes(definition.type) ? 1 : task?.targetCount || (task?.id === "efsf-5" ? 4 : 2 + Math.floor((Math.min(5,d.id) - 1) / 4)));
         for (let j = 0; j < count; j++) {
           const model = G.models[definition.type === "enemybase" ? "Facility_HQ__standard" : definition.type === "radar" ? "Facility_Radar__standard" : "Facility_Factory__standard"],
             u = spawn(room, G, model, {
@@ -1418,14 +1502,14 @@ const ContractMode = (() => {
             });
           if (!u) throw Error("无法放置合约工厂");
           u.facility = { id: u.id, type: definition.type === "enemybase" ? "hq" : definition.type === "radar" ? "radar" : "factory", level: 1 };
-          u.missionResourceScale = (20000 + (d.id - 1) * 5000) / model.hp;
+          u.missionResourceScale = (20000 + (d.id - 1) * 5000) * (definition.type === "factory" ? .65 : 1) / model.hp;
           u.hp = G.modelOf(u).hp;
           objective.targets.push(u.id);
           brain(game).health.set(u.id, u.hp);
         }
       }
       const count = task?.targetUnits?.length || task?.guardCount || (task?.id === "efsf-5" ? 12 : 3 + Math.floor((Math.min(5,d.id) - 1) / 3));
-      const guards = (definition.type === "defend" || (!task?.guardBudget && (["efsf-3","efsf-4"].includes(task?.id) || task?.targetUnit))) ? [] : objectiveProfile && (!task || task.guardBudget) ? budgetPatrol(
+      const guards = (definition.carrierCount || definition.type === "defend" || (!task?.guardBudget && (["efsf-3","efsf-4"].includes(task?.id) || task?.targetUnit))) ? [] : objectiveProfile && (!task || task.guardBudget) ? budgetPatrol(
         room,G,{x:point.x+3,y:point.y+2},task?.guardBudget ?? objectiveProfile.garrisons[definition.type],false,"guard",objective.id
       ) : patrol(
         room,
@@ -1490,6 +1574,11 @@ const ContractMode = (() => {
         objective.wreckModel = id+"__"+p.weaponKits[0].id;
       }
       if (definition.type === "command") objective.targets = guards.slice();
+      if(definition.carrierCount) spawnEventFleet(room,G,objective,rng);
+      if(definition.baseCount)for(let j=0;j<(definition.baseCount===5?4:2);j++){
+        const turret=spawn(room,G,G.models.Facility_MG__standard,{x:point.x+(j%2?5:-5),y:point.y+(j<2?-4:4)});
+        if(turret){turret.facility={id:turret.id,type:"mg",level:1};objective.targets.push(turret.id);group(room,[turret.id],point,"guard",objective.id);}
+      }
       } finally { room.settings=previousSettings; }
     }
     // Initial bot formations roam independently rather than gathering or rushing players.
@@ -1514,6 +1603,7 @@ const ContractMode = (() => {
     }
     for (let i = 0; i < 1 + Math.floor((Math.min(5,d.id) - 1) / 3); i++) patrol(room, G, edge(room, true), 4);
     normalizeInitialEnemies(room, G);
+    scatterCargo(room,G,rng);
     // Other initial patrols/garrisons must not accidentally spawn in a friendly
     // defense area either. Keep their units and relocate only overlapping ones.
     const defenses = state.objectives.filter(o => o.type === "defend");
@@ -1560,6 +1650,23 @@ const ContractMode = (() => {
       inventory: {},
     };
   }
+  function lootReward(room,G,player){
+    const state=room.game.contract,result={moneyBonus:0,pluginInventory:{},itemInventory:{}};
+    if(!state)return result;
+    const escaped=room.game.units.some(u=>G.ownerOf(u)===player.seat&&u.hp>0&&u.contractExtracted);
+    if(escaped)for(const objective of state.objectives.filter(o=>o.status==="completed"&&!o.contactTaskId)){
+      result.moneyBonus+=objective.moneyBonus||0;
+      if(objective.partReward && objective.rewardRecovered){
+        const parts=rewardParts(room.settings),rng=random(state.seed+Number(objective.id.split('-').at(-1))*7919+player.seat*31);
+        const part=parts[Math.floor(rng()*parts.length)];
+        if(part)result.pluginInventory[part.id]=(result.pluginInventory[part.id]||0)+1;
+      }
+      if(objective.rewardRecovered&&objective.tokenReward&&forces.unified0079(room.settings.sweepEra))result.itemInventory["0079t1-token"]=(result.itemInventory["0079t1-token"]||0)+1;
+    }
+    for(const ship of room.game.units.filter(u=>u.hp>0&&u.contractExtracted))for(const box of ship.cargoHold||[])
+      if(box.ownerId===player.id)result.itemInventory[box.itemId]=(result.itemInventory[box.itemId]||0)+1;
+    return result;
+  }
   function recordDefeat(room,G,from,to,model,weapon = null) {
     const state=room.game.contract;
     if(to.contactKillRecorded)return;
@@ -1567,6 +1674,8 @@ const ContractMode = (() => {
     if(!from || from.team!==0 || to.team===0)return;
     const owner=room.seats[G.ownerOf(from)];
     if(!owner || owner.bot)return;
+    for(const objective of state.objectives.filter(o=>o.eventKind&&o.targets.includes(to.id)))
+      if(objective.targets.every(id=>!room.game.units.some(u=>u.id===id&&u.hp>0)))objective.completedBy=owner.id;
     to.contractPlayerDefeat=true;
     state.contactKills ||= [];
     if(!state.contactKills.includes(to.id) && model.unitTags?.includes("MS") && (model.availableFactions||[model.faction]).includes("ZEON"))state.contactKills.push(to.id);
@@ -1631,6 +1740,10 @@ const ContractMode = (() => {
     if (["completed","failed"].includes(objective.status)) return;
     startObjective(state, objective);
     objective.status = "completed";
+    if(!objective.contactTaskId && (objective.partReward || objective.tokenReward)){
+      state.containers ||= [];
+      state.containers.push({id:"reward-"+objective.id,itemId:"cargo-green",objectiveId:objective.id,x:objective.x,y:objective.y});
+    }
     state.cues.push({
       id: ++state.cueSerial,
       type: "completed",
@@ -1819,7 +1932,7 @@ const ContractMode = (() => {
           false,
           true,
         );
-        if (arrived) log("[合约模式] 敌方空降部队前来防守。");
+        if (arrived) log("[合约模式] 敌方边缘增援前来防守。");
       }
       if (elapsed % 4 === 0)
         reinforcements(room, G, o, squadCount(config(room.settings.sweepDifficulty).id));
@@ -1837,10 +1950,18 @@ const ContractMode = (() => {
   function action(room, G, member, msg, log = () => {}) {
     const game = room.game,
       state = game.contract;
+    if(msg.action==="contract_discard_cargo"){
+      const actor=game.units.find(u=>u.id===msg.unitId);
+      if(!state||!room.started||game.winner!==null||!actor||actor.hp<=0||actor.contractExtracted||member.bot||G.ownerOf(actor)!==member.seat)throw Error("不能操作该货舱");
+      const index=(actor.cargoHold||[]).findIndex(box=>box.id===msg.containerId);
+      if(index<0)throw Error("货柜不存在");
+      actor.cargoHold.splice(index,1);return;
+    }
     if (!state || game.winner !== null || room.phase !== "idle" || game.team !== 0)
       throw Error("当前不能执行合约操作");
     if (member.seat === null || G.seatTeam(member.seat) !== 0 || member.bot)
       throw Error("只有参战PMC可以执行操作");
+    if(msg.action==="contract_collect_cargo"){collectCargo(room,G,member,msg);return;}
     if (msg.action === "contract_extract") {
       const actor = game.units.find((u) => u.id === msg.unitId);
       if (!canExtract(game, G, actor, member.seat, [...room.members.values()])) throw Error("请选择撤离区内自己的未撤离单位");
@@ -1885,6 +2006,7 @@ const ContractMode = (() => {
     const arrived = reinforcements(room, G, objective, 1, true);
     actor.acted = true;
     completeObjective(state, objective);
+    objective.completedBy=member.id;
     objective.progress = 1;
     alertNearby(game, objective, objective.id);
     log("[合约模式] 完成事件：" + objective.name + (arrived ? "，敌方运输机搭载追击部队入场。" : "。"));
@@ -1902,13 +2024,16 @@ const ContractMode = (() => {
       completed: state.objectives.filter((o) => o.status === "completed").length,
       participants: progress(room, G),
       pending: {
-        money: round(base.money * multipliers.money),
+        money: round(base.money * multipliers.money * (1+state.objectives.filter(o=>o.status==="completed"&&!o.contactTaskId).reduce((sum,o)=>sum+(o.moneyBonus||0),0))),
         supplies: round(base.supplies * multipliers.supplies),
         technology: round(base.technology * multipliers.technology),
       },
     };
   }
   return {
+    eventKinds,
+    lootReward,
+    rewardEra,
     recordDefeat,
     commissionProgress,
     commissionStatus,

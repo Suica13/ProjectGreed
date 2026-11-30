@@ -124,6 +124,16 @@ test("charge rejects non-adjacent targets atomically even if a melee weapon has 
  assert.throws(()=>f.planner.plan(f.room,f.a,f.b,null,0,'charge'),/相邻/);
  assert.equal(JSON.stringify([f.a,f.room.plans]),before);
 });
+test("melee master counters with every melee weapon and all permitted rounds",()=>{
+ const f=fixture();f.b.x=f.a.x+1;
+ f.model.weapons=['sword','axe'].map(id=>({...f.make(id,1,100,1),type:'melee',weaponClass:'melee',projectile:null,attackRounds:2,maxUsesPerTurn:1}));
+ f.b.unitGrowth={level:6,experience:0,trait:null,elite:'melee_master'};
+ const plan=G.firePlan(f.game,f.b,f.a,{counter:true,combatMode:'charge'});
+ assert.equal(new Set(plan.weapons.map(w=>w.id)).size,2);assert(plan.weapons.length>2);
+ f.planner.plan(f.room,f.a,f.b,null,0,'charge');
+ const battles=finish(f,'counter'),replies=battles.filter(b=>b.a===f.b.id);
+ assert(replies.length>=2);assert.equal(f.b.en,10000-plan.en);
+});
 
 test("counter selection exposes only attacks from other enemy units", () => {
   const f = fixture();

@@ -628,7 +628,8 @@
           /></label>
         </div>
         <p id="rewardConfigError" role="status"></p>
-<section id="rentalConfig" hidden><label>可用战斗次数<input id="rewardRentalUses" type="number" min="1" max="1000000" step="1" value="1" /></label><label>武器套件<select id="rewardRentalKit"></select></label><p>预设零件（最多四件，不占玩家零件库存）</p><div id="rewardRentalPlugins"></div></section>
+<section id="rentalConfig" hidden><label>可用战斗次数<input id="rewardRentalUses" type="number" min="1" max="1000000" step="1" value="1" /></label></section>
+<section id="unitRewardConfig"><label>单位等级<select id="rewardUnitLevel"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>单位特性<select id="rewardUnitTrait"></select></label><label>精英技能<select id="rewardUnitElite"></select></label><p class="muted">指定后固定；未选择则由玩家达到所需等级后自行选择。</p><label>武器套件<select id="rewardRentalKit"></select></label><p>预设零件（最多六件，受等级、单位适用性和分类上限限制；租赁零件随单位回收）</p><div id="rewardRentalPlugins"></div></section>
         <div class="picker-actions">
           <button id="cancelRewardConfig" type="button">取消</button
           ><button id="confirmRewardConfig" type="submit">确认</button>
@@ -653,7 +654,7 @@
       let unlockUnits = [],
         unlockAces = [];
       let licenseUnits = [],
-        stockRewards = { inventory: {} }, pluginRewards={}, rentalRewards=[];
+        stockRewards = { inventory: {} }, pluginRewards={}, rentalRewards=[], unitRewards=[];
       async function api(route = "", value) {
         const response = await fetch("/api/activities/admin" + route, {
           method: value ? "POST" : "GET",
@@ -798,6 +799,7 @@
           Object.entries(rewards.inventory || {})
             .map(([id, count]) => "\n机体库存：" + unitName(id) + " ×" + count)
             .join("") +
+          [...(rewards.unitRewards||[]),...(rewards.rentals||[])].map(entry=>"\n"+(entry.uses?"租赁单位：":"赠送单位：")+unitName(entry.unitId)+" ×"+entry.count+" · Lv"+(entry.unitGrowth?.level||1)).join("") +
           Object.entries(rewards.pluginInventory||{}).map(([id,count])=>"\n模块零件："+(snapshot.plugins.find(p=>p.id===id)?.name||id)+" ×"+count).join("") +
           (rewards.unlockAces || [])
             .map((id) => "\n解锁ACE：" + (snapshot.aces.find((p) => p.id === id)?.name || id))
@@ -883,11 +885,12 @@
       byId("addPluginReward").onclick=()=>{const part=snapshot?.plugins?.find(p=>!Object.hasOwn(pluginRewards,p.id));if(part){pluginRewards[part.id]=1;renderPluginRewards();}};
       function clearUnitStock(id) {
         delete stockRewards.inventory[id];
+        unitRewards=unitRewards.filter(entry=>entry.unitId!==id);
       }
       function renderStockRewards() {
         const list = byId("stockRewards");
         list.replaceChildren();
-        const ids = new Set(Object.keys(stockRewards.inventory));
+        const ids = new Set([...Object.keys(stockRewards.inventory),...unitRewards.map(entry=>entry.unitId)]);
         for (const id of [...ids].sort((a, b) => rewardOrder.compare(unitName(a), unitName(b)))) {
           const row = document.createElement("div"),
             info = document.createElement("div");
@@ -896,7 +899,8 @@
           const name = document.createElement("strong"),
             details = document.createElement("p");
           name.textContent = unitName(id);
-          details.textContent = "机体 ×"+(stockRewards.inventory[id] || 0);
+          const configured=unitRewards.find(entry=>entry.unitId===id);
+          details.textContent = "机体 ×"+(configured?.count || stockRewards.inventory[id] || 0)+(configured?" · Lv"+configured.unitGrowth.level:"");
           info.append(name, details);
           row.append(
             info,
@@ -910,6 +914,7 @@
         }
       }
       function loadRewards(rewards = {}) {
+        unitRewards=structuredClone(rewards.unitRewards||[]);
         rentalRewards=structuredClone(rewards.rentals||[]);renderRentalRewards();
         byId("money").value = rewards.money || 0;
         byId("supplies").value = rewards.supplies || 0;
@@ -934,6 +939,7 @@
           licenses: Object.fromEntries(licenseUnits.map((id) => [id, true])),
           inventory: { ...stockRewards.inventory },
           rentals: structuredClone(rentalRewards),
+          unitRewards: structuredClone(unitRewards),
           unlockUnits: [],
           pluginInventory:{...pluginRewards},
           unlockAces: [...unlockAces],
@@ -1012,22 +1018,35 @@
           }),
         );
       }
+      function updateGrowthFields(){
+        const level=Number(byId("rewardUnitLevel").value);
+        for(const [id,min] of [["rewardUnitTrait",2],["rewardUnitElite",6]]){
+          byId(id).disabled=level<min;if(level<min)byId(id).value="";
+        }
+        [...byId("rewardRentalPlugins").children].forEach((select,index)=>{select.disabled=index>=level;if(select.disabled)select.value="";});
+      }
+      byId("rewardUnitLevel").onchange=updateGrowthFields;
       function openUnitConfig(id,editing) {
         configUnitId=id;editingStock=editing;
         const unit=snapshot.units.find(unit=>unit.id===id);
         byId("rewardConfigTitle").textContent="配置奖励："+unit.name;
         byId("rewardChassisCount").value=stockRewards.inventory[id] || 1;
-        const rental=pickerKind==="rental",entry=rentalRewards.find(entry=>entry.unitId===id);
+        const rental=pickerKind==="rental",entry=(rental?rentalRewards:unitRewards).find(entry=>entry.unitId===id);
         byId("rentalConfig").hidden=!rental;
-        if(rental){
-          byId("rewardChassisCount").value=entry?.count||1;byId("rewardRentalUses").value=entry?.uses||1;
-          byId("rewardRentalKit").replaceChildren(...(unit.weaponKits||[]).map(kit=>new Option(kit.name,kit.id)));
-          if(entry?.kitId)byId("rewardRentalKit").value=entry.kitId;
-          byId("rewardRentalPlugins").replaceChildren(...Array.from({length:4},(_,index)=>{
-            const select=document.createElement("select");select.setAttribute("aria-label","预设零件"+(index+1));select.add(new Option("空槽位",""));
-            for(const part of snapshot.plugins||[])select.add(new Option(part.name,part.id));select.value=entry?.plugins?.[index]||"";return select;
-          }));
+        byId("rewardChassisCount").value=entry?.count||stockRewards.inventory[id]||1;
+        byId("rewardRentalUses").value=entry?.uses||1;
+        byId("rewardRentalKit").replaceChildren(...(unit.weaponKits||[]).map(kit=>new Option(kit.name,kit.id)));
+        if(entry?.kitId)byId("rewardRentalKit").value=entry.kitId;
+        byId("rewardUnitLevel").value=entry?.unitGrowth?.level||1;
+        for(const [field,key,list] of [["rewardUnitTrait","trait",snapshot.unitGrowth?.traits],["rewardUnitElite","elite",snapshot.unitGrowth?.elites]]){
+          byId(field).replaceChildren(new Option("未选择（由玩家选择）",""),...(list||[]).map(t=>new Option(t.name,t.id)));
+          byId(field).value=entry?.unitGrowth?.[key]||"";
         }
+        byId("rewardRentalPlugins").replaceChildren(...Array.from({length:6},(_,index)=>{
+          const select=document.createElement("select");select.setAttribute("aria-label","预设零件"+(index+1));select.add(new Option("空槽位",""));
+          for(const part of snapshot.plugins||[])select.add(new Option(part.name,part.id));select.value=entry?.plugins?.[index]||"";return select;
+        }));
+        updateGrowthFields();
         byId("rewardConfigError").textContent="";
         byId("rewardConfigDialog").showModal();byId("rewardChassisCount").focus();
       }
@@ -1037,13 +1056,15 @@
         if(!Number.isSafeInteger(count)||count<1||count>1000000){
           byId("rewardConfigError").textContent="机体数量须为1至100万的整数";return;
         }
-        if(!byId("rentalConfig").hidden){
-          const uses=Number(byId("rewardRentalUses").value),plugins=[...byId("rewardRentalPlugins").children].map(select=>select.value||null);
+        const uses=Number(byId("rewardRentalUses").value),plugins=[...byId("rewardRentalPlugins").children].map(select=>select.value||null),
+          unitGrowth={level:Number(byId("rewardUnitLevel").value),experience:0,trait:byId("rewardUnitTrait").value||null,elite:byId("rewardUnitElite").value||null};
+        if(new Set(plugins.filter(Boolean)).size!==plugins.filter(Boolean).length){byId("rewardConfigError").textContent="预设零件不能重复";return;}
+        const entry={unitId:configUnitId,kitId:byId("rewardRentalKit").value||undefined,count,plugins,unitGrowth};
+        if(pickerKind==="rental"){
           if(!Number.isSafeInteger(uses)||uses<1||uses>1000000){byId("rewardConfigError").textContent="次数须为1至100万的整数";return;}
-          if(new Set(plugins.filter(Boolean)).size!==plugins.filter(Boolean).length){byId("rewardConfigError").textContent="预设零件不能重复";return;}
           rentalRewards=rentalRewards.filter(entry=>entry.unitId!==configUnitId);
-          rentalRewards.push({unitId:configUnitId,kitId:byId("rewardRentalKit").value||undefined,count,uses,plugins});renderRentalRewards();
-        }else{clearUnitStock(configUnitId);stockRewards.inventory[configUnitId]=count;}
+          rentalRewards.push({...entry,uses});renderRentalRewards();
+        }else{clearUnitStock(configUnitId);unitRewards.push(entry);}
         renderStockRewards();byId("rewardConfigDialog").close();
       };
       byId("cancelRewardUnit").onclick = () => byId("rewardUnitDialog").close();

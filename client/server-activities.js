@@ -272,10 +272,20 @@ const ServerActivities = (() => {
       row.append(element("span", "", name + " · " + I18n.text("机体库存") + " ×" + count));
       rewards.append(row);
     }
+    for(const gift of item.rewards.unitRewards||[]){
+      const row=element("div","server-activity-unit"),image=element("img");
+      image.src=unitIcon(gift.unitId+"__"+(gift.kitId||Economy.defaultKit(gift.unitId)));image.alt="";
+      const g=UnitGrowth.normalize(gift.unitGrowth);
+      row.append(image,element("span","",unitLabel(gift.unitId)+" ×"+gift.count+" · Lv"+g.level));
+      for(const [key,list] of [["trait",UnitGrowth.traits],["elite",UnitGrowth.elites]]){
+        const choice=list.find(t=>t.id===g[key]);if(choice)row.append(element("span","",I18n.text(choice.name)));
+      }
+      rewards.append(row);
+    }
     for(const rental of item.rewards.rentals||[]){
       const row=element("div","server-activity-unit"),image=element("img");
       image.src=unitIcon(rental.unitId+"__"+(rental.kitId||Economy.defaultKit(rental.unitId)));image.alt="";
-      row.append(image,element("span","",I18n.text("租赁单位")+" · "+unitLabel(rental.unitId)+" ×"+rental.count+" · "+I18n.text("剩余次数:{count}次").replace("{count}",rental.uses)));rewards.append(row);
+      row.append(image,element("span","",I18n.text("租赁单位")+" · "+unitLabel(rental.unitId)+" · Lv"+(rental.unitGrowth?.level||1)+" ×"+rental.count+" · "+I18n.text("剩余次数:{count}次").replace("{count}",rental.uses)));rewards.append(row);
     }
     for(const [id,count]of Object.entries(item.rewards.pluginInventory||{})){
       const part=UnitPlugins.byId.get(id);

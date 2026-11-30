@@ -7,7 +7,7 @@ const WeaponInfo = (() => {
     if (base === source && unit?.plugins?.some(Boolean) && typeof UnitModels !== "undefined") {
       const model = UnitModels[unit.model];
       if (model) {
-        const modified = UnitPlugins.apply(model, unit.plugins);
+        const modified = UnitPlugins.apply(model, unit.plugins,unit.unitGrowth);
         const weapon = [...modified.weapons, ...modified.skills].find(weapon => weapon.id === source.id);
         if (weapon) base = UnitPlugins.baseOf(weapon);
         if (!weapon || base === weapon) return null;

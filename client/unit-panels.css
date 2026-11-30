@@ -123,8 +123,9 @@ body.menu-shell-active #formationUnitDetail .unit-detail-heading { display: flex
   max-height: var(--unit-panel-preview-height);
 }
 #warehouseDialog .warehouse-detail-status {
+  min-height: 0;
   height: var(--unit-panel-preview-height);
-  grid-template-rows: 88px 130px 80px 56px 44px;
+  grid-template-rows: 119px 130px 49px 56px 44px;
 }
 #warehouseDialog .warehouse-detail-actions,
 #warehouseDialog .warehouse-detail-actions > button { height: 44px; min-height: 44px; }

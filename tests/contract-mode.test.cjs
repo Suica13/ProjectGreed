@@ -114,20 +114,20 @@ test('N6 Anaheim full sweep unlock requires all events before the actual extract
  assert.deepEqual(f.errors,[]);
 });
 
-test('large event airdrops arrive across own turns from distinct directions and cancel on completion',t=>{
- const f=fixture(t),g=f.room.game,o=g.contract.objectives.find(o=>o.type==='radar');assert(o);
+test('large event reinforcements enter at edges across own turns and cancel on completion',t=>{
+ const f=fixture(t,{seed:34567}),g=f.room.game,o=g.contract.objectives.find(o=>o.type==='radar');assert(o);
  const profile=require('../shared/contract-forces').profile(f.room.settings),key='radar.first',original=profile.waves[key];
  profile.waves[key]=Math.max(original*4,12000);t.after(()=>profile.waves[key]=original);
  g.contract.objectives=[o];for(const u of g.units)if(u.team===1&&!o.targets.includes(u.id))u.hp=0;
  moveTo(G,f.actor,{x:o.x+1,y:o.y+1});
- const drops=()=>g.units.filter(u=>u.contractObjectiveId===o.id&&u.airdropRound!==undefined);
+ const drops=()=>g.units.filter(u=>u.contractObjectiveId===o.id&&u.contractReinforcement);
  const maxFormation=Math.max(...require('../shared/contract-forces').formations(f.room.settings,G).map(formation=>formation.units.length));
  C.poll(f.room,G);const first=drops();assert(first.length>0&&first.length<=maxFormation);
  const count=first.length;for(let i=0;i<5;i++)C.poll(f.room,G);assert.equal(drops().length,count);
- g.round+=2;C.poll(f.room,G);const second=drops().filter(u=>u.airdropRound===g.round);assert(second.length>0);
- assert(second.length<=maxFormation);assert.notEqual(second[0].airdropDirection,first[0].airdropDirection);
- g.round+=2;C.poll(f.room,G);const third=drops().filter(u=>u.airdropRound===g.round);assert(third.length>0&&third.length<=maxFormation);
- assert.equal(new Set([first[0],second[0],third[0]].map(u=>u.airdropDirection)).size,3);
+ g.round+=2;C.poll(f.room,G);const second=drops().slice(count);assert(second.length>0);
+ assert(second.length<=maxFormation);assert(drops().every(u=>u.airdropRound===undefined));
+ g.round+=2;C.poll(f.room,G);const third=drops().slice(count+second.length);assert(third.length>0&&third.length<=maxFormation);
+ assert(drops().every(u=>Math.min(u.x,u.y,g.tiles[0].length-1-u.x,g.tiles.length-1-u.y)<=5));
  const arrived=drops().length;o.status='completed';g.round+=2;C.poll(f.room,G);assert.equal(drops().length,arrived);
 });
 
@@ -239,11 +239,11 @@ test("defense has autonomous friendly guards and activates only when PMC approac
   const f=fixture(t),g=f.room.game,o=g.contract.objectives.find(o=>o.type === "defend");
   assert(o && o.coreId);
   const guards=g.units.filter(u=>o.protected.includes(u.id));
-  assert.equal(guards.length,9);
+  assert.equal(guards.length,12);
   const mobile=guards.filter(u=>!u.facility);
-  assert.equal(mobile.length,6);
+  assert.equal(mobile.length,9);
   const squads=[...new Set(mobile.map(u=>u.squadId))];
-  assert.equal(squads.length,2);assert(squads.every(Boolean));
+  assert.equal(squads.length,3);assert(squads.every(Boolean));
   for(const id of squads)assert.equal(mobile.filter(u=>u.squadId===id).length,3);
   assert(!g.units.some(u=>u.team===1 && C.defenseCoverage(G,u,o)),'no initial enemies in friendly coverage');
   assert(guards.every(u=>u.team===0 && u.contractAlly && u.missionAutonomous));
@@ -257,7 +257,7 @@ test("defense has autonomous friendly guards and activates only when PMC approac
   C.poll(f.room,G);
   assert.equal(o.status,"active");
   assert.equal(o.progress,0);
-  for(let i=1;i<=5;i++) {
+  for(let i=1;i<=3;i++) {
     clearEnemies(f);g.round+=2;C.poll(f.room,G);
     assert.equal(o.progress,i);
     C.poll(f.room,G);assert.equal(o.progress,i,"snapshot repetition cannot advance timer");
@@ -1871,4 +1871,15 @@ test("event cut-ins preserve start/complete order, all-clear follows the final c
     g.contract.cues.map((c) => c.id),
     Array.from({ length: count }, (_, i) => i + 1),
   );
+});
+
+for(const difficulty of [1,4,6,7,8,9,10]) test(`rebalanced N${difficulty} defense and factory endurance`,t=>{
+ const f=fixture(t,{difficulty,seed:4}),g=f.room.game;
+ for(const o of g.contract.objectives){
+  if(o.type==='defend'){
+   assert.equal(o.required,3);
+   assert.equal(g.units.filter(u=>o.protected.includes(u.id)&&!u.facility).length,(2+Math.floor((difficulty-1)/3))*3);
+  }
+  if(o.type==='factory')for(const id of o.targets){const u=g.units.find(u=>u.id===id);assert(Math.abs(u.hp-(20000+(difficulty-1)*5000)*.65)<=1);}
+ }
 });

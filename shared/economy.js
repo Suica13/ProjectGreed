@@ -1,6 +1,8 @@
 /* Permanent permits and counted chassis; equipment selection is free. */
 "use strict";
 const Economy = (() => {
+  const growth=typeof UnitGrowth!=="undefined"?UnitGrowth:require("./unit-growth.js");
+
   const contacts = typeof ContactTasks !== "undefined" ? ContactTasks : require("./contact-tasks.js");
   const pilots = typeof PilotSystem !== "undefined" ? PilotSystem : require("./pilots.js");
   const saveCodec = typeof SaveCodec !== "undefined" ? SaveCodec : require("./save-codec.js");
@@ -12,11 +14,16 @@ const Economy = (() => {
     typeof BaseFacilities !== "undefined" ? BaseFacilities : require("./base-facilities.js");
   const key = "projectgreed.economy.v1";
   const supplyPools = typeof SUPPLY_POOL_DATA !== "undefined" ? SUPPLY_POOL_DATA : require("./supply-pools.json");
+  const cargoItems = [
+    {id:"cargo-white",name:"白色货柜",color:"#eeeeee"},
+    {id:"cargo-yellow",name:"黄色货柜",color:"#ffd34d"},
+    {id:"cargo-red",name:"红色货柜",color:"#f06464"},
+  ];
   function normalizeItems(value = {}) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("道具库存无效");
     const result = {};
     for (const [id, count] of Object.entries(value)) {
-      if (!["supply-token", ...supplyPools.map(pool => pool.tokenId)].includes(id) || !Number.isSafeInteger(count) || count < 0 || count > 1000000)
+      if (!["supply-token", ...supplyPools.map(pool => pool.tokenId), ...cargoItems.map(item=>item.id)].includes(id) || !Number.isSafeInteger(count) || count < 0 || count > 1000000)
         throw Error("道具库存无效");
       const key = id === "supply-token" ? "0079t1-token" : id;
       result[key] = (result[key] || 0) + count;
@@ -124,6 +131,7 @@ const Economy = (() => {
       item.hp = item.destroyed ? 0 : Math.max(1, Math.round(model.hp * Math.min(1, item.hp / (old?.hp || model.hp))));
       item.en = Math.round(model.en * Math.min(1, item.en / (old?.en || model.en || 1)));
     }
+    const migratedPluginInventory=normalizePluginInventory(value.pluginInventory,storageInput || warehouse.empty());
     const storage = warehouse.normalize(
       storageInput,
       modelsForUnits(),
@@ -139,17 +147,15 @@ const Economy = (() => {
       if(item) item.contactLoan=entry.id;
       entry.loanTracking=true;
     }
-    const pluginInventory = normalizePluginInventory(value.pluginInventory, storage);
-    // Previously fitted player-owned parts return to stock when a mission loan
-    // becomes non-customizable. Preserve resource ratios rather than repairing it.
+    const pluginInventory = normalizePluginInventory(migratedPluginInventory, storage);
+    // Active mission loans are elite chassis; retain permanent choices and fitted player parts.
     for (const item of [...storage.units, ...storage.ships, ...storage.deliveries]) {
-      if (!item.contactLoan || !item.plugins?.some(Boolean) ||
-          !contactTasks.some(entry => entry.id === item.contactLoan && entry.status !== "claimed" && !entry.loanReturned)) continue;
-      const base = modelsForUnits()[item.unitId + "__" + item.kitId],
-        previous = plugins.apply(base, item.plugins);
-      item.hp = item.destroyed ? 0 : Math.max(1, Math.min(base.hp, Math.round(item.hp / previous.hp * base.hp)));
-      item.en = previous.en > 0 ? Math.min(base.en, Math.round(item.en / previous.en * base.en)) : base.en;
-      item.plugins = plugins.normalize([], base);
+      if (!item.contactLoan || !contactTasks.some(entry => entry.id === item.contactLoan && entry.status !== "claimed" && !entry.loanReturned)) continue;
+      const base=modelsForUnits()[item.unitId+"__"+item.kitId],before=plugins.apply(base,item.plugins,item.unitGrowth);
+      item.unitGrowth=growth.normalize({...item.unitGrowth,level:6,experience:0});
+      const after=plugins.apply(base,item.plugins,item.unitGrowth);
+      item.hp=item.destroyed?0:Math.max(1,Math.round(item.hp/before.hp*after.hp));
+      item.en=before.en?Math.round(item.en/before.en*after.en):after.en;
     }
     const owned = value.licenses;
     if (!owned || typeof owned !== "object" || Array.isArray(owned)) throw Error("部署许可无效");
@@ -330,6 +336,7 @@ const Economy = (() => {
     const next = snapshot();
     next.money += award.money;
     next.supplies += award.supplies;
+    applyActivityRewards(next, {itemInventory:award.itemInventory,pluginInventory:award.pluginInventory});
     for (const result of award.contactProgress || []) {
       const task = contacts.byId.get(result.id), entry = next.contactTasks.find(e=>e.id===result.id);
       if (!task || !entry || entry.status !== "accepted" || !Number.isSafeInteger(result.amount) || result.amount < 0) continue;
@@ -388,10 +395,19 @@ const Economy = (() => {
       if (item.destroyed && result.hp > 0) continue;
       updated.add(item.id);
       const model = modelsForUnits()[item.unitId + "__" + item.kitId];
-      const condition = warehouse.condition({ ...result, plugins: item.plugins }, model);
+      const condition = warehouse.condition({ ...result, plugins: item.plugins,unitGrowth:item.unitGrowth }, model);
       if (!item.destroyed && condition.destroyed)
         next.inventory[item.unitId] = Math.max(0, (next.inventory[item.unitId] || 0) - 1);
       Object.assign(item, condition);
+    }
+    for(const reward of award.unitExperience || []){
+      const item=stored.find(item=>item.id===reward.stockId);
+      if(!item)continue;
+      const base=modelsForUnits()[item.unitId+"__"+item.kitId],before=plugins.apply(base,item.plugins,item.unitGrowth);
+      item.unitGrowth=growth.gain(item.unitGrowth,reward.points,base);
+      const after=plugins.apply(base,item.plugins,item.unitGrowth);
+      item.hp=item.destroyed?0:Math.max(1,Math.round(item.hp/before.hp*after.hp));
+      item.en=before.en?Math.round(item.en/before.en*after.en):after.en;
     }
     // New matches deduct only actual losses at settlement. Keep legacy deployment/return
     // receipts readable for already-running older servers; all changes share one receipt.
@@ -428,7 +444,7 @@ const Economy = (() => {
             return false;
           }
           if (wasDestroyed) next.inventory[item.unitId] = (next.inventory[item.unitId] || 0) + 1;
-          Object.assign(item, warehouse.condition({ plugins: item.plugins }, modelsForUnits()[item.unitId + "__" + item.kitId]));
+          Object.assign(item, warehouse.condition({ plugins: item.plugins,unitGrowth:item.unitGrowth }, modelsForUnits()[item.unitId + "__" + item.kitId]));
           return true;
         });
       }
@@ -463,7 +479,7 @@ const Economy = (() => {
       if (!model || !Number.isSafeInteger(entry.count) || entry.count < 0) throw Error("单位奖励无效");
       for (let i=0;i<entry.count;i++) next.storage.deliveries.push({
         unitId:entry.unitId,kitId:entry.kitId,
-        ...warehouse.condition({plugins:entry.plugins},model),
+        ...warehouse.condition({plugins:entry.plugins,unitGrowth:entry.unitGrowth},model),
         ...(entry.uses ? {rentalUses:entry.uses} : {}),
       });
     }
@@ -481,7 +497,10 @@ const Economy = (() => {
       if(!Number.isSafeInteger(total)||total>1000000)throw Error("零件库存数量超过上限："+id);
       next.pluginInventory[id]=total;
     }
-    queueRewardUnits(next, awardedStock.inventory, rentals);
+    const units = warehouse.rentalRewards(award.unitRewards, modelsForUnits(), defaultKit, true);
+    for (const entry of units) for (const id of entry.plugins.filter(Boolean))
+      next.pluginInventory[id]=(next.pluginInventory[id]||0)+entry.count;
+    queueRewardUnits(next, awardedStock.inventory, [...units,...rentals]);
     for (const [id, owned] of Object.entries(award.licenses || {})) {
       if (!Object.hasOwn(catalog.baseModels, id) || owned !== true) throw Error("活动单位奖励无效");
       next.licenses[id] = true;
@@ -691,30 +710,39 @@ const Economy = (() => {
     item.kitId = kitId;
     return commit(next);
   }
+  function chooseUnitGrowth(id,kind,choice){
+    const next=snapshot(),item=[...next.storage.units,...next.storage.ships].find(item=>item.id===id);
+    if(!item)throw Error("该单位不能选择特性");
+    const base=modelsForUnits()[item.unitId+"__"+item.kitId],before=plugins.apply(base,item.plugins,item.unitGrowth);
+    item.unitGrowth=growth.choose(item.unitGrowth,kind,choice);
+    const after=plugins.apply(base,item.plugins,item.unitGrowth);
+    item.hp=item.destroyed?0:Math.max(1,Math.round(item.hp/before.hp*after.hp));
+    item.en=before.en?Math.round(item.en/before.en*after.en):after.en;
+    return commit(next);
+  }
   function setStoredPlugin(id, slot, pluginId) {
-    if (!Number.isInteger(slot) || slot < 0 || slot > 3) throw Error("零件槽位无效");
+    if (!Number.isInteger(slot) || slot < 0 || slot > 5) throw Error("零件槽位无效");
     return changeStoredPlugins(id, slot, pluginId);
   }
   function clearStoredPlugins(id) {
     return changeStoredPlugins(id, null, null);
   }
   function changeStoredPlugins(id, slot, pluginId) {
-    if (slot !== null && (!Number.isInteger(slot) || slot < 0 || slot > 3)) throw Error("零件槽位无效");
+    if (slot !== null && (!Number.isInteger(slot) || slot < 0 || slot > 5)) throw Error("零件槽位无效");
     const next = snapshot(),
       item = [...next.storage.units, ...next.storage.ships].find((item) => item.id === id);
     if (!item) throw Error("库存单位不存在");
     if (item.rentalUses) throw Error("租赁单位不能调整零件");
-    if (isContactLoan(item)) throw Error("任务临时单位不能装备零件");
     const base = modelsForUnits()[item.unitId + "__" + item.kitId],
-      previous = plugins.apply(base, item.plugins);
-    const slots = plugins.normalize(item.plugins, base);
+      previous = plugins.apply(base, item.plugins,item.unitGrowth);
+    const slots = plugins.normalize(item.plugins, base,item.unitGrowth);
     if (slot === null ? !slots.some(Boolean) : pluginId === slots[slot]) return false;
     if (pluginId !== null && pluginQuantity(pluginId) < 1)
       throw Error("零件库存不足，请前往联络商人购买");
     if (slot === null) slots.fill(null);
     else slots[slot] = pluginId;
-    const installed = plugins.normalize(slots, base),
-      updated = plugins.apply(base, installed);
+    const installed = plugins.normalize(slots, base,item.unitGrowth),
+      updated = plugins.apply(base, installed,item.unitGrowth);
     item.plugins = installed;
     // Preserve damage proportion when maximum resources change; fitting cannot repair damage.
     item.hp = item.destroyed
@@ -760,6 +788,14 @@ const Economy = (() => {
     const next = snapshot();
     next.money -= offer.money;
     next.pluginInventory[id] = (next.pluginInventory[id] || 0) + 1;
+    return commit(next);
+  }
+  function sellPlugin(id, count = 1) {
+    const part=plugins.byId.get(id);
+    if(!part || !Number.isSafeInteger(count) || count<1 || count>pluginQuantity(id))return false;
+    const next=snapshot();
+    next.pluginInventory[id]-=count;
+    next.money+=part.rarity*250*count;
     return commit(next);
   }
   function tokenOffer(merchantId, tokenId) {
@@ -949,7 +985,7 @@ const Economy = (() => {
     const next=snapshot();next.contactTasks.push({id,status:"accepted",progress:0,...(task.progressVersion?{progressVersion:task.progressVersion}:{}),...(task.reclaim?{loanTracking:true}:{})});
     for(const [unitId,count] of Object.entries(task.grant||{})) for(let i=0;i<count;i++) {
       const kitId=defaultKit(unitId),model=modelsForUnits()[unitId+"__"+kitId];
-      const item={unitId,kitId,...warehouse.condition({},model),...(task.reclaim?{contactLoan:id}:{})};
+      const item={unitId,kitId,...warehouse.condition(task.reclaim?{unitGrowth:{level:6}}:{},model),...(task.reclaim?{contactLoan:id}:{})};
       next.storage.deliveries.push(item);
     }
     return commit(next);
@@ -1079,7 +1115,7 @@ const Economy = (() => {
     for (const item of [...state.storage.units, ...state.storage.ships]) {
       if (item.rentalUses) continue;
       if (selected && !selected.has(item.id)) continue;
-      const model = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins),
+      const model = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins,item.unitGrowth),
         destroyed = item.destroyed || item.hp === 0,
         damagedParts =
           Object.values(item.brokenParts || {}).some(Boolean) ||
@@ -1091,7 +1127,7 @@ const Economy = (() => {
         chassisProductionOffer(catalog.repairPriceReferences?.[item.unitId]))?.supplies || 0;
       items.push({
         ...structuredClone(item),
-        supplies: Math.ceil(price * (destroyed ? 0.75 : 0)),
+        supplies: item.unitGrowth?.elite==="autonomous"?0:Math.ceil(price * (destroyed ? 0.75 : 0)),
       });
     }
     return { items, supplies: items.reduce((sum, item) => sum + item.supplies, 0) };
@@ -1117,7 +1153,7 @@ const Economy = (() => {
         if (claimedPilots.has(item.pilotId)) item.pilotId = null;
         else claimedPilots.add(item.pilotId);
       }
-      const model = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins);
+      const model = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins,item.unitGrowth);
       Object.assign(item, { hp: model.hp, en: model.en, destroyed: false, brokenParts: {} });
       if (model.modules?.length)
         item.moduleHp = Object.fromEntries(model.modules.map((part) => [part.id, part.hp]));
@@ -1248,8 +1284,8 @@ const Economy = (() => {
       kitId = forms.kit(catalog, stockId, to, originalKit, defaultKit(to)),
       model = modelsForUnits()[to + "__" + kitId];
     if (item) {
-      const previousModel = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins),
-        nextModel = plugins.apply(model, item.plugins),
+      const previousModel = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins,item.unitGrowth),
+        nextModel = plugins.apply(model, item.plugins,item.unitGrowth),
         inheritResource = (current, before, after) => before > 0
           ? Math.max(0, Math.min(after, current / before * after)) : 0;
       item.hp = Math.max(1, Math.round(inheritResource(item.hp, previousModel.hp, nextModel.hp)));
@@ -1275,6 +1311,7 @@ const Economy = (() => {
   }
   return {
     supplyPools,
+    cargoItems,
     supplyStorageStatus,
     supplyProducts,
     drawSupply,
@@ -1282,6 +1319,7 @@ const Economy = (() => {
     resourceExchangeOffer,
     exchangeResources,
     pluginQuantity,
+    sellPlugin,
     pluginOffer,
     purchasePlugin,
     tokenOffer,
@@ -1294,6 +1332,7 @@ const Economy = (() => {
     canStore,
     storageUsage,
     changeStoredKit,
+    chooseUnitGrowth,
     setStoredPlugin,
     clearStoredPlugins,
     moveStoredUnit,

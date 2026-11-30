@@ -56,7 +56,7 @@ window.WarehouseUI = (() => {
   for(const id of ["warehouseSearch","warehouseFaction"]) byId(id)[id==="warehouseSearch"?"oninput":"onchange"]=()=>{page=0;render();};
   BasePageControls.sortMenu("warehouseSortControl",[["name","名称排序"],["era","年代排序"],["cost","COST排序"]],rule=>{
     const records=Economy.snapshot().storage[kind];
-    const model=item=>UnitPlugins.apply(UnitModels[item.unitId+"__"+item.kitId],item.plugins);
+    const model=item=>UnitPlugins.apply(UnitModels[item.unitId+"__"+item.kitId],item.plugins,item.unitGrowth);
     const era=item=>Math.min(...(model(item).tags || []).filter(tag=>Rules.eras.includes(tag)).map(Rules.technologyWeight),Infinity);
     records.sort((a,b)=>(rule==="cost"?model(a).cost-model(b).cost:rule==="era"?era(a)-era(b):0) ||
       model(a).name.localeCompare(model(b).name,I18n.language) || a.slot-b.slot);
@@ -82,9 +82,26 @@ window.WarehouseUI = (() => {
     if (!dialog.open) dialog.showModal();
     return body;
   }
-  function resourcesPanel(item, model) {
+  function growthChoices(item){
+    const box=element("section","unit-growth-choices"),g=UnitGrowth.normalize(item.unitGrowth);
+    for(const [kind,list,level,title] of [["trait",UnitGrowth.traits,2,"单位特性"],["elite",UnitGrowth.elites,6,"精英技能"]]){
+      box.append(element("h3","",I18n.text(title)));
+      if(g[kind]){const selected=list.find(t=>t.id===g[kind]);box.append(element("p","",I18n.text(selected.name)+" · "+I18n.text(selected.description)));continue;}
+      if(g.level<level){box.append(element("p","","Lv"+level+" · "+I18n.text("升级后解锁")));continue;}
+      const select=element("select","unit-growth-choice");select.dataset.growthKind=kind;
+      for(const feature of list){const option=element("option","",I18n.text(feature.name)+" — "+I18n.text(feature.description));option.value=feature.id;select.append(option);}
+      const button=element("button","",I18n.text("选择并固定"));button.disabled=Net.started;
+      button.onclick=async()=>{
+        if(Net.started)return;
+        if(!await GameDialog.confirm(I18n.text("选定后不可更换，是否确认？")))return;
+        if(Net.started)return;
+        try{if(Economy.chooseUnitGrowth(item.id,kind,select.value)){render();showUnit(currentItem(item));}}catch(error){note(error.message);}
+      };box.append(select,button);
+    }return box;
+  }
+  function resourcesPanel(item, model, detail=false) {
     const resources = element("div", "warehouse-card-resources");
-    for (const [key, label] of [["hp", "HP"], ["en", "EN"]]) {
+    for (const [key, label] of (detail?[["hp","HP"],["en","EN"]]:[["hp","HP"]])) {
       const bar = element("div", "warehouse-resource " + key), fill = element("span", "warehouse-resource-fill"),
         value = Math.max(0, Math.min(model[key], item[key] ?? model[key]));
       fill.style.width = (value / Math.max(1, model[key])) * 100 + "%";
@@ -99,6 +116,7 @@ window.WarehouseUI = (() => {
       bar.append(fill, text);
       resources.append(bar);
     }
+    resources.append(UnitPreview.growthBar(item,model));
     const state = Warehouse.status(item, model), status = element("span", "warehouse-condition " + state, I18n.text(statusNames[state]));
     if (item.rentalUses) {
       status.classList.add("rental");
@@ -232,7 +250,7 @@ window.WarehouseUI = (() => {
   function showUnit(item) {
     item = currentItem(item);
     const modelId = item.unitId + "__" + item.kitId,
-      model = UnitPlugins.apply(UnitModels[modelId],item.plugins);
+      model = UnitPlugins.apply(UnitModels[modelId],item.plugins,item.unitGrowth);
     const body = openPanel(model.name),
       info = element("div", "warehouse-unit-details"),
       preview = element("div", "warehouse-detail-preview"),
@@ -248,7 +266,7 @@ window.WarehouseUI = (() => {
     canvas.dataset.previewParked = "true";
     UnitPreview.renderPreview(modelId, canvas, 180, "card");
     preview.dataset.condition = Warehouse.status(item,model);
-    preview.append(canvas, element("span", "warehouse-preview-cost unit-summary-tag cost", model.cost + "C"));
+    preview.append(UnitPreview.levelBadge(item),UnitPreview.growthTags(item),canvas, element("span", "warehouse-preview-cost unit-summary-tag cost", model.cost + "C"));
     if (Economy.isContactLoan(item)) {
       preview.classList.add("has-task-unit");
       preview.append(element("span", "warehouse-task-unit", "任务单位"));
@@ -267,7 +285,7 @@ window.WarehouseUI = (() => {
     preview.append(catalog);
     info.append(preview);
     const stats = element("div", "warehouse-detail-status");
-    stats.append(resourcesPanel(item, model));
+    stats.append(resourcesPanel(item, model,true));
     const parts = element("section", "warehouse-detail-parts" + (Warehouse.category(model) === "ships" ? " is-ship" : "")),
       partList = element("div", "warehouse-parts-grid");
     parts.append(element("h3", "", "部位状态"));
@@ -345,56 +363,36 @@ window.WarehouseUI = (() => {
       } catch (error) { note(error.message); showUnit(currentItem(item)); }
     };
     actions.append(relocate, sell);
-    const label = element("label", "", "武器套件"),
-      select = element("select");
-    for (const kit of Rules.catalog.prefabs.find((p) => p.id === item.unitId)?.weaponKits || []) {
-      const option = element("option", "", kit.name);
-      option.value = kit.id;
-      select.append(option);
-    }
-    select.value = item.kitId;
-    select.id = "warehouseDetailKit";
-    select.disabled = busy || !!item.destroyed;
-    select.onchange = () => {
-      try {
-        if (Economy.changeStoredKit(item.id, select.value)) {
-          const updated = storedItems().find((i) => i.id === item.id);
-          if (updated) showUnit(updated);
-        }
-      } catch (error) {
-        note(error.message);
-      }
-    };
-    select.setAttribute("aria-label", I18n.text("武器套件"));
-    const kitField = element("div", "warehouse-kit-field" + (select.disabled ? " is-disabled" : "")),
-      kitName = element("div", "warehouse-kit-name"), loadout = element("div", "warehouse-loadout");
-    kitName.append(element("strong", "", select.selectedOptions[0]?.textContent || ""));
-    kitName.title = kitName.textContent;
-    kitField.append(select, kitName);
-    label.append(kitField);
-    loadout.append(label, formActions);
-    stats.append(loadout, pilotRow, actions);
+    stats.append(formActions, pilotRow, actions);
     info.append(stats);
-    const basic = UnitPreview.attributePages(model, "warehouse", pilot ? { model: item.unitId + "__" + item.kitId, pilot, plugins:item.plugins } : null, {
+    const basic = UnitPreview.attributePages(model, "warehouse", pilot ? { model: item.unitId + "__" + item.kitId, pilot, unitGrowth:item.unitGrowth,plugins:item.plugins } : null, {
       selectedPage: attributePage,
       onPageChange: id => { attributePage = id; },
     });
     const bottom = element("div", "warehouse-detail-bottom"), slots = element("section", "warehouse-part-slots");
-    slots.append(element("h3", "", "零件槽位"));
+    const slotHeading=element("div","warehouse-plugin-heading"),capacity=element("div","warehouse-plugin-capacity"),
+      caps=UnitGrowth.categoryCaps(model.combatRole),used={};
+    for(const id of item.plugins||[]){const part=UnitPlugins.byId.get(id);if(part)used[part.category]=(used[part.category]||0)+1;}
+    capacity.setAttribute("aria-label",I18n.text("剩余可装 / 分类上限"));
+    for(const [category,limit] of Object.entries(caps)){
+      const remaining=Math.max(0,limit-(used[category]||0)),badge=element("span","plugin-category-badge",I18n.text(category)+" "+remaining+"/"+limit);
+      badge.dataset.category=category;badge.dataset.remaining=remaining;badge.dataset.limit=limit;
+      badge.title=I18n.text("剩余可装 / 分类上限");capacity.append(badge);
+    }
+    slotHeading.append(element("h3","","零件槽位"),capacity);slots.append(slotHeading);
     const grid=element("div","warehouse-plugin-slots");
     UnitPlugins.normalize(item.plugins,model).forEach((id,index)=>{
       const button=element("button","warehouse-plugin-slot"),part=UnitPlugins.byId.get(id);
-      button.type="button";button.dataset.pluginSlot=index;button.disabled=busy || !!item.rentalUses || Economy.isContactLoan(item);
+      button.type="button";button.dataset.pluginSlot=index;button.disabled=index>=UnitGrowth.normalize(item.unitGrowth).level || busy || !!item.rentalUses;
       if(item.rentalUses)button.title=I18n.text("租赁单位不能调整零件");
-      if(Economy.isContactLoan(item))button.title=I18n.text("任务临时单位不能装备零件");
       if(part)button.append(pluginCard(part));
-      else button.append(element("span","plugin-slot-plus","+"));
+      else button.append(element("span","plugin-slot-plus",index>=UnitGrowth.normalize(item.unitGrowth).level?"Lv"+(index+1):"+"));
       button.onclick=()=>showPluginPicker(item,index);grid.append(button);
     });
     slots.append(grid);
     const removeAll = element("button", "", "一键卸除零件");
     removeAll.id = "warehouseRemoveAllPlugins";
-    removeAll.disabled = busy || !!item.rentalUses || Economy.isContactLoan(item) || !item.plugins?.some(Boolean);
+    removeAll.disabled = busy || !!item.rentalUses || !item.plugins?.some(Boolean);
     removeAll.onclick = () => {
       if (Net.started && Net.snapshot?.phase !== "assembly") return;
       try {
@@ -403,7 +401,7 @@ window.WarehouseUI = (() => {
     };
     slots.append(removeAll);
     bottom.append(basic, slots);
-    body.append(info, bottom);
+    body.append(info, growthChoices(item), bottom);
     requestAnimationFrame(refreshPilotName);
   }
   function pluginCard(part) {
@@ -419,10 +417,14 @@ window.WarehouseUI = (() => {
       try{if(Economy.setStoredPlugin(item.id,slot,id)){render();showUnit(currentItem(item));}}catch(error){note(error.message);}
     }
     if(slots[slot]){const remove=element("button","danger","卸下零件");remove.onclick=()=>equip(null);body.append(remove);}
+    body.append(UnitPreview.pluginCategoryFilter(category=>{
+      for(const button of list.children)button.hidden=!!category&&UnitPlugins.byId.get(button.dataset.pluginId).category!==category;
+    }));
     for(const part of UnitPlugins.catalog){
       const button=element("button","plugin-picker-choice");button.type="button";button.dataset.pluginId=part.id;
       const quantity = Economy.pluginQuantity(part.id);
       button.disabled=!UnitPlugins.allowed(part,model)||slots.some((id,index)=>index!==slot&&id===part.id)||quantity<1;
+      try{const proposed=[...slots];proposed[slot]=part.id;UnitPlugins.normalize(proposed,model,item.unitGrowth);}catch(error){button.disabled=true;button.title=I18n.text(error.message);}
       button.append(pluginCard(part),element("small","plugin-stock-count",`可用 ${quantity} 件`));
       if (quantity < 1) button.title = I18n.text("零件库存不足，请前往联络商人购买");
       button.onclick=()=>equip(part.id);list.append(button);
@@ -463,9 +465,10 @@ window.WarehouseUI = (() => {
         card.dataset.slot = slot;
         card.disabled = target?.id === item.id;
         if (target) {
-          const model = UnitPlugins.apply(UnitModels[target.unitId + "__" + target.kitId], target.plugins), icon = element("img");
+          const model = UnitPlugins.apply(UnitModels[target.unitId + "__" + target.kitId], target.plugins,target.unitGrowth), icon = element("img");
           icon.src = unitIcon(target.unitId + "__" + target.kitId);
           icon.alt = "";
+          const iconFrame=element("span","warehouse-relocate-icon");iconFrame.append(icon,UnitPreview.levelBadge(target));
           const scrollingText = (text, extra = "") => {
             const label = element("span", "warehouse-relocate-text " + extra);
             label.title = text;
@@ -480,7 +483,7 @@ window.WarehouseUI = (() => {
             tag.classList.toggle("is-active", (model.adaptability?.[key] ?? 0) > 90);
             tags.append(tag);
           }
-          card.append(scrollingText((slot + 1) + ". " + model.name, "relocate-unit-name"), icon, tags, scrollingText(model.kitName, "relocate-kit-name"));
+          card.append(scrollingText((slot + 1) + ". " + model.name, "relocate-unit-name"), iconFrame, tags, scrollingText(model.kitName, "relocate-kit-name"));
           const pilot = assignedPilot(target), pilotRow = element("span", "warehouse-relocate-pilot"), portrait = element("img");
           portrait.src = PilotSystem.portrait(pilot || { faction: model.faction });
           portrait.alt = "";
@@ -621,7 +624,7 @@ window.WarehouseUI = (() => {
       button.append(heading);
       if (item) {
         const modelId = item.unitId + "__" + item.kitId,
-          model = UnitPlugins.apply(UnitModels[modelId],item.plugins),
+          model = UnitPlugins.apply(UnitModels[modelId],item.plugins,item.unitGrowth),
           image = element("canvas", "warehouse-card-icon warehouse-sprite"),
           imageFrame = element("div", "warehouse-icon-frame"),
           footer = element("div", "warehouse-card-footer"),
@@ -647,7 +650,7 @@ window.WarehouseUI = (() => {
         title.append(titleText);
         title.title = model.name;
         heading.append(title, UnitPreview.roleIcon(model), element("span", "unit-summary-tag cost", model.cost + "C"));
-        imageFrame.append(image, UnitPreview.identityTags(model));
+        imageFrame.append(UnitPreview.levelBadge(item),UnitPreview.growthTags(item),image, UnitPreview.identityTags(model));
         if (Economy.isContactLoan(item)) imageFrame.append(element("span", "warehouse-task-unit", "任务单位"));
         const environments = element("div", "warehouse-environments");
         for (const [key, label] of [["ground", "地面"], ["space", "宇宙"]]) {

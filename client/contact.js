@@ -403,8 +403,10 @@ window.ContactUI = (() => {
       purchasing = false;
     }
   }
+  let pluginCategory="";
   function renderShopItems(list) {
     list.replaceChildren();
+    list.append(UnitPreview.pluginCategoryFilter(value=>{pluginCategory=value;renderShopItems(list);},pluginCategory));
     const search = query.trim().toLocaleLowerCase();
     for (const pool of Economy.supplyPools) {
       const offer = Economy.tokenOffer(trader.id,pool.tokenId);
@@ -420,7 +422,7 @@ window.ContactUI = (() => {
       list.append(card);
     }
     for (const part of UnitPlugins.catalog.filter((part) =>
-      I18n.text(part.name).toLocaleLowerCase().includes(search),
+      (!pluginCategory||part.category===pluginCategory)&&I18n.text(part.name).toLocaleLowerCase().includes(search),
     )) {
       const offer = Economy.pluginOffer(trader.id, part.id);
       if (!offer) continue;

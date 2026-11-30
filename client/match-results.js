@@ -100,6 +100,13 @@ const MatchResults = (() => {
       element("span", "", " · " + I18n.text("完全损毁") + " " + losses + " " + I18n.text("台")),
     );
     rewards.hidden = !Net.active || Net.snapshot?.replay;
+    const loot=new Map();
+    for(const award of awards)for(const field of ["itemInventory","pluginInventory"])for(const [id,count]of Object.entries(award[field]||{})){
+      const name=field==="pluginInventory"?UnitPlugins.catalog.find(part=>part.id===id)?.name:
+        Economy.cargoItems.find(item=>item.id===id)?.name||Economy.supplyPools.find(pool=>pool.tokenId===id)?.tokenName;
+      const label=I18n.text(name||id);loot.set(label,(loot.get(label)||0)+count);
+    }
+    if(loot.size)rewards.append(element("span","",[...loot].map(([name,count])=>name+" ×"+count).join(" · ")));
     let icons = byId("victoryUnitIcons");
     if (!icons) {
       icons = element("div");

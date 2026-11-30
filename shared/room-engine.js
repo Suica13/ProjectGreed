@@ -66,6 +66,7 @@ function createRoomEngine({
       });
   }
   function restoreStockActor(actor, item) {
+    actor.unitGrowth=structuredClone(item.unitGrowth);
     actor.plugins = item.plugins;
     const model = G.modelOf(actor);
     actor.stockId = item.id;
@@ -1415,6 +1416,7 @@ function createRoomEngine({
     room.economySettled = false;
     room.teamDestroyedCost = [0, 0];
     room.pilotAwards = [];
+    room.unitExperience=[];
     room.pilotParticipants = new Set();
     room.pilotDamage = {};
     room.playerDamage = {};
@@ -1962,7 +1964,18 @@ function createRoomEngine({
   function awardDefeat(room, from, to, defeatedModel, visibleBefore = {}, weapon = null) {
     recordDefeatDialogue(room, from, to, visibleBefore);
     if (room.game.mission?.commission) { Mission.commissions.recordDefeat(room,G,from,to,defeatedModel,weapon); return; }
-    if (room.game.contract) { Contract.recordDefeat(room, G, from, to, defeatedModel, weapon); return; }
+    if (room.game.contract) {
+      Contract.recordDefeat(room, G, from, to, defeatedModel, weapon);
+      room.economyDefeats ||= new Set();
+      if(!room.economyDefeats.has(to.id) && from && from.team!==to.team){
+        room.economyDefeats.add(to.id);
+        room.teamDestroyedCost ||= [0,0,0];
+        room.teamDestroyedCost[from.team]=(room.teamDestroyedCost[from.team]||0)+defeatedModel.cost;
+        const killer=room.seats[G.ownerOf(from)];
+        if(killer && !killer.bot)(room.economyAwards ||= []).push({id:randomId(),matchId:room.matchId,memberId:killer.id,kind:"kill",targetId:to.id,model:to.model,money:0,supplies:0});
+      }
+      return;
+    }
     if (room.settings.mode === "battlefield") {
       awardBattlefieldDefeat(room, from, to, defeatedModel);
       return;
@@ -2289,6 +2302,7 @@ function createRoomEngine({
           kind: "result",
           ...battlefieldLosses(room, player.seat),
           stockStates: survivingStockStates(room, player),
+          unitExperience:(room.unitExperience || []).filter(r=>r.memberId===player.id),
           settledStockIds: Object.values(room.battleRoster || {}).filter(record => record.memberId === player.id && record.stockId).map(record => record.stockId),
           money: roundReward(entryReward.money * bonus.money),
           supplies: roundReward(entryReward.supplies * bonus.supplies),
@@ -2319,6 +2333,7 @@ function createRoomEngine({
       }
       const won = G.seatTeam(player.seat) === room.game.winner;
       const missionReward = room.settings.mode === "sweep" ? Contract.reward(room,G) : room.settings.mode === "mission" ? Mission.reward(room,G) : null;
+      const contractLoot=room.game.contract?Contract.lootReward(room,G,player):null;
       if (!missionReward || won) awardMatchTechnology(room, player, won, bonus);
       const stockLost = settleBattleStock(room, player);
       const battleRate = roomBattleEconomy().rewardRatio(
@@ -2341,11 +2356,13 @@ function createRoomEngine({
         kind: "result",
         ...(stockLost ? { stockLost } : {}),
         stockStates: survivingStockStates(room, player),
+          unitExperience:(room.unitExperience || []).filter(r=>r.memberId===player.id),
         settledStockIds: Object.values(room.battleRoster || {}).filter(record => record.memberId === player.id && record.stockId).map(record => record.stockId),
         ...(room.game.contract ? {contactProgress: Contract.commissionProgress(room,G,player)} : room.game.mission?.commission ? {contactProgress:Mission.commissions.commissionProgress(room,G,player)} : {}),
         destroyedCost,
         ...(missionReward ? {stockGained:{inventory:missionReward.inventory}} : {}),
-        money: roundReward(missionReward ? base.money * bonus.money : (won ? base.money : destroyedCost) * rate * battleRate * bonus.money),
+        ...(contractLoot?{itemInventory:contractLoot.itemInventory,pluginInventory:contractLoot.pluginInventory}:{}),
+        money: roundReward(missionReward ? base.money * bonus.money * (1+(contractLoot?.moneyBonus||0)) : (won ? base.money : destroyedCost) * rate * battleRate * bonus.money),
         supplies: roundReward(
           missionReward ? base.supplies * bonus.supplies : (won ? base.supplies : destroyedCost * 1.5) * rate * battleRate * bonus.supplies,
         ),
@@ -2449,7 +2466,18 @@ function createRoomEngine({
         kind: "crew_loss", money: 0, supplies: 0, crewLost: lost });
     }
   }
+  function awardUnitExperience(room,actor,points){
+    const owner=room.seats[G.ownerOf(actor)];
+    if(!points||!owner||owner.bot||room.replay||room.campaign||actor.missionActor||!actor.stockId)return;
+    const stockId=actor.stockId;
+    (room.unitExperience ||= []).push({memberId:owner.id,stockId,points});
+  }
   function recordPilotBattle(room, actor, kind, cost, shipKill = false) {
+    if(actor && !room.game.contract && !room.game.mission?.commission && ["kill","assist"].includes(kind)){
+      const owner=room.seats[G.ownerOf(actor)],model=G.modelOf(actor);
+      const rate=roomBattleEconomy().rates(owner?.characterFaction,room.settings.mode).experience*roomBattleEconomy().rewardRatio(room.battleRoster,actor.team,room.settings.mode)*getRewardMultipliers().experience*(kind==="assist"?.25:1)*(model.pilotExperienceMultiplier??1);
+      awardUnitExperience(room,actor,G.pilots.combatExperience(model.cost,Math.max(0,Math.floor(cost)),rate));
+    }
     if (!room.replay && actor?.pilot?.hired && kind === "loss" && !room.campaign && !room.startedFromSave) {
       const member = room.seats[G.ownerOf(actor)];
       if (member && !member.bot) {
@@ -2523,13 +2551,16 @@ function createRoomEngine({
     const points = Contract.reward(room, G, getRewardMultipliers().experience).experience;
     if (!points) return;
     const awarded = new Set();
+    const awardedStock=new Set();
     for (const actor of room.game.units) {
+      const unitPoints=Math.max(0,Math.round(points*(G.modelOf(actor).pilotExperienceMultiplier??1)));
+      if(actor.stockId && !awardedStock.has(actor.stockId)){awardedStock.add(actor.stockId);awardUnitExperience(room,actor,unitPoints);}
       const owner = room.seats[G.ownerOf(actor)],
         key = G.ownerOf(actor) + ":" + actor.pilot?.id;
       if (!owner || owner.bot || !actor.pilot?.custom || actor.missionActor ||
           !room.pilotParticipants?.has(key) || awarded.has(key)) continue;
       awarded.add(key);
-      const experiencePoints = actor.pilot.level >= G.pilots.maxLevel(actor.pilot) ? 0 : points;
+      const experiencePoints = actor.pilot.level >= G.pilots.maxLevel(actor.pilot) ? 0 : unitPoints;
       actor.pilot = G.pilots.battleResult(actor.pilot, "contract", 0, experiencePoints);
       (room.pilotAwards ||= []).push({
         id: randomId(), memberId: owner.id, pilotId: actor.pilot.id,
@@ -3079,6 +3110,7 @@ function createRoomEngine({
     room.economySettled = false;
     room.teamDestroyedCost = [0, 0];
     room.pilotAwards = [];
+    room.unitExperience=[];
     room.pilotParticipants = new Set();
     room.pilotDamage = {};
     room.playerDamage = {};
@@ -4498,7 +4530,7 @@ function createRoomEngine({
         if (Array.isArray(msg.formation) && !room.campaign && !room.startedFromSave)
           msg = { ...msg, formation: G.pilots.normalizeCrewFormation(msg.formation.map(entry=>{
             const item=member.storedUnits?.find(item=>item.id===entry.stockId);
-            return item?{...entry,plugins:item.plugins}:entry;
+            return item?{...entry,plugins:item.plugins,unitGrowth:item.unitGrowth}:{...entry,unitGrowth:undefined};
           }), remainingCrew(room, member), G.formationModel) };
         if (msg.action === "rename_unit") {
           throw Error("单位不支持改名");

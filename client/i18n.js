@@ -1,5 +1,11 @@
 /* 显示文字本地化。单位和武器 ID、战斗结果始终保持原值。 */
 const I18n = (() => {
+  const normalize = (value) => typeof value === "string" ? value.trim().replace(/\s+/g, " ") : value;
+  // JSON descriptions and dialogue use both LF and CRLF. Index the same keys
+  // used by text(), including data registered later by bindCatalog().
+  for (const dictionary of Object.values(UI_LOCALES))
+    for (const [key, value] of Object.entries(dictionary))
+      dictionary[normalize(key)] ??= value;
   const supported = ["zh", "ja", "en"],
     storageKey = "projectgreed.language";
   function detect(languages) {
@@ -20,6 +26,8 @@ const I18n = (() => {
   // and explicitly ignored identity/chat nodes never go through this path.
   const renderedSources = new Map();
   function rememberSource(original, rendered) {
+    if (typeof original !== "string" || typeof rendered !== "string") return;
+    original = normalize(original);
     if (original !== rendered) {
       if (!renderedSources.has(rendered)) renderedSources.set(rendered, original);
       else if (renderedSources.get(rendered) !== original) renderedSources.set(rendered, null);
@@ -50,6 +58,7 @@ const I18n = (() => {
     .sort((a, b) => b.length - a.length);
   let fragmentRegex = new RegExp(fragments.map(escape).join("|"), "g");
   function text(value) {
+    if (typeof value === "string") value = renderedSources.get(value) ?? value;
     if (language === "zh" && ["LegR", "LegL"].includes(value))
       return value === "LegR" ? "右腿" : "左腿";
     if (
@@ -58,7 +67,7 @@ const I18n = (() => {
       (!/[\u3400-\u9fff]/.test(value) && !Object.hasOwn(UI_LOCALES.en, value.trim()))
     )
       return value;
-    const key = value.trim().replace(/\s+/g, " ");
+    const key = normalize(value);
     if (cache.has(key)) return cache.get(key);
     const dictionary = UI_LOCALES[language] || UI_LOCALES.en;
     let translated = dictionary[key] ?? UI_LOCALES.en[key];
@@ -84,13 +93,15 @@ const I18n = (() => {
   }
   function localized(record, field = "name") {
     if (language === "zh") return record.localization?.zh?.[field] ?? record[field] ?? "";
-    return (
+    const original = record.localization?.zh?.[field] ?? record[field] ?? "";
+    const result = (
       record.localization?.[language]?.[field] ??
-      UI_LOCALES[language]?.[record[field]] ??
+      UI_LOCALES[language]?.[normalize(original)] ??
       record.localization?.en?.[field] ??
-      record[field] ??
-      ""
+      text(original)
     );
+    rememberSource(original, result);
+    return result;
   }
   function pilotName(pilot) {
     const profile = typeof PilotSystem !== "undefined" ? PilotSystem.aceProfile(pilot) : null;
@@ -106,19 +117,21 @@ const I18n = (() => {
     if (["标准套件", "复合发射器套件"].includes(original)) localization = undefined;
     if (typeof original === "string" && localization) {
       for (const locale of ["en", "ja"])
-        if (localization[locale]?.[key]) UI_LOCALES[locale][original] = localization[locale][key];
+        if (localization[locale]?.[key]) UI_LOCALES[locale][normalize(original)] = localization[locale][key];
     }
     Object.defineProperty(record, field, {
       enumerable: true,
       configurable: true,
       get() {
         if (language === "zh") return localization?.zh?.[key] ?? original;
-        return (
+        const result = (
           localization?.[language]?.[key] ??
-          UI_LOCALES[language]?.[original] ??
+          UI_LOCALES[language]?.[normalize(original)] ??
           localization?.en?.[key] ??
           text(original)
         );
+        rememberSource(original, result);
+        return result;
       },
     });
   }

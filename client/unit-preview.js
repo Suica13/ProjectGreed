@@ -1,5 +1,21 @@
 /* Catalog and formation share the exact portrait renderer and tag layout. */
 const UnitPreview = (() => {
+  function levelBadge(item){
+    const g=UnitGrowth.normalize(item?.unitGrowth),badge=element("span","unit-level-badge"+(g.level===6?" elite":""),g.level===6?"★":"Lv"+g.level);
+    badge.title="Lv"+g.level;return badge;
+  }
+  function growthBar(item,model){
+    const g=UnitGrowth.normalize(item?.unitGrowth),max=UnitGrowth.required(g,UnitPlugins.baseOf(model)),bar=element("div","warehouse-resource unit-experience"),fill=element("span","warehouse-resource-fill");
+    fill.style.width=(max?Math.min(100,g.experience/max*100):100)+"%";
+    bar.append(fill,element("span","warehouse-resource-label",`Lv${g.level} ${max?g.experience+"/"+max:"MAX"}`));
+    bar.setAttribute("role","meter");bar.setAttribute("aria-label",I18n.text("单位经验"));bar.setAttribute("aria-valuenow",max?g.experience:1);bar.setAttribute("aria-valuemax",max||1);bar.setAttribute("aria-valuemin",0);return bar;
+  }
+  function growthTags(item){
+    const g=UnitGrowth.normalize(item?.unitGrowth),tags=element("span","unit-growth-tags");
+    for(const [kind,list] of [["elite",UnitGrowth.elites],["trait",UnitGrowth.traits]]){
+      const feature=list.find(t=>t.id===g[kind]);if(feature){const tag=element("span","unit-growth-tag "+kind,I18n.text(feature.name));tag.title=I18n.text(feature.description);tags.append(tag);}
+    }return tags;
+  }
   // One percentage always means the same world scale. Start ordinary chassis
   // closer, then pull the whole category back if its inventory contains giants.
   const zoomLevels = { units: 1.5, ships: 1 };
@@ -9,11 +25,17 @@ const UnitPreview = (() => {
   const category = (model) =>
     typeof Warehouse !== "undefined" ? Warehouse.category(model) : model.ship ? "ships" : "units";
   const storageScale = (model) => category(model) === "ships" ? .25 : model.unitTags?.includes("MA") ? .5 : 1.15;
+  function pluginCategoryFilter(onchange,value="") {
+    const select=element("select","plugin-category-filter");
+    select.setAttribute("aria-label",I18n.text("零件分类"));
+    for(const name of ["","攻击","防御","机动","辅助","特殊"]){const option=element("option","",name||"全部分类");option.value=name;select.append(option);}
+    select.value=value;select.onchange=()=>onchange(select.value);return select;
+  }
   function pluginCard(part) {
     const card=element("span","plugin-card"),image=element("img"),name=element("strong","",part.name),
       info=element("span","plugin-card-info"),visual=element("span","plugin-card-visual"),cost=element("span","plugin-cost",part.costPercent?"COST +10%":"COST +"+part.cost);
     image.src=ART.assets[ART.pluginIcons[part.id]];image.width=image.height=64;image.alt="";
-    visual.append(image,cost);
+    const icon=element("span","plugin-card-icon");icon.append(image,pluginCategoryBadge(part));visual.append(icon,cost);
     const merchants={anaheim:"阿纳海姆",efsf:"地球联邦军",zeon:"吉翁公国军"};
     const unlockTask=part.merchant==="anaheim" && typeof ContactTasks!=="undefined"
       ? ContactTasks.tasks.find(task=>task.contactId==="anaheim"&&task.pluginUnlocks?.includes(part.id)) : null;
@@ -22,6 +44,10 @@ const UnitPreview = (() => {
     info.append(name,element("span","plugin-rarity","★".repeat(part.rarity)),element("span","plugin-effect",part.description),
       element("small","plugin-origin",[part.era?.replace(/^UC_00(\d+)_T/,"00$1T"),I18n.text(part.applicability || (part.nonShip?"非战舰":"所有")),I18n.text(part.category || ""),I18n.text(merchants[part.merchant]||""),unlockText].filter(Boolean).join(" · ")));
     card.append(visual,info);return card;
+  }
+  function pluginCategoryBadge(part) {
+    const badge=element("span","plugin-category-badge",part.category);
+    badge.dataset.category=part.category;badge.title=I18n.text(part.category);return badge;
   }
   function roleIcon(model) {
     const roles={general:["泛用","✂\uFE0E"],support:["支援","✋\uFE0E"],raid:["突击","✊\uFE0E"],normal:["一般","●"]},
@@ -590,5 +616,5 @@ const UnitPreview = (() => {
     }
     return tags;
   }
-  return { renderPreview, unitSummaryTags, unitTags, identityTags, zoom, fitModels, storageScale, roleIcon, attributePages, pluginCard };
+  return { levelBadge,growthBar,growthTags,renderPreview, unitSummaryTags, unitTags, identityTags, zoom, fitModels, storageScale, roleIcon, attributePages, pluginCard, pluginCategoryFilter, pluginCategoryBadge };
 })();

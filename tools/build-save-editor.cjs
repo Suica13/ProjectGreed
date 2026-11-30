@@ -27,6 +27,7 @@ function buildSaveEditor(root = path.resolve(__dirname, "..")) {
     defaultMap: catalog.defaultMap,
   };
   const headers = {
+    EFSF_CONTACT_DATA: JSON.parse(read("shared/contact-efsf.json")),
     ART: art,
     FACTION_DATA: JSON.parse(read("shared/factions.json")),
     PILOT_TALENT_DATA: JSON.parse(read("shared/pilot-talents.json")),
@@ -57,6 +58,7 @@ function buildSaveEditor(root = path.resolve(__dirname, "..")) {
     "shared/hangars.js",
     "shared/pilot-talents.js",
     "shared/pilots.js",
+    "shared/unit-growth.js",
     "shared/unit-plugins.js",
     "shared/warehouse.js",
     "shared/base-facilities.js",

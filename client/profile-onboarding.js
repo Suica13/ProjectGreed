@@ -18,6 +18,21 @@ const ProfileOnboarding = (() => {
   let pending = null, mandatory = false;
   const nameInput = dialog.querySelector("input"),
     error = dialog.querySelector("[role=alert]");
+  function refreshFactionLabels() {
+    const factions = Economy.startingFactions();
+    for (const label of dialog.querySelectorAll('.setup-faction')) {
+      const faction = factions[label.querySelector('input').value];
+      // Keep the original label for the DOM translator. Two faction names can
+      // share an English translation, so reversing an English string is ambiguous.
+      label.querySelector('strong').textContent = faction.name;
+      const items = label.querySelectorAll('li');
+      Object.entries(faction.inventory).forEach(([unitId, count], index) => {
+        const prefab = Rules.catalog.prefabs.find(p => p.id === unitId);
+        items[index].textContent = (prefab ? I18n.localized(prefab, 'name') : unitId) + ' ×' + count;
+      });
+    }
+  }
+  window.addEventListener('language-change', refreshFactionLabels);
   function choose({ initial = false } = {}) {
     if (pending) return Promise.reject(Error("公司创建面板已打开"));
     mandatory = initial;
@@ -34,7 +49,7 @@ const ProfileOnboarding = (() => {
       radio.name = "startingFaction";
       radio.value = id;
       radio.checked = id === "EFSF";
-      title.textContent = I18n.text(faction.name);
+      title.textContent = faction.name;
       for (const [unitId, count] of Object.entries(faction.inventory)) {
         const item = document.createElement("li"),
           prefab = Rules.catalog.prefabs.find((p) => p.id === unitId);

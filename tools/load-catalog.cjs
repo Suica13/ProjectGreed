@@ -115,10 +115,10 @@ function loadCatalog({
   };
   result.pluginIcons = {};
   for (const part of require("../shared/unit-plugins.json")) {
-    const source = file(root, "ui/unit-plugins/" + part.id + ".svg"), key = "unit-plugin:" + part.id;
+    const source = file(root, "ui/unit-plugins/" + part.id + ".png"), key = "unit-plugin:" + part.id;
     if (!fs.existsSync(source)) throw Error("Missing plugin icon: " + part.id);
     result.pluginIcons[part.id] = key;
-    if (embedAssets) result.assets[key] = "data:image/svg+xml;base64," + fs.readFileSync(source).toString("base64");
+    if (embedAssets) result.assets[key] = "data:image/png;base64," + fs.readFileSync(source).toString("base64");
   }
   const weaponIcons = read(file(root, "ui/weapon-icons.json"));
   result.weaponIcons = {};

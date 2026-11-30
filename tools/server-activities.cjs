@@ -230,6 +230,8 @@ function createActivityService({ rules, send, storePath = null, now = Date.now,
     }
     const rentals = require("../shared/warehouse.js").rentalRewards(value.rentals, rules.models, id => require("../shared/production-catalog.json").defaultKits[id]);
     if(rentals.length) rewards.rentals = rentals;
+    const unitRewards = require("../shared/warehouse.js").rentalRewards(value.unitRewards, rules.models, id => require("../shared/production-catalog.json").defaultKits[id], true);
+    if(unitRewards.length) rewards.unitRewards = unitRewards;
     return rewards;
   }
   function validateMultipliers(value) {
@@ -627,6 +629,7 @@ function createActivityService({ rules, send, storePath = null, now = Date.now,
         name: player.name,
         online: online.has(id),
       })),
+      unitGrowth: {traits:require("../shared/unit-growth.js").traits,elites:require("../shared/unit-growth.js").elites},
       plugins:[...pluginMap.values()].map(({id,name,rarity,description})=>({id,name,rarity,description})),
       aces: [...aceMap.values()].map((p) => ({
         id: p.id,

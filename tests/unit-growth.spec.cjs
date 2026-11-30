@@ -1,0 +1,82 @@
+const {test,expect}=require('@playwright/test'),{pathToFileURL}=require('node:url'),path=require('node:path');
+for(const width of [1440,390])test(`physical unit progression UI ${width}`,async({page})=>{
+ test.setTimeout(120000);await page.setViewportSize({width,height:1000});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve('public/client.html')).href);await page.waitForFunction(()=>assetsReady);
+ await page.evaluate(()=>{localStorage.setItem(Economy.key,SaveCodec.stringify(Economy.initial('EFSF')));});
+ await page.reload();await page.waitForFunction(()=>assetsReady);
+ const id=await page.evaluate(()=>{I18n.setLanguage('zh');Economy.creditActivity({id:'growth-ui',matchId:'growth-ui',money:0,supplies:0,inventory:{RGM_79:1}});Economy.receiveDeliveries();const item=Economy.snapshot().storage.units[0];WarehouseUI.openItem(item.id);return item.id;});
+ await expect(page.locator('.warehouse-detail-status .unit-experience')).toContainText('Lv1 0/');
+ await expect(page.locator('.warehouse-plugin-slot')).toHaveCount(6);
+ await expect(page.locator('.warehouse-plugin-capacity .plugin-category-badge')).toHaveCount(5);
+ expect(await page.locator('.warehouse-plugin-capacity .plugin-category-badge').evaluateAll(nodes=>nodes.every(n=>n.dataset.remaining===n.dataset.limit))).toBe(true);
+ await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(5);
+ expect(await page.locator('.warehouse-detail-status .warehouse-resource').evaluateAll(b=>b.slice(0,3).map(x=>x.className))).toEqual(['warehouse-resource hp','warehouse-resource en','warehouse-resource unit-experience']);
+ await page.evaluate(id=>{const item=Economy.snapshot().storage.units.find(i=>i.id===id),model=UnitModels[item.unitId+'__'+item.kitId];Economy.creditAward({id:'growth-xp',matchId:'growth',money:0,supplies:0,unitExperience:[{stockId:id,points:model.cost*107}]});WarehouseUI.openItem(id);},id);
+ await expect(page.locator('.warehouse-detail-preview .unit-level-badge')).toHaveText('★');
+ await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(0);
+ await page.locator('[data-growth-kind="trait"]').selectOption('hp');
+ await page.getByRole('button',{name:'选择并固定',exact:true}).first().click();
+ await page.getByRole('button',{name:'确认',exact:true}).click();
+ await expect(page.locator('.warehouse-detail-preview .unit-growth-tag.trait')).toHaveText('耐久特化');
+ await expect(page.locator('[data-growth-kind="trait"]')).toHaveCount(0);
+ await page.locator('[data-growth-kind="elite"]').selectOption('guts');
+ await page.getByRole('button',{name:'选择并固定',exact:true}).click();await page.getByRole('button',{name:'确认',exact:true}).click();
+ await expect(page.locator('.warehouse-detail-preview .unit-growth-tag.elite')).toHaveText('根性');
+ const positions=await page.locator('.warehouse-detail-preview .unit-growth-tag').evaluateAll(tags=>tags.map(t=>t.getBoundingClientRect().top));expect(positions[0]).toBeLessThan(positions[1]);
+ await page.locator('#warehouseDialog').screenshot({path:`tmp/verification/screenshots/unit-growth-${width}.png`});
+ await page.evaluate(()=>{byId('warehouseClose').click();WarehouseUI.open();});
+ await expect(page.locator('#warehouseScreen .warehouse-card-resources .unit-experience').first()).toContainText('Lv6 MAX');
+ await expect(page.locator('#warehouseScreen .warehouse-card-resources .warehouse-resource.en')).toHaveCount(0);
+ await page.reload();await page.waitForFunction(()=>assetsReady);
+ expect(await page.evaluate(id=>Economy.snapshot().storage.units.find(i=>i.id===id).unitGrowth,id)).toEqual({level:6,experience:0,trait:'hp',elite:'guts'});
+ await page.evaluate(id=>{I18n.setLanguage('en');WarehouseUI.openItem(id);},id);
+ await expect(page.locator('.warehouse-detail-preview .unit-growth-tag.trait')).toHaveText('Durability Specialist');
+ await page.evaluate(id=>{I18n.setLanguage('zh');WarehouseUI.openItem(id);},id);
+ await page.getByRole('button',{name:'调动位置',exact:true}).click();
+ await expect(page.locator('.warehouse-relocate-icon .unit-level-badge.elite')).toHaveText('★');
+ await page.evaluate(id=>{
+   const item=Economy.snapshot().storage.units.find(i=>i.id===id);
+   localStorage.setItem('slg-formations-v1.PMC',JSON.stringify({version:3,squads:[{name:'Growth',units:[{unitId:item.unitId,kitId:item.kitId,stockId:item.id}]}]}));
+   localStorage.setItem('projectgreed.combatFaction','PMC');
+   Economy.creditActivity({id:'carrier-ui',matchId:'carrier-ui',money:0,supplies:0,inventory:{Medea:1}});Economy.receiveDeliveries();
+ },id);
+ await page.reload();await page.waitForFunction(()=>assetsReady);await page.evaluate(()=>Formation.open());
+ await expect(page.locator('#formationUnits .formation-icon .unit-level-badge.elite')).toHaveText('★');
+ await page.locator('#openFormationPicker').click();
+ await expect(page.locator('.catalog-unit .unit-level-badge').first()).toHaveText('Lv1');
+ expect(errors).toEqual([]);
+});
+
+test('mission loan customization and rental player-selected skills',async({page})=>{
+ test.setTimeout(120000);await page.goto(pathToFileURL(path.resolve('public/client.html')).href);await page.waitForFunction(()=>assetsReady);
+ await page.evaluate(()=>{
+  const save=Economy.initial('EFSF');
+  localStorage.setItem(Economy.key,SaveCodec.stringify(save));
+ });await page.reload();await page.waitForFunction(()=>assetsReady);
+ const id=await page.evaluate(()=>{
+  Economy.creditActivity({id:'loan-ui',matchId:'loan-ui',money:0,supplies:0,inventory:{RGM_79:1},pluginInventory:{frame:1}});
+  Economy.receiveDeliveries();const save=Economy.snapshot(),item=save.storage.units[0];item.contactLoan='anaheim-8';
+  save.contactTasks=[{id:'anaheim-8',status:'accepted',progress:0,loanTracking:true}];
+  localStorage.setItem(Economy.key,SaveCodec.stringify(save));return item.id;
+ });await page.reload();await page.waitForFunction(()=>assetsReady);
+ await page.evaluate(id=>WarehouseUI.openItem(id),id);
+ await expect(page.locator('.warehouse-detail-preview .unit-level-badge')).toHaveText('★');
+ await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(0);
+ await expect(page.locator('#warehouseSellUnit')).toBeHidden();
+ await page.locator('[data-growth-kind="trait"]').selectOption('hp');
+ await page.getByRole('button',{name:'选择并固定',exact:true}).first().click();await page.getByRole('button',{name:'确认',exact:true}).click();
+ await expect(page.locator('.unit-growth-tag.trait').first()).toHaveText('耐久特化');
+ await page.evaluate(id=>{Economy.setStoredPlugin(id,0,'frame');WarehouseUI.openItem(id);},id);
+ await expect(page.locator('#warehouseRemoveAllPlugins')).toBeEnabled();
+ expect(await page.locator('.warehouse-plugin-capacity .plugin-category-badge').evaluateAll(nodes=>nodes.reduce((n,x)=>n+Number(x.dataset.limit)-Number(x.dataset.remaining),0))).toBe(1);
+ await page.locator('#warehouseRemoveAllPlugins').click();
+ expect(await page.evaluate(()=>Economy.pluginQuantity('frame'))).toBe(1);
+ const rental=await page.evaluate(()=>{
+  byId('warehouseClose').click();
+  Economy.creditActivity({id:'rental-ui',matchId:'rental-ui',money:0,supplies:0,rentals:[{unitId:'RGM_79',count:1,uses:3,unitGrowth:{level:6}}]});
+  Economy.receiveDeliveries();const item=Economy.snapshot().storage.units.find(i=>i.rentalUses);WarehouseUI.openItem(item.id);return item.id;
+ });
+ await page.locator('[data-growth-kind="elite"]').selectOption('guts');
+ await page.getByRole('button',{name:'选择并固定',exact:true}).last().click();await page.getByRole('button',{name:'确认',exact:true}).click();
+ expect(await page.evaluate(id=>Economy.snapshot().storage.units.find(i=>i.id===id).unitGrowth.elite,rental)).toBe('guts');
+});

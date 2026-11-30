@@ -2,6 +2,7 @@
 "use strict";
 const Warehouse = (() => {
   const plugins = typeof UnitPlugins !== "undefined" ? UnitPlugins : require("./unit-plugins.js");
+  const growth=typeof UnitGrowth!=="undefined"?UnitGrowth:require("./unit-growth.js");
   const deliveryLimit = 200;
   const defaults = { pages: 1, unitsPerPage: 10, shipsPerPage: 10, maxLevel: 5 };
   function category(model) {
@@ -42,8 +43,14 @@ const Warehouse = (() => {
   function condition(value, model) {
     if (value.rentalUses !== undefined && (!Number.isSafeInteger(value.rentalUses) || value.rentalUses < 1 || value.rentalUses > 1000000))
       throw Error("租赁剩余次数无效");
-    const installed = plugins.normalize(value.plugins, model);
-    model = plugins.apply(model, installed);
+    const unitGrowth=growth.normalize(value.unitGrowth),oldModel=plugins.apply(model,value.plugins);
+    let installed=plugins.normalize(value.plugins,model);
+    if(value.unitGrowth===undefined)installed=installed.map((id,index)=>index<unitGrowth.level?id:null);
+    installed=plugins.normalize(installed,model,unitGrowth);
+    model=plugins.apply(model,installed,unitGrowth);
+    if(value.unitGrowth===undefined && value.plugins?.filter(Boolean).length>1){
+      value={...value,hp:value.hp===undefined?model.hp:Math.round(value.hp/oldModel.hp*model.hp),en:value.en===undefined?model.en:oldModel.en?Math.round(value.en/oldModel.en*model.en):model.en};
+    }
     const destroyed = value.destroyed === true || value.hp === 0;
     const resource = (key) => {
       const n = value[key] ?? model[key];
@@ -64,29 +71,30 @@ const Warehouse = (() => {
       moduleHp[part.id] = Math.min(part.hp, hp);
       if (!hp) brokenParts[part.id] = true;
     }
-    return { ...(value.rentalUses === undefined ? {} : { rentalUses: value.rentalUses }), plugins: installed, hp: resource("hp"), en: resource("en"), destroyed, brokenParts,
+    return { ...(value.rentalUses === undefined ? {} : { rentalUses: value.rentalUses }), unitGrowth, plugins: installed, hp: resource("hp"), en: resource("en"), destroyed, brokenParts,
       ...(Object.keys(moduleHp).length ? { moduleHp } : {}) };
   }
   // Activity rewards describe physical rentals separately from permanent stock.
   function rentalRewards(value = [], models, defaultKit = unitId =>
-    Object.keys(models).find(id => id.startsWith(unitId + "__"))?.slice(unitId.length + 2)) {
+    Object.keys(models).find(id => id.startsWith(unitId + "__"))?.slice(unitId.length + 2), permanent = false) {
     if (!Array.isArray(value) || value.length > 100) throw Error("租赁奖励格式无效");
     let total = 0;
     return value.map(entry => {
       const kitId = entry?.kitId || defaultKit(entry?.unitId),
         model = models[entry?.unitId + "__" + kitId];
       if (!model || !Number.isSafeInteger(entry.count) || entry.count < 1 ||
-          (total += entry.count) > 10000 || !Number.isSafeInteger(entry.uses) ||
-          entry.uses < 1 || entry.uses > 1000000)
+          (total += entry.count) > 10000 || (!permanent && (!Number.isSafeInteger(entry.uses) ||
+          entry.uses < 1 || entry.uses > 1000000)))
         throw Error("租赁单位、数量或次数无效");
+      const unitGrowth = growth.normalize(entry.unitGrowth);
       return {
-        unitId: entry.unitId, kitId, count: entry.count, uses: entry.uses,
-        plugins: plugins.normalize(entry.plugins, model),
+        unitId: entry.unitId, kitId, count: entry.count, ...(!permanent ? {uses:entry.uses} : {}),
+        unitGrowth, plugins: plugins.normalize(entry.plugins, model, unitGrowth),
       };
     });
   }
   function status(item, model) {
-    if (model) model = plugins.apply(model, item.plugins);
+    if (model) model = plugins.apply(model, item.plugins,item.unitGrowth);
     return item.destroyed || item.hp === 0 ? "destroyed" :
       Object.values(item.brokenParts || {}).some(Boolean) || (model &&
         (item.hp < model.hp || item.en < model.en || (model.modules || []).some(part=>(item.moduleHp?.[part.id] ?? part.hp)<part.hp))) ? "damaged" : "healthy";

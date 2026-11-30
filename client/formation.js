@@ -108,7 +108,7 @@ const Formation = (() => {
         return copy;
       }
       const item = items.splice(index, 1)[0];
-      const copy = { ...entry, stockId: item.id, unitId: item.unitId, kitId: item.kitId, plugins:item.plugins }, pilot = storedPilot(item);
+      const copy = { ...entry, stockId: item.id, unitId: item.unitId, kitId: item.kitId, unitGrowth:item.unitGrowth,plugins:item.plugins }, pilot = storedPilot(item);
       if (item.destroyed || item.hp === 0) {
         delete copy.customPilot;
         delete copy.pilotId;
@@ -323,7 +323,7 @@ const Formation = (() => {
       prefab = Rules.catalog.prefabs.find((p) => p.id === id);
     const kit = prefab && (pickerKits.get(id) || Economy.defaultKit(id) || prefab.weaponKits[0].id);
     const stored = [...Economy.snapshot().storage.units,...Economy.snapshot().storage.ships].find(item=>item.id===selectedStoredId);
-    const unit = kit && UnitPlugins.apply(UnitModels[id + "__" + kit],stored?.plugins);
+    const unit = kit && UnitPlugins.apply(UnitModels[id + "__" + kit],stored?.plugins,stored?.unitGrowth);
     const count = element(
       "span",
       "",
@@ -1010,7 +1010,7 @@ const Formation = (() => {
     const skillUnit = originalEntry.customPilot ? {
       model: entry.unitId + "__" + entry.kitId,
       pilot: originalEntry.customPilot,
-      plugins: originalEntry.plugins,
+      unitGrowth: originalEntry.unitGrowth,plugins: originalEntry.plugins,
     } : null;
     byId("formationDetailAttributes").replaceChildren(UnitPreview.attributePages(model, "formation", skillUnit));
     const weapons = byId("formationDetailSlots");
@@ -1058,6 +1058,7 @@ const Formation = (() => {
     return status ? element("small", "unit-undeveloped", status) : null;
   }
   function appendStoredUnitBadges(portrait, item, pilot) {
+    portrait.append(UnitPreview.levelBadge(item));
     const statuses = element("span", "formation-stock-badges");
     if (item && Economy.isContactLoan(item))
       statuses.append(element("span", "formation-task-badge", "任务"));
@@ -1914,13 +1915,13 @@ const Formation = (() => {
     if (!prefab || !pickerCompatible(prefab)) return;
     const stored = [...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships].find((item) => item.id === selectedStoredId && !item.destroyed);
     if (!stored || stored.unitId !== prefab.id || draft.some((entry) => entry.stockId === stored.id)) return note("出战库存不足");
-    if (!canAddUnit(UnitPlugins.apply(UnitModels[stored.unitId+"__"+stored.kitId],stored.plugins))) return note("单位禁用，或与当前阵营不匹配。");
+    if (!canAddUnit(UnitPlugins.apply(UnitModels[stored.unitId+"__"+stored.kitId],stored.plugins,stored.unitGrowth))) return note("单位禁用，或与当前阵营不匹配。");
     if (points(draft) + pickerWeight() > unitLimit()) return note("已达到编组单位点数上限。");
     const entry = {
       unitId: prefab.id,
       kitId: stored.kitId,
       stockId: stored.id,
-      plugins: stored.plugins,
+      unitGrowth: stored.unitGrowth,plugins: stored.plugins,
       ...(storedPilot(stored) ? { customPilot: storedPilot(stored) } : {}),
       ...(pickerContext ? { preload: { ...pickerContext } } : {}),
     };
@@ -1956,7 +1957,7 @@ const Formation = (() => {
     card.setAttribute("aria-selected", "true");
     const stored = [...Economy.snapshot().storage.units,...Economy.snapshot().storage.ships].find(item=>item.id===selectedStoredId);
     byId("addFormationUnit").disabled =
-      points(draft) + pickerWeight() > unitLimit() || !canAddUnit(stored?UnitPlugins.apply(UnitModels[stored.unitId+"__"+stored.kitId],stored.plugins):prefab);
+      points(draft) + pickerWeight() > unitLimit() || !canAddUnit(stored?UnitPlugins.apply(UnitModels[stored.unitId+"__"+stored.kitId],stored.plugins,stored.unitGrowth):prefab);
     renderPickerCost();
   }
   function renderCatalog() {
@@ -1969,18 +1970,18 @@ const Formation = (() => {
       order = new Map(stored.map((item,index)=>[item.id,index])), sort = byId("formationSort").value,
       items = stored.filter((item) => allowed.has(item.unitId) && pickerCompatible(prefabs.get(item.unitId)));
     if (sort !== "storage") items.sort((a,b)=>{
-      const left=UnitPlugins.apply(UnitModels[a.unitId+"__"+a.kitId],a.plugins),right=UnitPlugins.apply(UnitModels[b.unitId+"__"+b.kitId],b.plugins);
+      const left=UnitPlugins.apply(UnitModels[a.unitId+"__"+a.kitId],a.plugins,a.unitGrowth),right=UnitPlugins.apply(UnitModels[b.unitId+"__"+b.kitId],b.plugins,b.unitGrowth);
       return (sort === "cost" ? left.cost-right.cost : left.name.localeCompare(right.name,"zh")) || order.get(a.id)-order.get(b.id);
     });
     byId("formationStock").closest("label").hidden = true;
-    const usable = (item) => !item.destroyed && !used.has(item.id) && canAddUnit(UnitPlugins.apply(UnitModels[item.unitId + "__" + item.kitId],item.plugins));
+    const usable = (item) => !item.destroyed && !used.has(item.id) && canAddUnit(UnitPlugins.apply(UnitModels[item.unitId + "__" + item.kitId],item.plugins,item.unitGrowth));
     if (!items.some((item) => item.id === selectedStoredId && usable(item))) selectedStoredId = items.find(usable)?.id || null;
     const chosen = items.find((item) => item.id === selectedStoredId);
     byId("formationPrefab").value = chosen?.unitId || "";
     if (chosen) pickerKits.set(chosen.unitId, chosen.kitId);
     const rows = document.createDocumentFragment();
     for (const item of items) {
-      const model = UnitPlugins.apply(UnitModels[item.unitId + "__" + item.kitId],item.plugins), card = element("div", "catalog-unit"),
+      const model = UnitPlugins.apply(UnitModels[item.unitId + "__" + item.kitId],item.plugins,item.unitGrowth), card = element("div", "catalog-unit"),
         image = element("img"), info = element("span", "catalog-unit-info"), portrait = element("button", "catalog-unit-portrait"),
         row = element("div", "catalog-unit-row");
       portrait.type = "button";

@@ -3,6 +3,10 @@
   font-size: 13px;
   white-space: nowrap;
 }
+.plugin-category-filter { max-width:100%; min-width:100px; }
+.plugin-sale { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.plugin-sale p { flex-basis:100%; margin:0; }
+.plugin-sale input { width:80px; min-width:0; }
 .item-storage-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 34%);

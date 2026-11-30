@@ -692,6 +692,7 @@ const UnitHangars = {
       return events;
     }
     return {
+      cargoCapacity: u => modelOf(u).ship ? of(u).reduce((sum,h)=>sum+h.capacity,0)*2 : 0,
       exposed,
       slotCost,
       sync,

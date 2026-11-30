@@ -1,4 +1,31 @@
 /* Supply presentation consumes an already committed reward batch. It never rolls or grants rewards. */
+// One cached container texture shared by map loot and the supply delivery animation.
+window.ContainerTexture = (() => {
+  const cache=new Map(), atlas=new Image();
+  const ready=new Promise((resolve,reject)=>{
+    atlas.onload=()=>{
+      const width=atlas.width/2,height=atlas.height/2;
+      for(const [index,id] of ["cargo-white","cargo-yellow","cargo-red","cargo-green"].entries()){
+        const source=document.createElement("canvas");source.width=width;source.height=height;
+        const ctx=source.getContext("2d",{willReadFrequently:true});
+        ctx.drawImage(atlas,index%2*width,Math.floor(index/2)*height,width,height,0,0,width,height);
+        const pixels=ctx.getImageData(0,0,width,height).data;
+        let left=width,top=height,right=0,bottom=0;
+        for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(pixels[(y*width+x)*4+3]>8){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+1);bottom=Math.max(bottom,y+1);}
+        const texture=document.createElement("canvas");texture.width=256;texture.height=160;
+        const scale=Math.min(252/(right-left),156/(bottom-top)),w=(right-left)*scale,h=(bottom-top)*scale;
+        const output=texture.getContext("2d");output.imageSmoothingEnabled=false;
+        output.drawImage(source,left,top,right-left,bottom-top,(256-w)/2,(160-h)/2,w,h);
+        cache.set(id,texture);
+      }
+      resolve();
+    };
+    atlas.onerror=()=>reject(Error("Container texture could not be loaded"));
+  });
+  atlas.src="__CONTAINER_ATLAS__";
+  ready.catch(error=>console.error(error));
+  return {get:(color="cargo-yellow")=>cache.get(color),ready};
+})();
 window.SupplyDelivery = (() => {
   function sprite(modelId, { angle = 210, shooting = false, flying = false, pixelRatio = 1 } = {}) {
     const canvas = element("canvas", "supply-unit-preview");
@@ -72,18 +99,24 @@ window.SupplyDelivery = (() => {
       title.id = "supplyDeliveryTitle";
       status.setAttribute("aria-live", "polite");
       heading.append(title, close);
-      const transport = Math.random() < .5 ? "Medea" : "FatUncle";
+      const premium=results.some(result=>result.grade==="S");
+      const transports=premium?["PegasusClass","ZanzibarClass"]:["Medea","FatUncle"];
+      const transport=transports[Math.random()<.5?0:1];
+      aircraft.classList.toggle("supply-carrier",premium);
       const image = sprite(Economy.defaultModel(transport), { angle: 90, flying: true });
       aircraft.dataset.transport = transport;
-      aircraft.append(image, element("span", "", UnitModels[Economy.defaultModel(transport)].name));
+      aircraft.append(image);
       ground.append(element("span", "", "SUPPLY DROP ZONE"));
       crate.type = "button";
       crate.disabled = true;
       crate.id = "supplyOpenCrate";
       crate.setAttribute("aria-label", "打开补给箱");
       crate.dataset.buttonSound = "off";
-      crate.append(element("span", "supply-parachute"), element("span", "supply-crate-lid"),
-        element("span", "supply-crate-mark", "◈"), element("span", "supply-crate-label", "SUPPLY"));
+      const texture=element("img","supply-container-texture");texture.alt="";ContainerTexture.ready.then(()=>{texture.src=ContainerTexture.get().toDataURL();}).catch(()=>{});
+      const parachute=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      parachute.setAttribute("class","supply-parachute");parachute.setAttribute("viewBox","0 0 216 154");parachute.setAttribute("aria-hidden","true");
+      parachute.innerHTML='<path d="M16 62L48 150M72 62L48 150M144 62L168 150M200 62L168 150" fill="none" stroke="#dce9df" stroke-width="2"/><path d="M16 62V42H24V26H40V14H64V6H152V14H176V26H192V42H200V62Z" fill="#d7e2d7" stroke="#263f3a" stroke-width="3"/><path d="M72 62V30H80V6M144 62V30H136V6" fill="none" stroke="#7c9b8c" stroke-width="8"/><path d="M16 62H200" stroke="#eef4e9" stroke-width="3"/>';
+      crate.append(parachute,texture);
       const flash = element("div", "supply-open-flash");
       flash.setAttribute("aria-hidden", "true");
       stage.append(ground, aircraft, crate, flash);
@@ -133,7 +166,7 @@ window.SupplyDelivery = (() => {
       document.body.append(dialog);
       dialog.showModal();
       if (revealOnly) { reveal(); return; }
-      image.spriteReady.then(() => {
+      Promise.all([image.spriteReady,ContainerTexture.ready]).then(() => {
         if (!active) return;
         setPhase("flying");
         dialog.classList.add("is-delivering");

@@ -867,9 +867,10 @@
     "merchant": "anaheim",
     "merchantLevel": 3,
     "applicability": "非战舰",
-    "description": "主动进攻时反应系数+10",
+    "description": "反击时反应系数+10，受到伤害-5%",
     "effects": {
-      "attackReaction": 10
+      "counterReaction": 10,
+      "incomingDamage": -0.05
     },
     "nonShip": true
   },

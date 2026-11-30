@@ -2,6 +2,8 @@
  * g = 对局，u = 单位，a/b = 攻防双方，w = 武器。
  */
 "use strict";
+const growth=typeof UnitGrowth!=="undefined"?UnitGrowth:require("./unit-growth.js");
+
 const Tactics = (() => {
   // 机体数值配置。视觉大小另存于 client/ui-layout.json，不影响战斗属性。
   const catalog =
@@ -149,7 +151,7 @@ const Tactics = (() => {
     return target && models[target] ? target : baseId;
   }
   function formationModel(entry) {
-    return plugins.apply(models[formationModelId(entry)], entry.plugins);
+    return plugins.apply(models[formationModelId(entry)], entry.plugins,entry.unitGrowth);
   }
   function isFleetCarrier(model) {
     return (
@@ -204,10 +206,11 @@ const Tactics = (() => {
         assignedStock.add(entry.stockId);
       }
       return {
+        unitGrowth:growth.normalize(entry.unitGrowth),
         unitId: model.prefabId,
         kitId: model.kitId,
         ...(entry.stockId ? { stockId: entry.stockId } : {}),
-        ...(entry.plugins ? {plugins:plugins.normalize(entry.plugins,model)} : {}),
+        ...(entry.plugins ? {plugins:plugins.normalize(entry.plugins,model,growth.normalize(entry.unitGrowth))} : {}),
         ...(customPilot ? { customPilot } : pilotId ? { pilotId } : {}),
       };
     });
@@ -460,7 +463,7 @@ const Tactics = (() => {
       return "not_developed";
     if (restrictions.environment && (model.adaptability?.[restrictions.environment] ?? 100) <= 0)
       return "not_allowed";
-    if (restrictions.allowedEras?.length && !model.tags.some((tag) => restrictions.allowedEras.some(era => technologyEras.normalize(era) === tag)))
+    if (!(restrictions.allowGrowthEraBypass && model.growthElite==="cognitive_filter") && restrictions.allowedEras?.length && !model.tags.some((tag) => restrictions.allowedEras.some(era => technologyEras.normalize(era) === tag)))
       return "not_allowed";
     if (
       model.movementType === "naval" &&
@@ -741,6 +744,7 @@ const Tactics = (() => {
       // An era is the upper bound. Earlier carriers remain usable in later eras,
       // including stages that do not introduce any new carrier models.
       rules.allowedEras = technologyEras.through(era);
+      rules.allowGrowthEraBypass=["sweep","mission"].includes(settings.mode);
       if (settings.mode === "sweep") rules.allowedEras = ["UC_0079_T1", "UC_0079_T2", "CE_0071_T1", "AD_2307_T1", ...(settings.sweepEra.startsWith('UC_0087') ? ['UC_0087_T1','UC_0087_T2'] : [])];
     }
     rules.characterFaction = ["PMC", ...factions].includes(
@@ -1359,7 +1363,7 @@ const Tactics = (() => {
     return levels.get(level);
   }
   function performanceModelOf(unit) {
-    const base = plugins.apply(facilityModelOf(unit), unit.plugins),
+    const base = plugins.apply(facilityModelOf(unit), unit.plugins,unit.unitGrowth),
       factor = unit.performance ?? 1;
     if (factor === 1) return base;
     let variants = scaledModels.get(base);
@@ -1854,7 +1858,7 @@ const Tactics = (() => {
     return {
       active,
       radius: (model.ship ? 4 : 2) + (model.commandAuras?.length ? 2 : 0) + (model.commandRangeBonus || 0) + (pilots.talents.effects(provider.pilot).commandRange || 0),
-      effect: active ? 0.1 + steps * 0.025 : 0,
+      effect: active ? (0.1 + steps * 0.025)*(model.commandEffectMultiplier || 1) : 0,
       kinds: commandKinds(model),
     };
   }
@@ -2396,14 +2400,15 @@ const Tactics = (() => {
     if (pilot.pmcGeneral)
       pilot.stats = pilots.roll(null, seed, seat, typeof id === "number" ? id : 0, models[model]).stats;
     const team = seatTeam(seat),
-      m = modelOf({ model, performance, environment, pilot, plugins:entry.plugins });
+      m = modelOf({ model, performance, environment, pilot, unitGrowth:growth.normalize(entry.unitGrowth), plugins:entry.plugins });
     return {
       id,
       ...(m.facilityType ? { facility: { id: String(id), type: m.facilityType } } : {}),
       ownerSeat: seat,
       environment,
       model,
-      ...(entry.plugins ? {plugins:plugins.normalize(entry.plugins,models[model])} : {}),
+      unitGrowth:growth.normalize(entry.unitGrowth),
+      ...(entry.plugins ? {plugins:plugins.normalize(entry.plugins,models[model],growth.normalize(entry.unitGrowth))} : {}),
       deploymentUnitId: entry.unitId,
       deploymentModel: entry.unitId + "__" + entry.kitId,
       pilot,
@@ -3159,27 +3164,27 @@ const Tactics = (() => {
       const count = (counts.get(weapon.id) || 0) + 1;
       counts.set(weapon.id, count);
       if (
-        Number.isInteger(weapon.maxUsesPerTurn) &&
+        !growth.uncappedWeapon(unit,weapon) && Number.isInteger(weapon.maxUsesPerTurn) &&
         (unit.weaponTurnUses?.[weapon.id] || 0) + count > weapon.maxUsesPerTurn
       )
         throw Error("武器超过本回合使用次数上限");
       if (
-        weapon.pilotRequirements?.length &&
+        !growth.uncappedWeapon(unit,weapon) && weapon.pilotRequirements?.length &&
         (unit.pilotWeaponTurnUses?.[weapon.id] || 0) + count > 1
       )
         throw Error("驾驶员条件武装每回合只能使用一次");
     }
   }
   function recordPilotWeaponUse(unit, weapon) {
-    if (weapon.pilotRequirements?.length && !weapon.turnUseContinuation)
+    if (weapon.pilotRequirements?.length && !weapon.turnUseContinuation && !growth.uncappedWeapon(unit,weapon))
       (unit.pilotWeaponTurnUses ||= {})[weapon.id] = 1;
   }
   function canUse(u, w) {
     return (
       !!w &&
       pilotWeaponAllowed(u, w) &&
-      (!w.pilotRequirements?.length || w.turnUseContinuation || !u.pilotWeaponTurnUses?.[w.id]) &&
-      (!Number.isInteger(w.maxUsesPerTurn) ||
+      (growth.uncappedWeapon(u,w) || !w.pilotRequirements?.length || w.turnUseContinuation || !u.pilotWeaponTurnUses?.[w.id]) &&
+      (growth.uncappedWeapon(u,w) || !Number.isInteger(w.maxUsesPerTurn) ||
         w.turnUseContinuation ||
         (u.weaponTurnUses?.[w.id] || 0) < w.maxUsesPerTurn) &&
       (!w.requiresShield || u.shield > 0) &&
@@ -3489,7 +3494,7 @@ const Tactics = (() => {
     const e=estimate(g,spill.source,passenger,weapon,"counter",false,true);
     const blocked=passenger.shield>0 && random(g)<e.blockChance;
     const damage=Math.min(passenger.hp,blocked?e.blockedDamage:e.damage);
-    passenger.hp-=damage;
+    passenger.hp-=damage;growth.survive(passenger);
     if(blocked) passenger.shield=Math.max(0,passenger.shield-e.shieldDamage);
     consumeIField(passenger,blocked?e.iFieldBlockedDamage:e.iFieldDamage);
     coatings.consume(modelOf(passenger),passenger,blocked?e.coatingBlockedDamage:e.coatingDamage);
@@ -3584,10 +3589,10 @@ const Tactics = (() => {
         (w.type !== "melee" ? squadBonuses(g,a).accuracy : 0) - (canEvade(b) ? squadBonuses(g,b).evasion : 0))),
       defenseMultiplier = response === "defend" ? 1.25 : 1,
       finalDamageMultiplier = overflow ?
-        (defender.incomingDamageMultiplier ?? 1) / (1 + (defenseTalent.defense || 0)) *
+        (defender.incomingDamageMultiplier ?? 1)/(1+(defender.growthDefense || 0)+(response==="defend" && defender.growthElite==="fortress"?.05:0)) / (1 + (defenseTalent.defense || 0)) *
         (1 - (defenseTalent.finalReduction || 0)) * (defender.pilotModifiers?.defense ?? 1) *
         (1 - defenseCommand.defense) * (1 - squadBonuses(g,b).reduction) :
-        (defender.incomingDamageMultiplier ?? 1) *
+        (defender.incomingDamageMultiplier ?? 1)/(1+(defender.growthDefense || 0)+(response==="defend" && defender.growthElite==="fortress"?.05:0)) *
         (1 + (attackTalent[w.type === 'melee' ? 'melee' : 'shooting'] || 0)) *
         (1 + (attackTalent.damage || 0)) / (1 + (defenseTalent.defense || 0)) *
         (1 - (defenseTalent.finalReduction || 0)) *
@@ -3719,7 +3724,7 @@ const Tactics = (() => {
       iFieldBlockedDamage: fieldInitial - blockedFieldLeft,
       blockChance:
         shieldAvailable && b.shield > 0
-          ? Math.min(.75, defender.shield.blockChance + (defenseTalent.blockChance || 0) + (response === "defend" ? 0.25 : 0))
+          ? Math.min(.75, defender.shield.blockChance + (response==="defend" && defender.growthElite==="fortress"?.1:0) + (defenseTalent.blockChance || 0) + (response === "defend" ? 0.25 : 0))
           : 0,
     };
   }
@@ -3831,6 +3836,7 @@ const Tactics = (() => {
         const phaseShiftDamage = hit ? ((blocked ? e.coatingBlockedDamage : e.coatingDamage)?.phaseShift?.loss || 0) : 0;
         if (hit) coatings.consume(modelOf(to), to, blocked ? e.coatingBlockedDamage : e.coatingDamage);
         to.hp -= damage;
+        growth.survive(to);growth.kill(g,from,to,modelOf(from));
         if(hit) recordSfsOverflow(to,from,{...weapon,damageComponents:step.damageComponents || weapon.damageComponents},(blocked?e.blockedDamage:e.damage)-hpBefore);
         to.shield -= shieldDamage;
         const brokenPart = hit
@@ -4130,6 +4136,7 @@ const Tactics = (() => {
             )
           : 0;
       target.hp -= damage;
+      growth.survive(target);growth.kill(g,unit,target,modelOf(unit));
       if(hit) recordSfsOverflow(target,unit,weapon,(blocked?estimateHit.blockedDamage:estimateHit.damage)-before);
       if (blocked) target.shield = Math.max(0, target.shield - estimateHit.shieldDamage);
       if (hit) {
@@ -4253,11 +4260,12 @@ const Tactics = (() => {
         roleMultiplier = combatRoleAdvantage(m, source ? modelOf(source) : null) ? 0.9 : 1;
       const damage = Math.min(
         u.hp,
-        roundDamage(((m.hp * burn.hpPercent) / 100) * (1 - resistance / 100) * roleMultiplier *
+        roundDamage(((m.hp * burn.hpPercent) / 100) * (1 - resistance / 100) * roleMultiplier * (m.growthElite==="fortress"?.9:1) *
           (1 + squadBonuses(g,source).damage) * (1 - squadBonuses(g,u).reduction)),
       );
       const before = u.hp;
       u.hp -= damage;
+      growth.survive(u);if(source)growth.kill(g,source,u,modelOf(source));
       events.push({
         type: "burn",
         unitId: u.id,

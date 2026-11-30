@@ -28,7 +28,8 @@ window.SupplyUI = (() => {
       const image = element("img");
       image.src = ART.assets[ART.pluginIcons[result.pluginId]];
       image.alt = UnitPlugins.byId.get(result.pluginId).name;
-      icon.append(image);
+      const frame=element("span","plugin-card-icon");
+      frame.append(image,UnitPreview.pluginCategoryBadge(UnitPlugins.byId.get(result.pluginId)));icon.append(frame);
     } else if (result.itemId) icon.append(element("span", "supply-token-symbol", "◈"));
     else icon.append(ProductionUI.resourceIcon(result.kind));
     card.append(element("strong", "", result.grade + "品"), icon, element("span", "", resultName(result)));

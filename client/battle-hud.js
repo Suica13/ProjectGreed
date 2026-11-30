@@ -730,6 +730,7 @@ const BattleHUD = (() => {
       row.append(transferRegion, transferControl);
       const extractionButton=ContractUI.actionButton(unit);
       if(extractionButton)row.append(extractionButton);
+      row.append(...ContractUI.cargoButtons(unit));
       transferControl.hidden = !own || !game.campaignBattlefield || phase !== "idle";
       transferControl.disabled = !canCommand || !!unit.plan || !!unit.pendingMove;
       transferControl.onclick = async () => {

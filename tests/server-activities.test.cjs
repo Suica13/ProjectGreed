@@ -817,3 +817,13 @@ test("supply token gifts validate quantities, survive restart and retain the sam
   const empty=f.service.publish(activity("online_now",{rewards:{itemInventory:{"0079t1-token":0}}}));
   assert.equal(empty.rewards.itemInventory,undefined);
 });
+
+test('activity gifts validate level, fixed choices and six-slot presets',t=>{
+ const f=fixture(t),reward={unitId:'RGM_79',count:1,unitGrowth:{level:6,trait:'hp',elite:'guts'},plugins:['frame','antenna']};
+ const event=f.service.publish(activity('online_now',{rewards:{unitRewards:[reward],rentals:[{...reward,uses:3}]}}));
+ assert.equal(event.rewards.unitRewards[0].unitGrowth.elite,'guts');assert.equal(event.rewards.rentals[0].unitGrowth.level,6);
+ f.restart();assert.equal(f.service.adminSnapshot().activities.find(a=>a.id===event.id).rewards.unitRewards[0].plugins[1],'antenna');
+ for(const unitGrowth of [{level:7},{level:1,trait:'hp'},{level:5,elite:'guts'},{level:6,elite:'missing'}])
+   assert.throws(()=>f.service.publish(activity('online_now',{rewards:{unitRewards:[{...reward,unitGrowth}]}})));
+ assert.throws(()=>f.service.publish(activity('online_now',{rewards:{unitRewards:[{...reward,unitGrowth:{level:1}}]}})));
+});

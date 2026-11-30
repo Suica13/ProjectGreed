@@ -27,6 +27,35 @@ function i18n(languages, saved, body = { nodeType: 0 }) {
   return context.api;
 }
 
+test("runtime contact narratives, delivery lines, tokens and parts have complete translations", () => {
+  const normalize = (s) => s.trim().replace(/\s+/g, " ");
+  const entries = [];
+  for (const task of require("../shared/contact-tasks.js").tasks) {
+    for (const field of ["name", "description", "ending", "objective", "objectiveText", "rulesText", "eventName"])
+      if (task[field]) entries.push([task.id + "/" + field, task[field]]);
+    for (const line of (task.ending || "").split(/\r?\n/).filter((s) => s.trim()))
+      entries.push([task.id + "/delivery", line]);
+  }
+  for (const part of require("../shared/unit-plugins.json"))
+    for (const field of ["name", "description", "category", "applicability"])
+      entries.push([part.id + "/" + field, part[field]]);
+  for (const pool of require("../shared/supply-pools.json"))
+    for (const field of ["name", "machineName", "tokenName"])
+      entries.push([pool.id + "/" + field, pool[field]]);
+  for (const language of ["en", "ja"]) {
+    const api = i18n([language]);
+    const dictionary = require("../client/locales/" + language + ".json");
+    for (const [label, source] of entries) {
+      const expected = dictionary[normalize(source)];
+      assert.ok(expected, language + ": missing " + label + ": " + source);
+      const actual = api.text(source);
+      assert.equal(normalize(actual), normalize(expected), language + ": " + label);
+      if (language === "en") assert.doesNotMatch(actual.replaceAll("【玩家公司名】", ""), /[\u3400-\u9fff]/, label);
+    }
+    assert.equal(api.text("扎夫特"), "ZAFT");
+  }
+});
+
 test("current battlefield, save and pilot descriptions have English and Japanese translations", () => {
   const accuracy = "每点增加0.25个百分点的命中倍率；100点为100%，200点为125%。命中率乘我方命中倍率、除以敌方回避倍率，全部修正后限制在0%～100%。";
   const reaction = "每点增加0.25个百分点的回避倍率；100点为100%，200点为125%。敌方命中率除以该倍率；与我方通讯回避倍率相乘。";
@@ -249,6 +278,7 @@ test("every catalog unit, weapon, kit and skill has English and Japanese display
       for (const field of ["name", "description"]) {
         if (field === "description" && !p.description?.trim()) continue;
         assert.ok(p.localization?.[language]?.[field]?.trim(), p.id + "/" + language + "/" + field);
+        if (language === "ja") assert.doesNotMatch(p.localization.ja[field], /[这该为从时个击军战舰驾驶员奖锁买发动伤强载队围级经验资阶设选闭开关护卫联络务]/, p.id + "/" + field);
       }
       for (const item of [...Object.values(p.weapons), ...p.weaponKits, ...(p.skills || [])])
         assert.ok(

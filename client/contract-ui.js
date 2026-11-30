@@ -29,6 +29,35 @@ const ContractUI = (() => {
   document.body.append(dialog);
   close.onclick = () => dialog.close();
   let snapshot = null;
+  const cargoDialog=element("dialog","contract-objectives");cargoDialog.id="cargoHoldDialog";document.body.append(cargoDialog);
+  let cargoUnitId=null;
+  function renderCargo(){
+    const actor=snapshot?.game?.units.find(u=>u.id===cargoUnitId)||getUnit(cargoUnitId);
+    if(!actor||actor.hp<=0||actor.contractExtracted){if(cargoDialog.open)cargoDialog.close();return;}
+    cargoDialog.replaceChildren();
+    const header=element("header"),close=element("button","","关闭");close.onclick=()=>cargoDialog.close();
+    header.append(element("h2","",I18n.text("货舱")+" · "+(actor.cargoHold||[]).length+" / "+Rules.hangars.cargoCapacity(actor)),close);cargoDialog.append(header);
+    cargoDialog.append(element("p","", "丢弃的货柜会直接消失。货柜随舰船成功撤离后存入回收者仓库。"));
+    for(const box of actor.cargoHold||[]){
+      const row=element("div","hangar-unit"),item=Economy.cargoItems.find(item=>item.id===box.itemId);
+      const label=element("strong","",item?.name||box.itemId);label.style.color=item?.color||"white";
+      const discard=element("button","","丢弃");discard.dataset.discardContainer=box.id;
+      discard.disabled=Net.awaiting||Rules.ownerOf(actor)!==Net.seat||snapshot?.game?.winner!==null;
+      discard.onclick=async()=>{if(await GameDialog.confirm(I18n.text("丢弃后货柜会直接消失，是否确认？"),{title:I18n.text("丢弃货柜")}))Net.request("contract_discard_cargo",{unitId:actor.id,containerId:box.id});};
+      row.append(label,discard);cargoDialog.append(row);
+    }
+    if(!actor.cargoHold?.length)cargoDialog.append(element("p","","货舱为空"));
+  }
+  function cargoButtons(actor){
+    if(!actor||Rules.ownerOf(actor)!==Net.seat)return [];
+    const open=element("button","","货舱");open.id="hudCargoHold";open.onclick=()=>{cargoUnitId=actor.id;renderCargo();cargoDialog.showModal();};
+    const buttons=Rules.modelOf(actor).ship?[open]:[];
+    if(!snapshot?.contract)return buttons;
+    const collect=element("button","","回收货柜");collect.id="hudCollectCargo";
+    collect.disabled=Net.awaiting||!Net.canAct()||snapshot.phase!=="idle"||!Rules.onMap(actor)||
+      !(snapshot.contract.containers||[]).some(box=>(box.objectiveId || (actor.cargoHold||[]).length<Rules.hangars.cargoCapacity(actor)) && Rules.cells(actor).some(p=>Math.max(Math.abs(p.x-box.x),Math.abs(p.y-box.y))<=2));
+    collect.onclick=()=>Net.request("contract_collect_cargo",{unitId:actor.id});return [...buttons,collect];
+  }
   const cutin = element("div", "contract-cutin"),
     cutinCard = element("div", "contract-cutin-card"),
     cueKind = element("div", "contract-cutin-kind"),
@@ -155,6 +184,7 @@ const ContractUI = (() => {
   }
   function receive(value) {
     snapshot = value;
+    if(cargoDialog.open)queueMicrotask(renderCargo);
     if (value.game?.units.some((u) => u.id === selected && u.contractExtracted)) {
       selected = null;
       mode = "select";
@@ -224,6 +254,12 @@ const ContractUI = (() => {
     const state = snapshot?.contract;
     if (!state || snapshot.game?.winner !== null) return;
     ctx.save();
+    for(const box of state.containers||[]){
+      const size=Math.max(6,geo.tile*.9);
+      const x=geo.ox+(box.x+.5)*geo.tile,y=geo.oy+(box.y+.5)*geo.tile;
+      const texture=ContainerTexture.get(box.itemId);
+      if(texture)ctx.drawImage(texture,x-size/2,y-size/3,size,size*2/3);
+    }
     ctx.lineWidth = 2;
     for (const o of state.objectives) {
       if (!["salvage", "capture", "defend", "upload"].includes(o.type)) continue;
@@ -411,6 +447,7 @@ const ContractUI = (() => {
   for (const type of ["keydown", "keyup"])
     dialog.addEventListener(type, (event) => event.stopPropagation());
   return {
+    cargoButtons,
     receive,
     draw,
     drawCoverage,

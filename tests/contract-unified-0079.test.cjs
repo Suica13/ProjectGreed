@@ -16,7 +16,7 @@ function battle(n,environment,faction='ZEON',seed=1936384585){
 }
 test('unified ladder has a fixed fleet cap, population growth and finite rewards',()=>{
  assert.equal(C.difficulties.length,10);
- assert.deepEqual(C.difficulties.map(d=>C.config(d.id).initialEnemyCount),[11,15,23,30,38,41,45,49,53,56]);
+ assert.deepEqual(C.difficulties.map(d=>C.config(d.id).initialEnemyCount),[11,15,23,30,38,39,41,43,45,47]);
  for(let n=1;n<=10;n++){
   const d=C.config(n);assert.equal(d.fleetLimit,5);assert.equal(d.events,n>=8?8:Math.min(n,5));
   const settings={mode:'sweep',sweepEra:'UC_0079_T1',sweepDifficulty:n};
@@ -62,9 +62,9 @@ test('contact gates use unified 0079 and retain accepted progress',()=>{
   assert.equal(T.normalize([saved])[0].progress,saved.progress);
  }
 });
-test('N10 intervention adds fifty percent after the intervention population multiplier',()=>{
+test('N10 intervention adds twenty-five percent after the intervention population multiplier',()=>{
  const counts=[];for(const n of [5,10]){const f=battle(n,'ground','NONE');try{counts.push(f.room.game.units.filter(u=>u.team>0&&!u.facility&&!G.modelOf(u).facility).length);}finally{f.close();}}
- assert.deepEqual(counts,[49,73]); // Apply multipliers before the final head-count rounding.
+ assert.deepEqual(counts,[49,61]); // Apply multipliers before the final head-count rounding.
 });
 test('ordinary patrols obey the plateau live cap and resume after losses',()=>{
  for(const n of [5,6,9,10]){const f=battle(n,'ground');try{

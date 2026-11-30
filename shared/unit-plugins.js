@@ -1,6 +1,7 @@
 /* Installed chassis plugins are IDs, never client-provided combat statistics. */
 "use strict";
 const UnitPlugins = (() => {
+  const growth=typeof UnitGrowth!=="undefined"?UnitGrowth:require("./unit-growth.js");
   const catalog =
     typeof UNIT_PLUGIN_DATA !== "undefined" ? UNIT_PLUGIN_DATA : require("./unit-plugins.json");
   const byId = new Map(catalog.map((part) => [part.id, part])),
@@ -10,32 +11,36 @@ const UnitPlugins = (() => {
   const allowed = (part, model) =>
     !!part && (!part.msOnly || ms(model)) && (!part.nonShip || !model.ship) &&
     (!part.shipOnly || !!model.ship) && (!part.factionOnly || model.faction === part.factionOnly || model.tags?.includes(part.factionOnly));
-  function normalize(value, model) {
-    if (value === undefined) return [null, null, null, null];
-    if (!Array.isArray(value) || value.length > 4) throw Error("零件槽位无效");
+  function normalize(value, model, progression) {
+    if (value === undefined) value=[];
+    if (!Array.isArray(value) || value.length > 6) throw Error("零件槽位无效");
     const seen = new Set();
-    const slots = Array.from({ length: 4 }, (_, index) => value[index] ?? null);
+    const slots = Array.from({ length: 6 }, (_, index) => value[index] ?? null);
     for (const id of slots) {
       if (id === null) continue;
       if (typeof id !== "string" || !allowed(byId.get(id), model) || seen.has(id))
         throw Error("零件重复或不适用于该单位");
       seen.add(id);
     }
+    if(progression!==undefined){
+      const level=growth.normalize(progression).level,counts={},caps=growth.categoryCaps(model.combatRole);
+      slots.forEach((id,index)=>{if(!id)return;if(index>=level)throw Error("零件槽位尚未解锁");const category=byId.get(id).category;counts[category]=(counts[category]||0)+1;if(counts[category]>caps[category])throw Error("零件分类数量超出上限");});
+    }
     return slots;
   }
-  function apply(base, value) {
+  function apply(base, value, progression) {
     if (!base) return base;
-    if (value === undefined) return base;
-    if (base.installedPlugins && JSON.stringify(base.installedPlugins) === JSON.stringify(value))
+    if (value === undefined && progression === undefined) return base;
+    if (base.installedPlugins && JSON.stringify(base.installedPlugins) === JSON.stringify(value) && JSON.stringify(base.unitGrowth)===JSON.stringify(progression))
       return base;
-    const slots = normalize(value, base),
-      key = slots.join("|");
-    if (!slots.some(Boolean)) return base;
+    const slots = normalize(value, base, progression),
+      key = slots.join("|")+JSON.stringify(progression||null);
+    if (!slots.some(Boolean) && !progression?.trait && !progression?.elite) return base;
     let variants = cache.get(base);
     if (!variants) cache.set(base, (variants = new Map()));
     if (variants.has(key)) return variants.get(key);
     const parts = slots.filter(Boolean).map((id) => byId.get(id)),
-      effects = {};
+      effects = growth.effects(progression);
     for (const part of parts)
       for (const [name, amount] of Object.entries(part.effects))
         effects[name] = (effects[name] || 0) + amount;
@@ -66,7 +71,7 @@ const UnitPlugins = (() => {
       incomingDamageMultiplier: 1 + add("incomingDamage"),
       primaryRoundsBonus: add("primaryRounds"),
       shipRepair: add("shipRepair"),
-      mobility: Math.max(0, Math.round(base.mobility + add("reaction"))),
+      mobility: Math.max(0, Math.round((base.mobility + add("reaction"))*(1+add("reactionPercent")))),
       accuracy: Math.max(
         0,
         Math.round(base.accuracy * (1 + add("accuracyPercent")) + add("accuracy")),
@@ -75,7 +80,11 @@ const UnitPlugins = (() => {
         (base.partStructuralStrength ?? 100) * (1 + add("partPercent")) + add("partStrength"),
       ),
       move: base.deployed ? 0 : base.move + add("move"),
-      cost: base.cost + Math.round(cost / 25) * 25,
+      cost: Math.max(25,Math.round((base.cost*(1+add("growthCostPercent"))+cost)/25)*25),
+      unitGrowth:progression,
+      growthElite:progression?.elite,
+      growthDefense:add("growthDefense"),
+      commandEffectMultiplier:1+add("commandPercent"),
       commandRangeBonus: (base.commandRangeBonus || 0) + add("commandRange"),
       groundMoveBonus: (base.groundMoveBonus || 0) + add("groundMove"),
       shield: {
@@ -88,8 +97,8 @@ const UnitPlugins = (() => {
       },
       sensors: {
         ...base.sensors,
-        sight: (base.sensors?.sight || 0) + add("sight"),
-        radar: (base.sensors?.radar || 0) + add("radar"),
+        sight: Math.round(((base.sensors?.sight || 0) + add("sight"))*(1+add("sensorsPercent"))),
+        radar: Math.round(((base.sensors?.radar || 0) + add("radar"))*(1+add("sensorsPercent"))),
         ...(add("stealth") ? { stealth: true } : {}),
         ...(add("antiDetect") ? { antiDetect: true } : {}),
         ...(add("ignoreStealth") ? { ignoreStealth: true } : {}),
@@ -97,6 +106,7 @@ const UnitPlugins = (() => {
       attackBonuses: {
         ...base.attackBonuses,
         shell: (base.attackBonuses?.shell || 0) + add("shellPercent") * 100,
+        beam: (base.attackBonuses?.beam || 0) + add("beamPercent") * 100,
         shooting: (base.attackBonuses?.shooting || 0) + add("shooting"),
         melee: (base.attackBonuses?.melee || 0) + add("melee"),
       },
@@ -283,6 +293,10 @@ const UnitPlugins = (() => {
           status: "implemented",
         },
       ];
+    if(["melee_master","shooting_master"].includes(progression?.elite))model.weapons=model.weapons.map(w=>{
+      if(w.slot==="skill" || (w.type==="melee")!==(progression.elite==="melee_master"))return w;
+      const copy={...w};delete copy.maxUsesPerTurn;return copy;
+    });
     originals.set(model, base);
     variants.set(key, model);
     return model;

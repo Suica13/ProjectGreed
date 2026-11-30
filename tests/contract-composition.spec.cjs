@@ -37,7 +37,7 @@ for(const width of [1440,390])test(`V158 contract composition and N10 deployment
   await page.locator('#confirmFinalFormation').click();
   await expect.poll(()=>page.evaluate(()=>Net.snapshot.phase)).toBe('deployment');
   const room=app.rooms.get('CONTRACT_SIX'),units=room.game.units.filter(u=>u.team>0&&!u.facility&&!G.modelOf(u).facility);
-  expect(units).toHaveLength(56);expect(room.game.contract.objectives).toHaveLength(8);
+  expect(units).toHaveLength(47);expect(room.game.contract.objectives).toHaveLength(8);
   const weights=await page.evaluate(()=>['ground','space'].map(environment=>{
     const source=ContractForces.selectionFormations({sweepEra:'UC_0079_T1',sweepFaction:'ZEON',sweepEnvironment:environment,sweepDifficulty:10},Rules);
     return ['MS_06FZ','MS_09R2','MS_14F','MS_15F'].map(id=>source.filter(f=>f.units[0]===id).reduce((n,f)=>n+f.weight,0));

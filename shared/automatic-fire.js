@@ -5,21 +5,23 @@ const AutomaticFire = (() => {
   const roundCount = (G, game, unit, weapon, counter = false) => {
     // A melee defender replies once per approaching enemy, before evacuation
     // penalties. Configurable offensive rounds must not multiply that reply.
+    const master=unit?.unitGrowth?.elite;
+    const unlimited=weapon.slot!=="skill" && master===(weapon.type==="melee"?"melee_master":"shooting_master");
     const count =
-      counter && weapon.type === "melee"
+      counter && weapon.type === "melee" && master!=="melee_master"
         ? Math.min(1, Classes.rounds(weapon))
-        : Classes.rounds(weapon);
+        : Classes.rounds(weapon,unlimited);
     if (count <= 0) return 0;
     const model = unit ? G.modelOf(unit) : null;
     const mobility = 1 + (Math.max(0, model?.speed ?? 100) - 100) / 100 * .25;
     const pilot = model?.pilotModifiers?.attackRounds ?? 1;
     const attribute = model?.pilotModifiers?.[weapon.type === "melee" ? "meleeRounds" : "shootingRounds"] ?? 1;
     if (weapon.type === "melee") {
-      const limit = weapon.pilotRequirements?.length ? 1 : weapon.maxUsesPerTurn ?? Infinity;
-      const rounds = counter ? count : Math.min(limit, Math.max(1, Math.round(count * mobility * pilot * attribute)));
+      const limit = master==="melee_master" && weapon.slot!=="skill" ? Infinity : weapon.pilotRequirements?.length ? 1 : weapon.maxUsesPerTurn ?? Infinity;
+      const rounds = counter && master!=="melee_master" ? count : Math.min(limit, Math.max(1, Math.round(count * mobility * pilot * attribute)));
       return Math.floor(rounds * (unit?.forcedExitRound === game.round ? .5 : 1));
     }
-    const limit = weapon.slot === "skill" ||
+    const limit = master==="shooting_master" && weapon.slot!=="skill" ? Infinity : weapon.slot === "skill" ||
       (Classes.wristWeapon(weapon) && !["shell_shotgun", "beam_shotgun"].includes(Classes.classify(weapon))) ||
       Classes.headVulcan(weapon) || weapon.pilotRequirements?.length
       ? 1 : weapon.maxUsesPerTurn ?? Infinity;
@@ -45,11 +47,11 @@ const AutomaticFire = (() => {
         ? G.canCounter(game, unit, target, aimed)
         : G.canAttack(game, unit, target, aimed);
     });
-    const eligible = usable.some((w) => w.type === "melee" && Classes.classify(w) !== "ram")
+    const eligible = !(counter && unit.unitGrowth?.elite==="melee_master") && usable.some((w) => w.type === "melee" && Classes.classify(w) !== "ram")
       ? usable.filter((w) => Classes.classify(w) !== "ram")
       : usable;
     const firstMelee = eligible.find((w) => w.type === "melee");
-    return counter ? eligible.filter((w) => w.type !== "melee" || w === firstMelee) : eligible;
+    return counter && unit.unitGrowth?.elite!=="melee_master" ? eligible.filter((w) => w.type !== "melee" || w === firstMelee) : eligible;
   }
 
   function plan(G, game, unit, target, options = {}) {
@@ -395,12 +397,15 @@ const AutomaticFire = (() => {
         schedule(run,state.pair,round,false);
         if (!state.replied.has(target.id)) {
           state.replied.add(target.id);
-          const replyWeapon=weapons(G,game,target,from,true).find(w=>w.type === "melee");
-          if (stances.get(target.id) === "counter" && replyWeapon && !replyWeapon.noCounter && +(G.modelOf(target).counterLimit??1)>0 &&
+          const master=target.unitGrowth?.elite==="melee_master";
+          const replies=weapons(G,game,target,from,true).filter(w=>w.type === "melee" && !w.noCounter);
+          const selected=master?replies:replies.slice(0,1);
+          if (stances.get(target.id) === "counter" && selected.length && +(G.modelOf(target).counterLimit??1)>0 &&
               !choices.some(c=>c.intent.target===target.id && c.intent.noCounter)) {
             const before=runs.length;
-            add(target,from,[replyWeapon.id],"counter",true,{automatic:true,manual:true,reactiveMelee:true,requiresMeleeFrom:state.id,targetSquad:[state.id]});
-            if(runs[before])schedule(runs[before],state.pair,0,false);
+            const ids=selected.flatMap(w=>Array(master?roundCount(G,game,target,w,true):1).fill(w.id));
+            add(target,from,ids,"counter",true,{automatic:true,manual:true,reactiveMelee:true,requiresMeleeFrom:state.id,targetSquad:[state.id]});
+            for(const reply of runs.slice(before))for(let round=0;round<reply.count;round++)schedule(reply,state.pair,round,false);
           }
         }
         jobs.push({kind:"melee-step",at:cursor,state});
@@ -530,7 +535,7 @@ const AutomaticFire = (() => {
                   Classes.classify(w) !== "ram",
               ),
             );
-          if (Classes.classify(run.weapon) === "ram" && meleeAvailability.get(key)) continue;
+          if (Classes.classify(run.weapon) === "ram" && meleeAvailability.get(key) && !(run.counter && from.unitGrowth?.elite==="melee_master")) continue;
         }
         const started = run.rounds.has(job.round);
         if (!started && job.round >= roundCount(G, game, from, run.weapon, run.counter)) continue;

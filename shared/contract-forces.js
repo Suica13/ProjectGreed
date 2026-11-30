@@ -275,7 +275,7 @@ const ContractForces = (() => {
   const countQuotas = new WeakMap();
   const countScale = difficulty => Number(difficulty) >= 4 ? .75 : 1;
   function selectCount(room, formations, reinforcement = false, minimumFormations = 0) {
-    const scale = reinforcement ? countScale(room.settings.sweepDifficulty) : 1;
+    const scale = reinforcement ? countScale(room.settings.sweepDifficulty) * .75 : 1;
     if (scale === 1) return formations;
     let quotas = countQuotas.get(room.game);
     if (!quotas) countQuotas.set(room.game, quotas = {});
@@ -295,9 +295,9 @@ const ContractForces = (() => {
       return false;
     });
   }
-  const difficultyScale = difficulty => [1, 1, 1.1, 1.15, 1.15][Math.min(5,Number(difficulty)) - 1] || 1;
+  const difficultyScale = difficulty => [1, 1, 1.1, 1.15, 1.15, 1.03, 1.04, 1.05, 1.06, 1.07][Math.min(10,Number(difficulty)) - 1] || 1;
   // Relative pressure within an era, separate from the cost of newer player units.
-  const eraPressure = (era, difficulty = 1) => tenLevels(era) ? 1 + Math.max(0, Math.min(5, Number(difficulty) - 5)) / 10 : 1;
+  const eraPressure = (era, difficulty = 1) => tenLevels(era) ? 1 + Math.max(0, Math.min(5, Number(difficulty) - 5)) / 20 : 1;
   function budget(room, amount, reinforcement = false) {
     const players = room.game.contract.players;
     // Explicit per-event budgets supersede the old generic head-count tuning.

@@ -77,7 +77,8 @@ for (const width of [1440, 390]) test(`supply page, item wallet and persistent s
   await expect(delivery).toBeVisible();
   await expect(delivery.locator(".supply-reward-panel")).toBeHidden();
   await expect(delivery.locator("#supplyOpenCrate")).toBeDisabled();
-  await expect(delivery.locator(".supply-aircraft")).toHaveAttribute("data-transport", /Medea|FatUncle/);
+  const premium=await page.evaluate(()=>window.supplyDrawResults.some(result=>result.grade==='S'));
+  await expect(delivery.locator(".supply-aircraft")).toHaveAttribute("data-transport", premium?/PegasusClass|ZanzibarClass/:/Medea|FatUncle/);
   await expect(delivery).toHaveAttribute("data-phase", "dropping");
   await page.screenshot({ path: `tmp/verification/screenshots/supply-drop-${width}.png` });
   await expect(delivery.locator("#supplyOpenCrate")).toBeEnabled();
