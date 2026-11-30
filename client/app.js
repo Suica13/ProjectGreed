@@ -3614,6 +3614,9 @@ function openMenu() {
   if (byId("leaveConfirm").open) byId("leaveConfirm").close();
   session++;
   Net.leave();
+  // Hide the battlefield and stop its frame loop before replacing battle state.
+  // Leaving a room must not allocate or draw into either canvas.
+  setPageView("menu");
   moving = pending = battleView = null;
   selected = weaponId = null;
   mode = "select";
@@ -3623,15 +3626,7 @@ function openMenu() {
   phase = "start";
   for (const id of ["reaction", "battle", "victory", "help", "leaveConfirm"])
     byId(id).hidden = true;
-  for (const id of ["map", "battleCanvas"]) {
-    const canvas = byId(id),
-      context = SceneGraphics.begin(canvas);
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    SceneGraphics.end(canvas);
-  }
   byId("skirmishSetup").hidden = true;
-  setPageView("menu");
   update();
 }
 function requestMenu() {

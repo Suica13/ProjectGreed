@@ -526,6 +526,8 @@ function loadCatalog({
     require("./charged-sniper-policy.cjs").apply(prefab, conversion, adjustments);
     require("../shared/conversion-rules.cjs").roundValues(prefab);
     require("./weapon-level-labels.cjs").applyWeaponLevelLabels(prefab);
+    // Balance policies can add weapons after the initial display overlay.
+    for (const weapon of Object.values(prefab.weapons)) localize.record(weapon);
     // Skills and weapons share the same 25-point damage quantization policy.
     for (const skill of prefab.skills || [])
       if (skill.damageComponents)

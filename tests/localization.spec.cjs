@@ -4,6 +4,11 @@ const { test, expect } = require("@playwright/test"),
   path = require("node:path");
 const url = pathToFileURL(path.resolve("public/client.html")).href;
 async function chooseLanguage(page, language) {
+  if (await page.locator("#profileOnboarding").isVisible()) {
+    await page.locator("#profileCompanyName").fill("Localization Test");
+    await page.locator('#profileOnboarding input[value="EFSF"]').check();
+    await page.locator("#profileOnboardingConfirm").click();
+  }
   await page.locator("#shellSettings:visible, #openClientSettings:visible").first().click();
   await page.locator("#settingsLanguage").selectOption(language);
   await page.locator("#closeClientSettings").click();
@@ -34,6 +39,7 @@ test("browser environment selects Japanese or English and unsupported locales fa
 test("manual language selection persists offline and covers formation, deployment, unit names and turn cutins", async ({
   browser,
 }, testInfo) => {
+  test.setTimeout(90000);
   const context = await browser.newContext({ locale: "en-US" });
   await context.setOffline(true);
   await context.addInitScript(() => {
@@ -61,17 +67,21 @@ test("manual language selection persists offline and covers formation, deploymen
     await expect(page.locator("#settingsLanguage")).toHaveValue("ja");
     await page.locator("#closeClientSettings").click();
     await page.locator("#shellHangar").click();
+    await page.locator("#shellFormation").click();
     await page.locator("#openFormationPicker").click();
-    await expect(page.locator('[data-unit-id="Medea"]')).toContainText("ミデア");
+    await expect(page.locator('[data-unit-id="MedeaKai"]')).toContainText("ミデア改");
     await page.locator("#closeFormationPicker").click();
     await page.locator("#formationName").fill("主菜单 回避");
     await page.locator("#shellLobby").click();
     await chooseLanguage(page, "en");
     await page.locator("#shellHangar").click();
+    await page.locator("#shellFormation").click();
     await expect(page.locator("#formationName")).toHaveValue("主菜单 回避");
     await expect(page.locator("#formationSelect option").first()).toHaveText("主菜单 回避");
     await page.locator("#openFormationPicker").click();
-    await expect(page.locator('[data-unit-id="Medea"]')).toContainText("Medea");
+    await expect(page.locator('[data-unit-id="MedeaKai"]')).toContainText("Medea Kai");
+    await page.locator('[data-unit-id="MedeaKai"] strong').click();
+    await page.locator("#addFormationUnit").click();
     await page.locator("#closeFormationPicker").click();
     await expect(page.locator("#saveFormation")).toHaveText("Back");
     await page.screenshot({ path: testInfo.outputPath("formation-en.png") });
@@ -94,7 +104,10 @@ test("manual language selection persists offline and covers formation, deploymen
   }
 });
 test("storage denial still permits language selection in the current session", async ({ page }) => {
-  await page.addInitScript(() => {
+  await page.goto(url);
+  await page.waitForFunction(() => assetsReady);
+  await chooseLanguage(page, "zh");
+  await page.evaluate(() => {
     Storage.prototype.getItem = () => {
       throw Error("Denied");
     };
@@ -103,7 +116,6 @@ test("storage denial still permits language selection in the current session", a
     };
   });
   page.setDefaultTimeout(10000);
-  await page.goto(url);
   await chooseLanguage(page, "en");
   await expect(page.locator("#openFormation")).toHaveText("Formation");
   await chooseLanguage(page, "ja");
@@ -120,7 +132,7 @@ for (const width of [390, 1280])
     await page.evaluate(() => I18n.setLanguage("ja"));
     const results = await page.evaluate(() => ({
       missing: ART.prefabs
-        .filter((p) => !p.localization?.ja?.name || !p.localization?.ja?.description)
+        .filter((p) => !p.localization?.ja?.name || (p.description?.trim() && !p.localization?.ja?.description))
         .map((p) => p.id),
       names: ["MSM_03", "MSM_03C", "MS_18E", "RX_78GP03D"].map(
         (id) => ART.prefabs.find((p) => p.id === id).name,

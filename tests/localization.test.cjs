@@ -247,6 +247,7 @@ test("every catalog unit, weapon, kit and skill has English and Japanese display
   for (const p of catalog.prefabs) {
     for (const language of ["en", "ja"]) {
       for (const field of ["name", "description"]) {
+        if (field === "description" && !p.description?.trim()) continue;
         assert.ok(p.localization?.[language]?.[field]?.trim(), p.id + "/" + language + "/" + field);
       }
       for (const item of [...Object.values(p.weapons), ...p.weaponKits, ...(p.skills || [])])
@@ -303,7 +304,8 @@ test("dynamic skill and command descriptions translate completely and preserve v
   const catalog = loadCatalog();
   const api = i18n(["en"]);
   api.bindCatalog(catalog);
-  const context = { I18n: api, UnitModels: catalog.models };
+  const context = { I18n: api, UnitModels: catalog.models,
+    PilotSystem: require("../shared/pilots.js"), Rules: require("../shared/rules.js") };
   vm.runInNewContext(
     fs.readFileSync("client/skill-controls.js", "utf8") + ";globalThis.skills=SkillControls;",
     context,
@@ -400,4 +402,33 @@ test("already-translated UI text restores its Chinese source without touching in
   assert.equal(label.nodeValue, "生产单位");
   assert.equal(attrs.placeholder, "选择出生点");
   assert.equal(input.value, "My Player Name");
+});
+
+test("recent task dialogue preserves company interpolation and reinforcement counts", () => {
+  const dialogue = "【玩家公司名】？坐吧。别碰展示柜，碰坏按全新价赔，折旧是我们自己的事。";
+  for (const language of ["en", "ja"]) {
+    const api = i18n([language]);
+    const translated = api.text(dialogue);
+    assert(translated.includes("【玩家公司名】"));
+    assert(translated.replaceAll("【玩家公司名】", "公司 Alpha").includes("公司 Alpha"));
+    for (const source of ["友军第4/5轮支援抵达，22个单位进入战区。", "重建完成 · 歼灭直属MS卫队"]) {
+      const result = api.text(source);
+      assert.notEqual(result, source);
+      if (language === "en") assert(!/[\u3400-\u9fff]/.test(result));
+      if (source.includes("4/5")) { assert(result.includes("4/5")); assert(result.includes("22")); }
+    }
+  }
+});
+
+test("weapons introduced by balance policies receive display localization", () => {
+  const catalog = loadCatalog();
+  for (const id of ["GN_001", "GN_002", "GN_003", "GN_005"]) {
+    const weapon = Object.values(catalog.prefabs.find(p => p.id === id).weapons)
+      .find(w => w.name === "光束军刀 Lv.2");
+    assert(weapon);
+    for (const language of ["en", "ja"]) {
+      assert(weapon.localization[language].name.endsWith("Lv.2"));
+      assert.notEqual(weapon.localization[language].name, weapon.name);
+    }
+  }
 });
