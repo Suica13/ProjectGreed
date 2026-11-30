@@ -506,9 +506,17 @@ const Tactics = (() => {
     const totalCost = costs.reduce((sum, value) => sum + value, 0);
     const reasons = {};
     clean.forEach((entry, index) => {
+      const equipped = formationModel(entry);
+      // Chassis checks retain faction/cost rules, but era access belongs to the
+      // actual unit, including its installed device and selected elite skill.
+      const chassis = {
+        ...models[entry.unitId + "__" + entry.kitId],
+        growthElite: equipped.growthElite,
+        pluginEraBypass: equipped.pluginEraBypass,
+      };
       const reason =
-        restrictionReason(models[entry.unitId + "__" + entry.kitId], restrictions) ||
-        restrictionReason(formationModel(entry), { ...restrictions, characterFaction: null });
+        restrictionReason(chassis, restrictions) ||
+        restrictionReason(equipped, { ...restrictions, characterFaction: null });
       if (reason) reasons[index] = reason;
       if (
         formationModel(entry).requiredPilotId &&
@@ -1518,7 +1526,9 @@ const Tactics = (() => {
     return contexts.get(g);
   }
   function deriveModel(unit, g = null) {
-    const original = pilotModelOf(unit, missionModelOf(unit), g),
+    const pilotModel = pilotModelOf(unit, missionModelOf(unit), g),
+      reactionBonus = (pilotModel.skills || []).reduce((n, skill) => n + (skill.type === "decoy" && unit.pilotBuffs?.[skill.id] ? skill.reactionBonus : 0), 0),
+      original = reactionBonus ? {...pilotModel, mobility: pilotModel.mobility + reactionBonus} : pilotModel,
       grounded = environmentOf(g, unit) === "ground" && original.groundMoveBonus
         ? {...original,move:original.deployed?0:original.move+original.groundMoveBonus} : original,
       base = airborne(unit)

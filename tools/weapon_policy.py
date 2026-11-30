@@ -384,4 +384,5 @@ def configure(prefab, native):
     from native_seed_repairs import railgun
     railgun(prefab)
     from native_gp_containers import apply as apply_gp_containers
-    return apply_levels(apply_gp_containers(finalize_weapon_slots(apply_classification(apply_big_zam(prefab, native)))))
+    from native_jegan import apply as apply_jegan
+    return apply_jegan(apply_levels(apply_gp_containers(finalize_weapon_slots(apply_classification(apply_big_zam(prefab, native))))))

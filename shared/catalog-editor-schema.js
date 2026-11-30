@@ -24,6 +24,7 @@ const CatalogEditorSchema = (() => {
     "minovsky",
     "resupply",
     "smoke",
+    "decoy",
     "flight",
     "fullboost",
     "overboost",

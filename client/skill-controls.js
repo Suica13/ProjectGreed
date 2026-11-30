@@ -7,7 +7,7 @@ const SkillControls = (() => {
   const members = unit => window.BattleHUD?.skillMembers(unit) || [unit];
   const matching = (unit, skill) => (skill.slot === "skill" ? Rules.modelOf(unit).weapons : Rules.unitSkills(unit)).find(candidate =>
     candidate.name === skill.name && candidate.type === skill.type && candidate.owner === skill.owner);
-  const selfTarget = skill => ["pilot_buff", "overdrive", "overboost", "fullboost", "transform",
+  const selfTarget = skill => ["pilot_buff", "decoy", "overdrive", "overboost", "fullboost", "transform",
     "armor_purge", "flight", "minovsky", "emp", "smoke", "optical_camouflage", "phase_shift"].includes(skill.type) ||
     skill.selfOnly || (skill.type === "recon" && skill.reconMode !== "camera");
   function validTarget(unit, skill, cell) {
@@ -147,6 +147,7 @@ const SkillControls = (() => {
   }
   const actionLabel = skill => I18n.text(skill.consumeAction ? "消耗本次行动" : "不消耗行动");
   function sourceDescription(skill, unit) {
+    if (skill.type === "decoy") return I18n.localized(skill, "description") || skill.description;
     if (skill.owner === "pilot") {
       if (skill.passive)
         return I18n.text("被动：免除EXAM系统的耐久自损；EN消耗、持续时间和头部损毁解除规则不变。");

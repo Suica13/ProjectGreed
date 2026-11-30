@@ -37,6 +37,10 @@ let pageView = "menu";
 let animationFrameId = null;
 // 页面生命周期：Menu 和房间准备只显示界面，不启动战斗 Canvas 绘制。
 function setPageView(view) {
+  if (view === "menu" || (view === "room" && !Net.started)) {
+    try { Economy.refillStoredEnergy(); }
+    catch (error) { console.error("Lobby energy refill failed", error); }
+  }
   if (view !== pageView) {
     Chat.captureScroll();
     window.dispatchEvent(new Event("page-changing"));

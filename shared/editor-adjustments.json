@@ -806,7 +806,10 @@
       "/weapons/EF_HFA_78_3_BodyMS/attack/steps/21/damageComponents/shell": 84.375,
       "/weapons/EF_HFA_78_3_BodyMS/attack/steps/22/damageComponents/shell": 84.375,
       "/weapons/EF_HFA_78_3_BodyMS/attack/steps/23/damageComponents/shell": 84.375,
-      "/weapons/EF_HFA_78_3_BodyMS/attack/steps/24/damageComponents/shell": 84.375
+      "/weapons/EF_HFA_78_3_BodyMS/attack/steps/24/damageComponents/shell": 84.375,
+      "/weapons/EF_HFA_78_3_BeamCannon_Double/en": 80,
+      "/weapons/EF_HFA_78_3_MegaBeamCannon/en": 160,
+      "/weapons/EF_HFA_78_3_BodyMS/en": 50
     },
     "RX_78_4_Bst": {
       "/stats/cost": 150

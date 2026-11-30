@@ -43,6 +43,10 @@ const UnitSkills = (() => {
           throw Error("Invalid pilot skill: " + label);
         continue;
       }
+      if (skill?.type === "decoy") {
+        if (!skill.id || !skill.name || skill.range !== 0 || skill.enCost !== 100 || skill.durationTurns !== 1 || skill.cooldownTurns !== 3 || skill.reactionBonus !== 50 || skill.consumeAction !== false) throw Error("Invalid decoy skill: " + label);
+        continue;
+      }
       if (skill?.type === "optical_camouflage") {
         if (!skill.id || !skill.name || skill.range !== 0 || skill.enCost !== 0 || skill.consumeAction !== false || skill.upkeep !== 200 || skill.evasionMultiplier !== 1.25) throw Error("Invalid optical camouflage: " + label);
         continue;
@@ -339,7 +343,7 @@ const UnitSkills = (() => {
         (skill.type !== "irradiation" ||
           !G.attackRounds ||
           G.attackRounds(game, unit, skill) > 0) &&
-        (skill.type !== "pilot_buff" ||
+        (!["pilot_buff", "decoy"].includes(skill.type) ||
           (unit.en >= skill.enCost && !unit.pilotBuffs?.[skill.id])) &&
         (skill.type !== "smoke" || unit.en >= skill.enCost) &&
         (unit.skillReadyRound?.[skill.id] ?? 0) <= game.round &&
@@ -550,6 +554,7 @@ const UnitSkills = (() => {
       if (
         [
           "pilot_buff",
+          "decoy",
           "phase_shift",
           "optical_camouflage",
           "overdrive",
@@ -674,13 +679,13 @@ const UnitSkills = (() => {
         unit.skillTurnUses = { ...unit.skillTurnUses, [skill.id]: game.round };
         return { type: "skill", skillId, unitId: unit.id, resultId: unit.id, from: {x:unit.x,y:unit.y}, to: {x:unit.x,y:unit.y}, phaseShiftEnabled: unit.phaseShiftEnabled };
       }
-      if (skill.type === "pilot_buff") {
+      if (["pilot_buff", "decoy"].includes(skill.type)) {
         const expiresRound = game.round + skill.durationTurns * 2;
         unit.en -= skill.enCost;
         unit.pilotBuffs = { ...unit.pilotBuffs, [skill.id]: { expiresRound } };
         unit.skillReadyRound = {
           ...unit.skillReadyRound,
-          [skill.id]: expiresRound + skill.cooldownTurns * 2,
+          [skill.id]: (skill.type === "decoy" ? game.round : expiresRound) + skill.cooldownTurns * 2,
         };
         unit.origin = null;
         return {

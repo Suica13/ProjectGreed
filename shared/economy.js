@@ -1111,11 +1111,20 @@ const Economy = (() => {
     // been deducted, so removing one must not deduct another chassis.
     return commit(next);
   }
+  function refillStoredEnergy() {
+    const next = snapshot();
+    let changed = false;
+    for (const item of [...next.storage.units, ...next.storage.ships]) {
+      if (item.destroyed || item.hp === 0) continue;
+      const model = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins, item.unitGrowth);
+      if (item.en < model.en) { item.en = model.en; changed = true; }
+    }
+    return changed ? commit(next) : false;
+  }
   function repairQuote(stockIds = null) {
     const selected = stockIds == null ? null : new Set(stockIds);
     const items = [];
     for (const item of [...state.storage.units, ...state.storage.ships]) {
-      if (item.rentalUses) continue;
       if (selected && !selected.has(item.id)) continue;
       const model = plugins.apply(modelsForUnits()[item.unitId + "__" + item.kitId], item.plugins,item.unitGrowth),
         destroyed = item.destroyed || item.hp === 0,
@@ -1129,7 +1138,7 @@ const Economy = (() => {
         chassisProductionOffer(catalog.repairPriceReferences?.[item.unitId]))?.supplies || 0;
       items.push({
         ...structuredClone(item),
-        supplies: item.unitGrowth?.elite==="autonomous"?0:Math.ceil(price * (destroyed ? 0.75 : 0)),
+        supplies: item.rentalUses || item.unitGrowth?.elite==="autonomous"?0:Math.ceil(price * (destroyed ? 0.75 : 0)),
       });
     }
     return { items, supplies: items.reduce((sum, item) => sum + item.supplies, 0) };
@@ -1364,6 +1373,7 @@ const Economy = (() => {
     saleOffer,
     sellUnit,
     discardStoredUnit,
+    refillStoredEnergy,
     repairQuote,
     repairAllStoredUnits,
     purchasePlan,

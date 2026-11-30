@@ -184,3 +184,10 @@ for(const [era,faction] of [['UC_0079_T1','EFSF'],['UC_0079_T1','NONE'],['UC_008
   for(const id of o.targets){const u=f.room.game.units.find(u=>u.id===id);assert.equal((G.modelOf(u).availableFactions||[G.modelOf(u).faction]).includes(o.enemyFaction||faction),true);}
  }
 });
+test('transport aircraft and deployed variants can recover cargo through contract actions',t=>{
+ const f=fixture(t,{difficulty:3}),g=f.room.game,actor=f.actor;
+ for(const id of ['Medea','MedeaKai','FatUncle','FatUncleKai','Medea_DeployState','MedeaKai_DeployState','FatUncle_DeployState','FatUncleKai_DeployState']){
+  actor.model=Object.keys(G.models).find(key=>G.models[key].prefabId===id);actor.cargoHold=[];assert(actor.model);const cap=G.hangars.cargoCapacity(actor);assert(cap>0,id);assert.equal(cap,G.hangars.of(actor).reduce((n,h)=>n+h.capacity,0)*2);
+  const cell=G.cells(actor)[0];g.contract.containers=[{id:'transport-box',itemId:'cargo-white',x:cell.x,y:cell.y}];f.act(0,'contract_collect_cargo',{unitId:actor.id});assert.equal(actor.cargoHold.length,1,id);
+ }
+});

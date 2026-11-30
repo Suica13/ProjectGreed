@@ -30,6 +30,7 @@ const explanations = {
   minovsky: "仅范围内友军回避率×1.15；范围内反侦测距离+5格。额外命中×0.75当前仅匹配导弹或旧special.type=mortar；现行普通迫击炮为blast，不匹配这项额外惩罚。",
   recon: "扫描/声呐标记敌人；摄像枪在选定地格生成临时视野/雷达。waterOnly、范围、持续和冷却按各条参数执行。",
   flight: "切换起飞/降落，不消耗AP；检查必需部位和合法降落位置，宇宙中不能切换。",
+  decoy: "反应系数+50，持续1回合；从发动时起每3回合可使用一次，消耗100 EN，不消耗行动。",
   fullboost: "增加移动力和反应系数，持续结束后进入冷却；搭载中继续计时。",
   overboost: "增加移动力和反应系数；从下一己方回合起按配置扣最大耐久百分比，搭载中生效且可能致死。",
   overdrive: "EXAM/HEADS切换强化形态，按配置持续并扣HP/EN；耐久最低保留1后强制结束，头部等条件损坏也可强制退出。强化形态属性见对应单位。",
@@ -41,7 +42,7 @@ const explanations = {
 const typeNames = {
   optical_camouflage: "光学迷彩",
   phase_shift: "PS装甲",
-  pilot_buff: "驾驶员强化", resupply: "主动EN补给", irradiation: "光束照射", beam_diffusion: "光束扰乱膜",
+  decoy: "伪装气球", pilot_buff: "驾驶员强化", resupply: "主动EN补给", irradiation: "光束照射", beam_diffusion: "光束扰乱膜",
   smoke: "烟雾", emp: "EMP", minovsky: "米诺夫斯基粒子", recon: "侦察/摄像枪/声呐", flight: "飞行切换",
   fullboost: "全力推进", overboost: "超限喷射", overdrive: "EXAM/HEADS", escape: "脱出",
   transform: "变形/部署", armor_purge: "爆甲", repair: "主动维修",

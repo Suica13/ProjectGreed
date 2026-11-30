@@ -423,7 +423,9 @@
       "requiredParts": [
         "leftArm"
       ],
-      "visibleWhen": {}
+      "visibleWhen": {
+        "shieldVisible": false
+      }
     },
     {
       "name": "Head",
@@ -1046,7 +1048,6 @@
         "EF_RGM_89_BR",
         "EF_RGM_89_ShieldMS",
         "EF_RGM_89_CrotchGL_L",
-        "EF_RGM_89_Decoy",
         "EF_RGM_89_BeamSaber_AF_A",
         "Common_DoubleVulcan_MS",
         "Common_Push_A"
@@ -1072,7 +1073,6 @@
         "EF_RGM_89_BZ",
         "EF_RGM_89_ShieldMS",
         "EF_RGM_89_CrotchGL_L",
-        "EF_RGM_89_Decoy",
         "EF_RGM_89_BeamSaber_AF_A",
         "Common_DoubleVulcan_MS",
         "Common_Push_A"
@@ -1092,7 +1092,42 @@
     }
   ],
   "description": "地球联邦军新一代主力泛用型MS,是吉姆系列技术积累的集大成者",
-  "skills": [],
+  "skills": [
+    {
+      "id": "DecoyBalloons",
+      "type": "decoy",
+      "name": "伪装气球",
+      "range": 0,
+      "enCost": 100,
+      "durationTurns": 1,
+      "cooldownTurns": 3,
+      "reactionBonus": 50,
+      "consumeAction": false,
+      "requiredParts": [
+        "leftArm"
+      ],
+      "description": "反应系数+50，持续1回合；每3回合可使用一次，消耗100 EN。",
+      "localization": {
+        "zh": {
+          "name": "伪装气球",
+          "description": "反应系数+50，持续1回合；每3回合可使用一次，消耗100 EN。"
+        },
+        "en": {
+          "name": "Decoy Balloons",
+          "description": "Reaction +50 for 1 turn. Available every 3 turns; costs 100 EN."
+        },
+        "ja": {
+          "name": "ダミーバルーン",
+          "description": "反応係数+50（1ターン）。3ターンごとに使用可能、ENを100消費。"
+        }
+      },
+      "effect": "Light_75_NotAttached",
+      "sound": {
+        "file": "../../sounds/Transform_4.ogg",
+        "volume": 0.3
+      }
+    }
+  ],
   "kitAliases": {
     "kit_2": "kit_0",
     "kit_3": "kit_0",

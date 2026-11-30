@@ -51,7 +51,7 @@ const ContractUI = (() => {
   function cargoButtons(actor){
     if(!actor||Rules.ownerOf(actor)!==Net.seat)return [];
     const open=element("button","","货舱");open.id="hudCargoHold";open.onclick=()=>{cargoUnitId=actor.id;renderCargo();cargoDialog.showModal();};
-    const buttons=Rules.modelOf(actor).ship?[open]:[];
+    const buttons=Rules.hangars.cargoCapacity(actor)>0?[open]:[];
     if(!snapshot?.contract)return buttons;
     const collect=element("button","","回收货柜");collect.id="hudCollectCargo";
     collect.disabled=Net.awaiting||!Net.canAct()||snapshot.phase!=="idle"||!Rules.onMap(actor)||

@@ -123,7 +123,7 @@ def correct(prefab, native):
             visibility.pop("attacking", None)
             visibility["heldAttacking"] = name.endswith("_Attack")
     correct_shared_weapon_layers(prefab, native)
-    if prefab["id"] == "RGM_79HC":
+    if prefab["id"] in ("RGM_79HC", "RGM_89"):
         for layer in layers:
             if layer["name"] == "Shield_Breaked":
                 layer["visibleWhen"] = {"shieldVisible": False}
