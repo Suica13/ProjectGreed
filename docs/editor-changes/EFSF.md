@@ -11,6 +11,7 @@
 
 | 时间（日本时间） | 来源IP | 单位 | 修改对象 | 修改内容 | 详细日志 |
 |---|---|---|---|---|---|
+| 2026-12-01 00:36:46 | local | 苍白骑士&#91;宇宙战规格&#93;（RX_80PR_SpaceType） | 单位特例 | /weapons/EF_Minigun/attackRounds：2 → 1<br>/weapons/EF_Minigun_L/attackRounds：2 → 1 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T15-36-46-217Z-e2f6fb85-d3e1-4fb0-a40d-6647cecd24a9.json) |
 | 2026-12-01 00:25:35 | local | 枪手高达（RX_78SP） | 单位特例 | /weapons/EF_RX_78SP_BR_Sniper_Aim/damageComponents/beam：6000 → 12500<br>/weapons/EF_RX_78SP_BR_Sniper_Aim/damageComponents/beamAP：6000 → 9200 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T15-25-35-288Z-66250fdf-5acc-489e-8280-043b34200953.json) |
 | 2026-12-01 00:25:33 | local | 高达5号机&#91;Bst&#93;（RX_78_5_Bst） | 单位特例 | /stats/cost：1100 → 1250<br>/weapons/EF_Minigun/attackRounds：2 → 1<br>/weapons/EF_Minigun_L/attackRounds：2 → 1 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T15-25-33-927Z-bf43cc23-4779-42cd-b982-9a015d35ca25.json) |
 | 2026-12-01 00:25:28 | local | 高达4号机&#91;Bst&#93;（RX_78_4_Bst） | 单位特例 | /stats/cost：1100 → 1250 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T15-25-28-243Z-9e44b856-0e2a-4d73-ae54-7ca8426ec1b6.json) |

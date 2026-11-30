@@ -743,7 +743,7 @@
               "delay": 0.45
             },
             {
-              "delay": 1.0
+              "delay": 1
             }
           ],
           "startAnimation": "Common_Push_A"
@@ -1144,12 +1144,13 @@
         "ja": {
           "name": "90mmマシンガン装備"
         }
-      }
+      },
+      "conversionBaseCost": 0
     },
     {
       "id": "kit_2",
       "name": "陆战型火箭筒套件",
-      "cost": 50,
+      "cost": 25,
       "weapons": [
         "EF_GroundTypeBazooka",
         "Common_ArmBR_Pink",
@@ -1157,12 +1158,13 @@
         "EF_BeamSaber_AF_Fast_A",
         "Common_DoubleVulcan_MS",
         "Common_Push_A"
-      ]
+      ],
+      "conversionBaseCost": 50
     },
     {
       "id": "kit_1",
       "name": "光束步枪套件",
-      "cost": 75,
+      "cost": 50,
       "weapons": [
         "EF_HyperBeamRifle",
         "Common_ArmBR_Pink",
@@ -1181,7 +1183,8 @@
         "ja": {
           "name": "ビーム・ライフル装備"
         }
-      }
+      },
+      "conversionBaseCost": 75
     }
   ],
   "description": "苍白骑士的宇宙战规格",

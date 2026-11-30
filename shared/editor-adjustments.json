@@ -819,6 +819,10 @@
     "RX_78SP": {
       "/weapons/EF_RX_78SP_BR_Sniper_Aim/damageComponents/beam": 6500,
       "/weapons/EF_RX_78SP_BR_Sniper_Aim/damageComponents/beamAP": 3200
+    },
+    "RX_80PR_SpaceType": {
+      "/weapons/EF_Minigun/attackRounds": -1,
+      "/weapons/EF_Minigun_L/attackRounds": -1
     }
   },
   "weapons": {
