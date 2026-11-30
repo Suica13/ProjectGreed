@@ -24,8 +24,8 @@ for (const width of [1440, 390]) test(`supply page, item wallet and persistent s
   await expect(page.locator("#supplyTokenCount")).toContainText("99,999");
   await expect(page.locator(".supply-wallet")).toContainText("0079年代补给代币");
   await expect(page.locator(".supply-pool-card").first()).toContainText("0079年代扭蛋机");
-  await expect(page.locator('.supply-cover canvas[data-preview-model="HFA_78_3__default"]')).toHaveAttribute("data-preview-angle", "270");
-  await expect(page.locator('.supply-cover canvas[data-preview-model="HFA_78_3__default"]')).toHaveAttribute("data-shooting", "true");
+  await expect(page.locator('.supply-cover canvas[data-preview-model="HFA_78_3_SUPPLY__default"]')).toHaveAttribute("data-preview-angle", "270");
+  await expect(page.locator('.supply-cover canvas[data-preview-model="HFA_78_3_SUPPLY__default"]')).toHaveAttribute("data-shooting", "true");
   await page.waitForFunction(() => [...document.querySelectorAll(".supply-unit-preview")].every(canvas => SpriteRenderer.modelsReady([canvas.dataset.previewModel])));
   await page.waitForFunction(() => [...document.querySelectorAll(".supply-cover canvas")].every(canvas => canvas.dataset.spriteReady === "true"));
   expect(await page.locator(".supply-cover canvas").evaluateAll(nodes => nodes.every(node => node.width === 960 && getComputedStyle(node).imageRendering === "pixelated"))).toBe(true);

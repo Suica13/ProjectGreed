@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "id": "HFA_78_3",
+  "id": "HFA_78_3_SUPPLY",
   "code": "HFA-78-3",
   "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78-7/HFA-78-3.ini",
   "materials": {
@@ -26,9 +26,10 @@
       "MS.png": "textures/MS.png",
       "Boost_1.png": "textures/Boost_1.png",
       "BoostReversing_1.png": "textures/BoostReversing_1.png",
-      "HFA_78_3.png": "textures/HFA_78_3.png"
+      "HFA_78_3.png": "textures/HFA_78_3.png",
+      "HFA_78_3.svg": "textures/HFA_78_3.svg"
     },
-    "icon": "HFA_78_3.png"
+    "icon": "HFA_78_3.svg"
   },
   "skeleton": {
     "Pelvis": {
@@ -505,21 +506,21 @@
     }
   ],
   "animations": {
-    "Common_Idle": "../../animations/HFA_78_3__Common_Idle.json",
-    "OnMovingWalk": "../../animations/HFA_78_3__OnMovingWalk.json",
-    "OnMovingBoost": "../../animations/HFA_78_3__OnMovingBoost.json",
-    "OnMovingBoostReversing": "../../animations/HFA_78_3__OnMovingBoostReversing.json",
-    "Common_Daze": "../../animations/HFA_78_3__Common_Daze.json",
-    "Common_Stagger": "../../animations/HFA_78_3__Common_Stagger.json",
-    "Common_Stun": "../../animations/HFA_78_3__Common_Stun.json",
-    "Guard": "../../animations/HFA_78_3__Guard.json",
-    "Common_Melee_F": "../../animations/HFA_78_3__Common_Melee_F.json",
-    "Common_Cannon_Shoot_A": "../../animations/HFA_78_3__Common_Cannon_Shoot_A.json",
-    "Common_StandShoot_A": "../../animations/HFA_78_3__Common_StandShoot_A.json",
-    "Common_Shoot_A": "../../animations/HFA_78_3__Common_Shoot_A.json",
-    "Common_Melee_Double_B": "../../animations/HFA_78_3__Common_Melee_Double_B.json",
-    "Common_Melee_Double_F": "../../animations/HFA_78_3__Common_Melee_Double_F.json",
-    "Common_Shoot_A_L": "../../animations/HFA_78_3__Common_Shoot_A_L.json",
+    "Common_Idle": "../../animations/HFA_78_3_SUPPLY__Common_Idle.json",
+    "OnMovingWalk": "../../animations/HFA_78_3_SUPPLY__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/HFA_78_3_SUPPLY__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/HFA_78_3_SUPPLY__OnMovingBoostReversing.json",
+    "Common_Daze": "../../animations/HFA_78_3_SUPPLY__Common_Daze.json",
+    "Common_Stagger": "../../animations/HFA_78_3_SUPPLY__Common_Stagger.json",
+    "Common_Stun": "../../animations/HFA_78_3_SUPPLY__Common_Stun.json",
+    "Guard": "../../animations/HFA_78_3_SUPPLY__Guard.json",
+    "Common_Melee_F": "../../animations/HFA_78_3_SUPPLY__Common_Melee_F.json",
+    "Common_Cannon_Shoot_A": "../../animations/HFA_78_3_SUPPLY__Common_Cannon_Shoot_A.json",
+    "Common_StandShoot_A": "../../animations/HFA_78_3_SUPPLY__Common_StandShoot_A.json",
+    "Common_Shoot_A": "../../animations/HFA_78_3_SUPPLY__Common_Shoot_A.json",
+    "Common_Melee_Double_B": "../../animations/HFA_78_3_SUPPLY__Common_Melee_Double_B.json",
+    "Common_Melee_Double_F": "../../animations/HFA_78_3_SUPPLY__Common_Melee_Double_F.json",
+    "Common_Shoot_A_L": "../../animations/HFA_78_3_SUPPLY__Common_Shoot_A_L.json",
     "ImportedIdle": "../../animations/ImportedIdle.json"
   },
   "stats": {

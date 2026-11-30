@@ -131,6 +131,7 @@ const ProfileSave = (() => {
         version: 3,
         index: formation.index,
         squads: formation.squads.map((squad) => {
+          squad = {...squad, units: ProfileMigrations.formationUnits(squad.units)};
           if (typeof squad.name !== "string" || !squad.name.trim() || squad.name.length > 100)
             throw Error("编组名称无效");
           return {

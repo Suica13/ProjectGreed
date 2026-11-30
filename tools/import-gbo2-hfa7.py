@@ -44,7 +44,7 @@ def payload_load(path,*args,**kwargs):
   if key.startswith('projectile_') and 'spawnUnit' in data[key]:data[key]['spawnUnit']=damage_spawn(data[key]['spawnUnit'])
  return data
 bulk.load=payload_load
-NAMES={'HFA_78_3':('重型全装甲7号机','Heavy Full Armor Gundam 7th','重装フルアーマーガンダム7号機')}
+NAMES={'HFA_78_3_SUPPLY':('重型全装甲7号机','Heavy Full Armor Gundam 7th','重装フルアーマーガンダム7号機')}
 WEAPONS={
 'EF_RX_78_7_BR':('7号机光束步枪','Gundam 7th Beam Rifle','ガンダム7号機用ビーム・ライフル','beam_rifle',2,5),
 'EF_BeamSaber_F':('光束军刀','Beam Saber','ビーム・サーベル','melee',1,1),
@@ -105,7 +105,7 @@ def main():
   # native_presentation corrects transport metadata from the source MOD.
   p['transport']={'slotCost':4,'loadTags':['CanLoadInto']}
   p['presentation']['shield']=values['baseShieldMax']>0
-  icon=ASSETS/'units'/id/'textures/HFA_78_3.png'
+  icon=ASSETS/'units'/id/'textures/HFA_78_3.svg'
   if icon.exists():
    p['materials']['icon']=icon.name;p['materials']['textures'][icon.name]='textures/'+icon.name
   p['sourceStats']['adaptability']={k:values[v+'Adaptability'] for k,v in [('ground','ground'),('water','water'),('air','sky'),('space','space')]}
@@ -119,7 +119,7 @@ def main():
   p['unitTags']=['MA','LargeUnit']
   p['stats'].update(speed=100,partStructuralStrength=100)
   p['stats']['footprint']={'width':2,'height':2}
-  if id=='HFA_78_3':
+  if id=='HFA_78_3_SUPPLY':
    import native_irradiation
    native_irradiation.MAIN=ROOT
    def gbo_beam_load(file,*args):
@@ -161,6 +161,6 @@ def main():
   if ref not in catalog['units']:catalog['units'].append(ref)
  bulk.write(ASSETS/'unit-catalog.json',catalog);bulk.write(ASSETS/'effects/effects.json',effects)
  Path('docs/imports/reports/gbo2-hfa7.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
- subprocess.run(['node','-e',"const fs=require('fs'),C=require('./tools/weapon-store.cjs'),P=require('./tools/gbo2-import-policy.cjs');const f='assets/units/HFA_78_3/unit.json',d=JSON.parse(fs.readFileSync('assets/weapons.json')).definitions;fs.writeFileSync(f,JSON.stringify(C.packPrefab(P.prepare(C.expandPrefab(JSON.parse(fs.readFileSync(f)),d),d),d),null,2)+'\\n');"],check=True)
- print('Imported HFA_78_3')
+ subprocess.run(['node','-e',"const fs=require('fs'),C=require('./tools/weapon-store.cjs'),P=require('./tools/gbo2-import-policy.cjs');const f='assets/units/HFA_78_3_SUPPLY/unit.json',d=JSON.parse(fs.readFileSync('assets/weapons.json')).definitions;fs.writeFileSync(f,JSON.stringify(C.packPrefab(P.prepare(C.expandPrefab(JSON.parse(fs.readFileSync(f)),d),d),d),null,2)+'\\n');"],check=True)
+ print('Imported HFA_78_3_SUPPLY')
 if __name__=='__main__':main()

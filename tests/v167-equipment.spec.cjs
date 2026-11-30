@@ -17,9 +17,9 @@ for(const width of [1440,390])test(`V167 equipment and supply ${width}`,async({p
  await expect(page.locator('.unit-growth-choices')).toContainText('+15%');
  await page.locator('#warehouseClose').click();
  await page.locator('#shellMissions').click();await page.locator('#shellContactSupply').click();
- const cover=page.locator('.supply-cover canvas[data-preview-model="HFA_78_3__default"]');await expect(cover).toHaveAttribute('data-shooting','true');
+ const cover=page.locator('.supply-cover canvas[data-preview-model="HFA_78_3_SUPPLY__default"]');await expect(cover).toHaveAttribute('data-shooting','true');
  await cover.evaluate(c=>c.spriteReady);await cover.screenshot({path:`tmp/verification/screenshots/v167-supply-${width}.png`});
- expect(await page.evaluate(()=>Economy.supplyPools[0].grades.find(g=>g.id==='S').rewards.some(r=>r.kind==='unit'&&r.unitIds.includes('HFA_78_3')))).toBe(true);
+ expect(await page.evaluate(()=>Economy.supplyPools[0].grades.find(g=>g.id==='S').rewards.some(r=>r.kind==='unit'&&r.unitIds.includes('HFA_78_3_SUPPLY')))).toBe(true);
  expect(await page.evaluate(()=>{const m=Object.values(UnitModels).find(m=>m.prefabId==='MS_14JG'&&m.weapons.some(w=>w.special?.type==='snipe'));const w=m.weapons.find(w=>w.id==='ZN_MS_14JG_BMG'),s=m.weapons.find(w=>w.special?.type==='snipe');return [w.attackRounds,w.damagePerShot,s.damagePerShot];})).toEqual([3,1500,30000]);
  expect(errors).toEqual([]);
 });

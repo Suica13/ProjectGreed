@@ -88,6 +88,7 @@ const Economy = (() => {
     };
   }
   function validate(value) {
+    value = (typeof ProfileMigrations !== "undefined" ? ProfileMigrations : require("./profile-migrations.js")).retireStock(value);
     if (value === undefined) return initial();
     if (value?.schemaVersion > 4) throw Error("经济存档来自更新的版本，无法读取");
     if (
@@ -235,12 +236,13 @@ const Economy = (() => {
           typeof ProfileMigrations !== "undefined"
             ? ProfileMigrations
             : require("./profile-migrations.js");
-        state = validate(migrations.economy(parsed));
+        const migrated = migrations.economy(parsed);
+        state = validate(migrated);
         if (parsed.schemaVersion !== 4 || parsed.licenses === undefined) {
           const backupKey = key + ".before-counted-stock";
           if (localStorage.getItem(backupKey) === null) localStorage.setItem(backupKey, saved);
           localStorage.setItem(key, saveCodec.stringify(state));
-        } else if (parsed.supplyTestGrant === true || parsed.contactTasks?.length || Object.hasOwn(parsed.itemInventory || {}, "supply-token")) {
+        } else if (migrated !== parsed || parsed.supplyTestGrant === true || parsed.contactTasks?.length || Object.hasOwn(parsed.itemInventory || {}, "supply-token")) {
           // Persist retired grant markers, old token names and tactical-mission links.
           localStorage.setItem(key, saveCodec.stringify(state));
         }
@@ -1262,23 +1264,14 @@ const Economy = (() => {
   function transformStock(from, to, storedId) {
     const catalog = catalogForUnits();
     const forms = typeof NormalForms !== "undefined" ? NormalForms : require("./normal-forms.js");
-    const selected =
-        storedId &&
-        [...state.storage.units, ...state.storage.ships].find(
-          (item) => item.id === storedId && !item.destroyed,
-        ),
-      stockId = storedId
-        ? selected?.unitId
-        : forms.family(catalog, from).find((id) => quantity(id) > 0);
-    if (
-      !forms.options(catalog, from).some((o) => o.unitId === to) ||
-      !stockId ||
-      (selected && !forms.family(catalog, from).includes(selected.unitId))
-    )
-      throw Error("没有可变形的机体库存");
+    const selected = [...state.storage.units, ...state.storage.ships].find(item =>
+      !item.destroyed && (storedId ? item.id === storedId : item.unitId === from) &&
+      forms.options(catalog,item.unitId,item.armorOrigin).some(option=>option.unitId===to));
+    const stockId = selected?.unitId;
+    if (!selected || stockId !== from) throw Error("没有可变形的机体库存");
     const next = snapshot();
     const item = [...next.storage.units, ...next.storage.ships].find(
-        (item) => item.unitId === stockId && !item.destroyed && (!storedId || item.id === storedId),
+        (item) => item.unitId === stockId && !item.destroyed && item.id === selected.id,
       ),
       originalKit = item.kitId,
       kitId = forms.kit(catalog, stockId, to, originalKit, defaultKit(to)),

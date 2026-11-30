@@ -96,6 +96,7 @@ const Formation = (() => {
     }
   }
   function hydratePilots(entries) {
+    entries = ProfileMigrations.formationUnits(entries);
     const items = [...Economy.snapshot().storage.units, ...Economy.snapshot().storage.ships];
     const assigned = entries.map((entry) => {
       let index = entry.stockId ? items.findIndex((item) => item.id === entry.stockId) : items.findIndex((item) => item.unitId === entry.unitId && item.kitId === entry.kitId);
@@ -411,6 +412,7 @@ const Formation = (() => {
       active = cached.index;
     }
     squads = (stored || []).flatMap((squad) => {
+      squad = {...squad, units: ProfileMigrations.formationUnits(squad.units)};
       try {
         if (typeof squad.name !== "string") return [];
         return [
@@ -1287,7 +1289,8 @@ const Formation = (() => {
       board.onclick = () => openBoarding(i);
       const kitButton = element("button", "formation-kit-button", "切换套件");
       kitButton.onclick = () => openKitPicker(i);
-      const forms = NormalForms.options(ART, entry.unitId);
+      const physical = [...Economy.snapshot().storage.units,...Economy.snapshot().storage.ships].find(item=>item.id===entry.stockId);
+      const forms = NormalForms.options(ART, entry.unitId, physical?.armorOrigin);
       const transform = element("button", "formation-transform-button", "变形");
       transform.hidden = !forms.length;
       transform.onclick = async () => {

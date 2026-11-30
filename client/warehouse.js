@@ -205,7 +205,7 @@ window.WarehouseUI = (() => {
   function availableForms(item) {
     if (item.destroyed || (Net.started && Net.snapshot?.phase !== "assembly")) return [];
     const oldKind = Warehouse.category(UnitModels[item.unitId + "__" + item.kitId]);
-    return NormalForms.options(ART, item.unitId).filter((form) => {
+    return NormalForms.options(ART, item.unitId, item.armorOrigin).filter((form) => {
       const kit = NormalForms.kit(ART, item.unitId, form.unitId, item.kitId, Economy.defaultKit(form.unitId)),
         model = UnitModels[form.unitId + "__" + kit];
       if (!model) return false;

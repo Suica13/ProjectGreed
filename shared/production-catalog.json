@@ -619,7 +619,7 @@
     "GN_003": "default",
     "GN_003_MA": "default",
     "GN_005": "default",
-    "HFA_78_3": "default"
+    "HFA_78_3_SUPPLY": "default"
   },
   "baseModels": {
     "RGM_79": "RGM_79__machine_gun",
@@ -1215,7 +1215,7 @@
     "GN_003": "GN_003__default",
     "GN_003_MA": "GN_003_MA__default",
     "GN_005": "GN_005__default",
-    "HFA_78_3": "HFA_78_3__default"
+    "HFA_78_3_SUPPLY": "HFA_78_3_SUPPLY__default"
   },
   "offers": {
     "RGM_79__beam_spray": {

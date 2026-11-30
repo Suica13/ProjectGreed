@@ -43,6 +43,8 @@ const Warehouse = (() => {
   function condition(value, model) {
     if (value.rentalUses !== undefined && (!Number.isSafeInteger(value.rentalUses) || value.rentalUses < 1 || value.rentalUses > 1000000))
       throw Error("租赁剩余次数无效");
+    const armorOrigin = value.armorOrigin ?? (model.skills?.some(s => s.type === "armor_purge" && s.source?.mode === "transform") ? model.prefabId : null);
+    if (armorOrigin !== null && (typeof armorOrigin !== "string" || !/^[A-Za-z0-9_]+$/.test(armorOrigin) || armorOrigin.length > 100)) throw Error("Invalid armor origin");
     const unitGrowth=growth.normalize(value.unitGrowth),oldModel=plugins.apply(model,value.plugins);
     let installed=plugins.normalize(value.plugins,model);
     if(value.unitGrowth===undefined)installed=installed.map((id,index)=>index<growth.slotCount(unitGrowth)?id:null);
@@ -71,7 +73,7 @@ const Warehouse = (() => {
       moduleHp[part.id] = Math.min(part.hp, hp);
       if (!hp) brokenParts[part.id] = true;
     }
-    return { ...(value.rentalUses === undefined ? {} : { rentalUses: value.rentalUses }), unitGrowth, plugins: installed, hp: resource("hp"), en: resource("en"), destroyed, brokenParts,
+    return { ...(armorOrigin ? {armorOrigin} : {}), ...(value.rentalUses === undefined ? {} : { rentalUses: value.rentalUses }), unitGrowth, plugins: installed, hp: resource("hp"), en: resource("en"), destroyed, brokenParts,
       ...(Object.keys(moduleHp).length ? { moduleHp } : {}) };
   }
   // Activity rewards describe physical rentals separately from permanent stock.

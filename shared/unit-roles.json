@@ -3549,7 +3549,7 @@
       "nativeId": "FA-78-1_TB_NA",
       "nativeCategory": 2
     },
-    "HFA_78_3": {
+    "HFA_78_3_SUPPLY": {
       "role": "support",
       "method": "native",
       "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78-7/HFA-78-3.ini",

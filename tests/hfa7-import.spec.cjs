@@ -5,17 +5,17 @@ test('Heavy seventh preview, both directions and irradiation load without errors
  await page.goto(pathToFileURL(path.resolve('public/client.html')).href);
  await page.waitForFunction(()=>assetsReady);
  expect(await page.evaluate(()=>{const w=UnitModels.RX_78SP__kit_0.weapons.find(w=>w.special?.type==='snipe');return [w.damagePerShot,w.min,w.max];})).toEqual([30000,3,8]);
- expect(await page.evaluate(()=>['RX_78_7__kit_0','FA_78_3__kit_0','HFA_78_3__default'].map(id=>UnitModels[id].cost))).toEqual([1100,1250,3250]);
- expect(await page.evaluate(()=>{const m=UnitModels.HFA_78_3__default;return [m.move,m.mobility,m.accuracy,m.shield.hp,m.partStructuralStrength,m.attackBonuses.shooting,m.attackBonuses.melee];})).toEqual([5,150,160,10000,200,75,45]);
+ expect(await page.evaluate(()=>['RX_78_7__kit_0','FA_78_3__kit_0','HFA_78_3_SUPPLY__default'].map(id=>UnitModels[id].cost))).toEqual([1100,1250,3250]);
+ expect(await page.evaluate(()=>{const m=UnitModels.HFA_78_3_SUPPLY__default;return [m.move,m.mobility,m.accuracy,m.shield.hp,m.partStructuralStrength,m.attackBonuses.shooting,m.attackBonuses.melee];})).toEqual([5,150,160,10000,200,75,45]);
  await expect(page.locator('#profileOnboarding')).toBeVisible();
  await page.locator('#profileCompanyName').fill('GN移植验证');
  await page.locator('#profileOnboardingConfirm').click();
  await expect(page.locator('#profileOnboarding')).not.toBeVisible();
- await page.evaluate(()=>{I18n.setLanguage('zh');document.querySelector('#encyclopediaSearch').value='HFA_78_3';MenuShell.go('encyclopedia');});
+ await page.evaluate(()=>{I18n.setLanguage('zh');document.querySelector('#encyclopediaSearch').value='HFA_78_3_SUPPLY';MenuShell.go('encyclopedia');});
  await page.locator('#encyclopediaFaction').selectOption('EFSF');
  await expect(page.locator('.encyclopedia-unit')).toHaveCount(1);
 
- for(const id of ['HFA_78_3']) {
+ for(const id of ['HFA_78_3_SUPPLY']) {
   await page.evaluate(id=>Formation.previewUnit(id),id);
   await expect(page.locator('#formationUnitDetail')).toBeVisible();
   await page.waitForFunction(()=>SpriteRenderer.modelsReady([document.querySelector('#formationDetailPreview').dataset.previewModel]));
@@ -23,7 +23,7 @@ test('Heavy seventh preview, both directions and irradiation load without errors
   await page.locator('#closeFormationDetail').click();
  }
  const frames=await page.evaluate(async()=>{
-  const ids=['HFA_78_3'];
+  const ids=['HFA_78_3_SUPPLY'];
   await SpriteRenderer.ensureModels(ids.map(id=>id+'__default'));
   const canvas=document.createElement('canvas');canvas.id='hfa-verification';canvas.width=1500;canvas.height=700;canvas.style='position:fixed;inset:0;z-index:999999;background:#17212b;width:1500px;height:700px';document.body.append(canvas);
   const ctx=canvas.getContext('2d');
@@ -40,7 +40,7 @@ test('Heavy seventh preview, both directions and irradiation load without errors
  await page.locator('#hfa-verification').screenshot({path:'tmp/verification/screenshots/hfa7-directions.png'});
  expect(frames.every(f=>f.ready&&f.weapons.every(w=>w.events>0&&w.sound))).toBe(true);
  const beam=await page.evaluate(async()=>{
-  game=Rules.create(false,1,[[{unitId:'HFA_78_3',kitId:'default'}],[{unitId:'RGM_79',kitId:'machine_gun'}]],false,{costLimit:99999,unitCostLimit:99999,fogMode:'disabled'});
+  game=Rules.create(false,1,[[{unitId:'HFA_78_3_SUPPLY',kitId:'default'}],[{unitId:'RGM_79',kitId:'machine_gun'}]],false,{costLimit:99999,unitCostLimit:99999,fogMode:'disabled'});
   game.tiles.forEach(r=>r.fill('plain'));game.deployment=null;const [u,v]=game.units;Object.assign(u,{x:3,y:5});Object.assign(v,{x:8,y:5});
   await SpriteRenderer.ensureAssets(SpriteRenderer.battleKeys({game}));
   const event=Rules.useSkill(game,u,'Irradiation',9,5),skill=Rules.unitSkills(u).find(s=>s.id==='Irradiation');

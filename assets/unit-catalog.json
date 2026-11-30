@@ -604,7 +604,7 @@
     "units/FA_78_1_TB/unit.json",
     "units/FA_78_1_TB_WeaponModeB/unit.json",
     "units/FA_78_1_TB_NA/unit.json",
-    "units/HFA_78_3/unit.json"
+    "units/HFA_78_3_SUPPLY/unit.json"
   ],
   "effects": "effects/effects.json",
   "presentation": "presentation.json",

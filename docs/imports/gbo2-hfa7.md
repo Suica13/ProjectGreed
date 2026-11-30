@@ -1,6 +1,6 @@
 # 重型全装甲7号机移植
 
-来源为只读的 GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78-7/HFA-78-3.ini。运行 tools/import-gbo2-hfa7.py 只导入 HFA_78_3，不批量刷新已有机体。
+来源为只读的 GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78-7/HFA-78-3.ini。运行 tools/import-gbo2-hfa7.py 只导入 HFA_78_3_SUPPLY，不批量刷新已有机体。
 
 - 分类：联邦、UC0079 T2、支援型 MA，2×2占地；保留原生飞行方式。
 - 武装：7号机光束步枪、光束军刀、双联光束炮、重型MEGA光束炮、机体导弹；爆发模式转换为照射技能。
@@ -33,3 +33,5 @@ COST按默认武装的最终显示值计算：7号机1100，全装甲7号机1250
 tests/hfa7-import.test.cjs 验证分类、默认编组、最终属性、真实齐射数量、移动、自动进攻/反击、断臂限制、照射和爆甲。
 tests/hfa7-import.spec.cjs 验证客户端预览、左右朝向、模型资源及照射特效。
 本轮按用户要求更新V165，构建Windows、Android、独立HTML和服务端发行包。
+
+旧身份 HFA_78_3 已退役：存档加载和导入会移除该身份的库存、待入库奖励、编组及许可，零件持有总数保留。新身份使用独立扭蛋奖励；爆甲后装回资格按实体 armorOrigin 记录，不能由普通7号机反向获取。

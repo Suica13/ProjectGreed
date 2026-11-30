@@ -1,6 +1,6 @@
 /* Persistent chassis changes; temporary combat systems such as EXAM stay in battle. */
 const NormalForms = (() => {
-  function options(catalog, id) {
+  function options(catalog, id, armorOrigin = null) {
     const source = catalog.prefabs.find((p) => p.id === id);
     if (!source) return [];
     const result = [];
@@ -20,7 +20,7 @@ const NormalForms = (() => {
         target.skills?.some(
           (s) =>
             ["transform", "armor_purge"].includes(s.type) &&
-            s.source?.unitId === id,
+            s.source?.unitId === id && (s.type !== "armor_purge" || target.id === armorOrigin),
         )
       )
         {
@@ -32,7 +32,7 @@ const NormalForms = (() => {
       result.findIndex((other) => other.unitId === r.unitId) === index);
   }
   function kit(catalog, from, to, currentKit, fallback) {
-    const option = options(catalog, from).find((form) => form.unitId === to),
+    const option = options(catalog, from, to).find((form) => form.unitId === to),
       kits = catalog.prefabs.find((prefab) => prefab.id === to)?.weaponKits || [];
     if (!option) return fallback;
     const source = option.source, mappings = Object.entries(source.kitMap || {});

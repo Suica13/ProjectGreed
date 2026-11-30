@@ -16,8 +16,41 @@ const ProfileMigrations = (() => {
     }
     return licenses;
   }
+  const retiredUnit = id => id === "HFA_78_3";
+  function retireStock(value) {
+    if (!value || typeof value !== "object") return value;
+    const items = ["units", "ships", "deliveries"].flatMap(k => Array.isArray(value.storage?.[k]) ? value.storage[k] : []);
+    const retiredKey = key => retiredUnit(key.split("__")[0]);
+    if (!items.some(item => retiredUnit(item.unitId)) &&
+        !["inventory", "licenses", "kits"].some(k => Object.keys(value[k] || {}).some(retiredKey))) return value;
+    const next = structuredClone(value);
+    // Inventory totals include fitted parts. Preserve them when their chassis is retired.
+    if (next.pluginInventory === undefined) {
+      next.pluginInventory = {};
+      for (const item of items) for (const id of item.plugins || [])
+        if (id) next.pluginInventory[id] = (next.pluginInventory[id] || 0) + 1;
+    }
+    for (const kind of ["units", "ships", "deliveries"])
+      if (Array.isArray(next.storage?.[kind])) next.storage[kind] = next.storage[kind].filter(item => !retiredUnit(item.unitId));
+    for (const key of ["inventory", "licenses", "kits"])
+      if (next[key]) for (const id of Object.keys(next[key])) if (retiredKey(id)) delete next[key][id];
+    return next;
+  }
+  function formationUnits(entries) {
+    if (!Array.isArray(entries) || !entries.some(e => retiredUnit(e?.unitId))) return entries;
+    const indices = new Map(), kept = [];
+    entries.forEach((entry,index) => { if (!retiredUnit(entry?.unitId)) { indices.set(index,kept.length); kept.push(entry); } });
+    return kept.map(entry => {
+      if (!entry.preload) return entry;
+      const copy = {...entry}, index = indices.get(entry.preload.carrierIndex);
+      if (index === undefined) delete copy.preload;
+      else copy.preload = {...entry.preload,carrierIndex:index};
+      return copy;
+    });
+  }
   function economy(value) {
     if (!value || typeof value !== "object") return value;
+    value = retireStock(value);
     if (value.schemaVersion >= 3) return value;
     const { inventory, kits, ...current } = value;
     if (current.licenses === undefined && inventory !== undefined)
@@ -51,6 +84,6 @@ const ProfileMigrations = (() => {
     }
     return game;
   }
-  return { economy, activityStore, battleGame };
+  return { economy, retireStock, formationUnits, activityStore, battleGame };
 })();
 if (typeof module !== "undefined") module.exports = ProfileMigrations;
