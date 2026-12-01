@@ -93,14 +93,28 @@ test('active contact loans migrate to level six, can fit parts and choose perman
  assert(!deliver.snapshot().storage.units.some(i=>i.id===loan.id));
 });
 
-test('slot progression opens two initial slots and both final slots at level six',()=>{
- assert.deepEqual([1,2,3,4,5,6].map(n=>U.slotCount(level(n))),[2,3,4,5,6,8]);
+test('slot progression caps at six and legacy final slots return to inventory',()=>{
+ assert.deepEqual([1,2,3,4,5,6].map(n=>U.slotCount(level(n))),[2,3,4,5,6,6]);
  for(const index of [6,7]){
   const slots=Array(8).fill(null);slots[index]='frame';
   assert.throws(()=>P.normalize(slots,base,level(5)));
-  assert.equal(P.normalize(slots,base,level(6))[index],'frame');
+  assert.throws(()=>P.normalize(slots,base,level(6)));
+  assert.equal(U.slotLevel(index),null);
  }
  const {E}=economy();E.creditActivity({id:'eight-slots',matchId:'eight-slots',money:0,supplies:0,unitRewards:[{unitId:'RGM_79',count:1,unitGrowth:level(6)}],pluginInventory:{frame:1}});E.receiveDeliveries();
- const id=E.snapshot().storage.units[0].id;assert(E.setStoredPlugin(id,7,'frame'));
- assert.equal(economy(E.snapshot()).E.snapshot().storage.units[0].plugins[7],'frame');
+ const id=E.snapshot().storage.units[0].id;
+ assert.throws(()=>E.setStoredPlugin(id,6,'frame'));
+ assert.throws(()=>E.setStoredPlugin(id,7,'frame'));
+ const save=E.snapshot();save.storage.units[0].plugins[7]='frame';
+ const loaded=economy(save).E;
+ assert.equal(loaded.snapshot().storage.units[0].plugins[7],null);
+ assert.equal(loaded.pluginQuantity('frame'),1);
+ assert.equal(economy(loaded.snapshot()).E.pluginQuantity('frame'),1);
+ for(const index of [6,7]) {
+  const legacy={...save.storage.units[0],plugins:Array(8).fill(null)};
+  legacy.plugins[0]='frame';legacy.plugins[index]='generator';
+  const migrated=W.condition(legacy,base);
+  assert.equal(migrated.plugins[0],'frame');
+  assert.equal(migrated.plugins[index],null);
+ }
 });

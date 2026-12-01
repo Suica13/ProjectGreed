@@ -5,7 +5,7 @@ const { randomUUID } = require("node:crypto"),
 const { createServer } = require("../server");
 const version = require("../project.json").version;
 const G = require("../shared/rules");
-for (const presetId of [null,"0079T1-cost-1500","0079T2-cost-10000","0087T1-cost-1500","0087T2-cost-20000"]) test("network PMC players receive one authoritative battlefield result / "+(presetId || "custom"), async (t) => {
+for (const presetId of [null,"0079T1-cost-1500","0079T2-cost-7500"]) test("network PMC players receive one authoritative battlefield result / "+(presetId || "custom"), async (t) => {
   const app = createServer({ port: 0, host: "127.0.0.1", aiDelayMs: 999999 });
   const address = await app.listen(),
     sockets = [];
@@ -119,43 +119,42 @@ for (const presetId of [null,"0079T1-cost-1500","0079T2-cost-10000","0087T1-cost
   const room = app.rooms.get("BFNETWORK");
   assert.equal(room.seats[0].bot, true);
   assert.equal(room.seats[1].bot, true);
-  assert.deepEqual(room.stockReservations, {});
+  assert.equal(Object.keys(room.stockReservations).length, 2);
   for (const unit of room.game.units.filter(unit => unit.ownerSeat >= 2)) unit.hp = 0;
+  const escapeSurvives = presetId === "0079T2-cost-7500";
+  if (escapeSurvives) {
+    const original = room.game.units.find(u => u.ownerSeat === 2);
+    room.game.units.push({...structuredClone(original), id: original.id + "-escape", hp: 100});
+  }
+  const expectedLossCount = escapeSurvives ? 1 : 2;
+
   G.battlefieldMode.sync(G, room.game);
-  const reserves = room.game.battlefield.reserves;
-  const own = reserves.find(item => item.ownerSeat === 2), enemy = reserves.find(item => item.ownerSeat === 3);
-  const hostView = (await host.act("sync")).game.battlefield.reserves;
-  const guestView = (await guest.act("sync")).game.battlefield.reserves;
-  assert.deepEqual(hostView.map(item => item.id), [own.id]);
-  assert.deepEqual(guestView.map(item => item.id), [enemy.id]);
-  assert.equal(hostView[0].template, undefined);
-  room.game.round = own.readyRound;
-  const site = G.battlefieldMode.deploymentSites(G, room.game, 0)[0];
-  assert.equal((await host.act("battlefield_deploy", { reserveId: enemy.id, siteId: site.id })).type, "error");
-  const queued = await host.act("battlefield_deploy", { reserveId: own.id, siteId: site.id });
-  assert.equal(queued.type, "state");
-  assert.equal(queued.game.battlefield.reserves[0].request.arrivalRound, room.game.round + 1);
-  room.game.round++; G.battlefieldMode.advance(G, room.game);
-  const arrival = (await host.act("sync")).game.units.find(unit => unit.id.startsWith("pmc-airdrop-"));
-  assert(arrival?.hp > 0 && arrival.ownerSeat === 2);
-  room.game.units.find((unit) => unit.team === 1 && unit.facility?.type === "base").hp = 0;
-  const result = await host.act("wait", {
-    unitId: arrival.id,
-    single: true,
-  });
+  assert.deepEqual((await host.act("sync")).game.battlefield.reserves, []);
+  assert.equal(room.economyAwards.filter(a => a.kind === "loss").length, 0);
+  assert.equal((await host.act("battlefield_deploy", { reserveId: "legacy", siteId: "base:base-A" })).type, "error");
+  room.game.round += 20; G.battlefieldMode.advance(G, room.game);
+  assert.equal(room.game.units.some(u => u.id.startsWith("pmc-airdrop-")), false);
+  const bases = room.game.units.filter(unit => unit.team === 1 && unit.facility?.type === "base");
+  for (const base of bases.slice(0,2)) base.hp = 0;
+  assert.equal((await host.act("sync")).game.winner, null);
+  bases[2].hp = 0;
+  const result = await host.act("end_turn");
   assert.equal(result.phase, "finished");
   assert.equal(result.game.winner, 0);
-  assert.deepEqual(result.game.battlefield.strength, [
-    G.battlefieldMode.eraStrength[room.settings.battlefieldTeams[0].era] - G.models.Medea__standard.cost, 0]);
+  assert.equal(room.economyAwards.filter(a => a.kind === "loss").length, expectedLossCount);
+  assert.equal(result.economyAwards.find(a => a.kind === "result").losses.Medea || 0, escapeSurvives ? 0 : 1);
+  assert.equal(room.seats[2].inventory.Medea, escapeSurvives ? 5 : 4);
   assert.equal(result.game.seed, undefined);
   assert.equal(result.game.partSeed, undefined);
   assert.equal(room.economyAwards.filter(award => award.kind === "result").length, 2);
   for (const award of room.economyAwards.filter(award=>award.kind === "result")) {
     const player=room.members.get(award.memberId);
     const expected=G.battlefieldMode.baseReward(room.settings,G.seatTeam(player.seat));
-    assert.equal(award.money,expected.money);assert.equal(award.supplies,expected.supplies);
+    const E=require("../shared/battle-economy.js"), bonus=E.settlementMultipliers(app.activities.rewardMultipliers());
+    assert.equal(award.money,E.roundReward(expected.money*bonus.money));assert.equal(award.supplies,E.roundReward(expected.supplies*bonus.supplies));
   }
   assert.deepEqual(room.techAwards, []);
   const again = await host.act("sync");
   assert.deepEqual(again.game.battlefield.strength, result.game.battlefield.strength);
+  assert.equal(room.economyAwards.filter(a => a.kind === "loss").length, expectedLossCount);
 });

@@ -6,10 +6,10 @@ for(const width of [1440,390])test(`physical unit progression UI ${width}`,async
  await page.reload();await page.waitForFunction(()=>assetsReady);
  const id=await page.evaluate(()=>{I18n.setLanguage('zh');Economy.creditActivity({id:'growth-ui',matchId:'growth-ui',money:0,supplies:0,inventory:{RGM_79:1}});Economy.receiveDeliveries();const item=Economy.snapshot().storage.units[0];WarehouseUI.openItem(item.id);return item.id;});
  await expect(page.locator('.warehouse-detail-status .unit-experience')).toContainText('Lv1 0/');
- await expect(page.locator('.warehouse-plugin-slot')).toHaveCount(8);
+ await expect(page.locator('.warehouse-plugin-slot')).toHaveCount(6);
  await expect(page.locator('.warehouse-plugin-capacity .plugin-category-badge')).toHaveCount(5);
  expect(await page.locator('.warehouse-plugin-capacity .plugin-category-badge').evaluateAll(nodes=>nodes.every(n=>n.dataset.remaining===n.dataset.limit))).toBe(true);
- await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(6);
+ await expect(page.locator('.warehouse-plugin-slot:disabled')).toHaveCount(4);
  expect(await page.locator('.warehouse-detail-status .warehouse-resource').evaluateAll(b=>b.slice(0,3).map(x=>x.className))).toEqual(['warehouse-resource hp','warehouse-resource en','warehouse-resource unit-experience']);
  await page.evaluate(id=>{const item=Economy.snapshot().storage.units.find(i=>i.id===id),model=UnitModels[item.unitId+'__'+item.kitId];Economy.creditAward({id:'growth-xp',matchId:'growth',money:0,supplies:0,unitExperience:[{stockId:id,points:model.cost*107}]});WarehouseUI.openItem(id);},id);
  await expect(page.locator('.warehouse-detail-preview .unit-level-badge')).toHaveText('★');

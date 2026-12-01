@@ -88,9 +88,8 @@ for (const width of [1440, 390])
     await expect(dialog.locator("p")).toHaveText("放出MS部队，作战开始");
     await dialog.getByRole("button", { name: "继续", exact: true }).click();
     await expect(dialog).toBeHidden();
-    await expect(briefing).toBeVisible();
+    await expect(briefing).toBeHidden();
     await expect(briefing.locator('[data-tactical="defend"]')).not.toHaveCount(0);
-    await briefing.locator("footer button.primary").click();
     await page.evaluate(() => {
       const r = [...missionEngine.rooms.values()][0];
       r.game.units
@@ -111,7 +110,7 @@ for (const width of [1440, 390])
     }
     await expect(dialog).toBeHidden();
     await expect(briefing).toBeVisible();
-    await expect.poll(()=>page.evaluate(()=>briefingSonars)).toBe(3);
+    await expect.poll(()=>page.evaluate(()=>briefingSonars)).toBe(2);
     await briefing.locator("footer button.primary").click();
     await page.evaluate(()=> {
       const s=structuredClone(Net.snapshot);
@@ -126,7 +125,7 @@ for (const width of [1440, 390])
       BriefingUI.receive(s);
     });
     await expect(briefing).toBeVisible();
-    await expect.poll(()=>page.evaluate(()=>briefingSonars)).toBe(4);
+    await expect.poll(()=>page.evaluate(()=>briefingSonars)).toBe(3);
     await briefing.locator("footer button.primary").click();
     await expect.poll(() => page.evaluate(() => Net.canAct())).toBe(true);
     expect(errors).toEqual([]);

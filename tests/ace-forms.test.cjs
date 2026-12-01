@@ -118,3 +118,21 @@ test("random and AI formations never deploy an unassigned ACE-only hull", () => 
     for (const e of formation) assert(!G.formationModel(e).requiredPilotId, e.unitId);
   }
 });
+
+test("0079 Blue Destiny 3 and EXAM inherit BD2 technology caps without bypassing pilot or era limits",()=>{
+ const pilot=P.createAce('Pilot_EFSF_0079_N_ACE_YUU');
+ const e={...entry('RX_79_BD_2'),customPilot:pilot};
+ const caps=Object.fromEntries(G.factions.map(f=>[f,99999]));
+ const restrictions={allowedEras:['UC_0079_T1'],technologyCaps:caps};
+ assert.equal(G.formationModel(e).prefabId,'RX_79_BD_3');
+ assert.equal(G.planFormation([e],Infinity,restrictions).disabled.length,0);
+ const owned={...restrictions,characterFaction:'PMC',ownedLicenses:{RX_79_BD_2:true},ownedStock:{inventory:{RX_79_BD_2:1}}};
+ assert.equal(G.planFormation([e],Infinity,owned).disabled.length,0);
+ assert.equal(G.planFormation([e],Infinity,{...owned,ownedLicenses:{},ownedStock:{inventory:{}}}).reasons[0],'not_developed');
+ assert.equal(G.planFormation([e],Infinity,{...owned,ownedLicenses:{},ownedStock:{inventory:{}},licenses:{RX_79_BD_3:true}}).reasons[0],'not_developed');
+ assert.equal(G.restrictionReason(G.models.RX_79_BD_3_EXAM__standard,restrictions),null);
+ assert.equal(G.planFormation([e],Infinity,{...restrictions,technologyCaps:{}}).reasons[0],'technology_limit');
+ assert.equal(G.planFormation([entry('RX_79_BD_3')],Infinity,restrictions).reasons[0],'pilot_required');
+ assert.equal(G.restrictionReason(G.models.RX_79_BD_3__standard,{allowedEras:['CE_0071_T1']}),'not_allowed');
+ assert.equal(G.aiTechnologyAllows(G.models.RX_79_BD_3__standard),false);
+});

@@ -186,39 +186,61 @@ const UnitIdentity = (() => {
     if (image.complete && image.naturalWidth) ctx.drawImage(image, x, y, size, size);
     ctx.restore();
   }
+  // Geometry depends on gameplay coordinates/radius, never camera position or zoom.
+  const auraEdges = new WeakMap();
+  function cachedAuraEdges(unit, kind, radius, active) {
+    const size = Rules.dimensions(unit);
+    const key = [unit.x, unit.y, size.width, size.height, radius, active,
+      Rules.mapWidth(game), Rules.mapHeight(game)].join(":");
+    let cache = auraEdges.get(unit);
+    if (!cache) auraEdges.set(unit, cache = {});
+    if (cache[kind]?.key === key) return cache[kind].edges;
+    const area = kind === "command" ? Rules.commandCells(game, unit) : Rules.supplyCells(game, unit);
+    const occupied = new Set(area.map(c => Rules.key(c.x, c.y))), edges = [];
+    for (const c of area)
+      for (const [dx, dy, ax, ay, bx, by] of [
+        [0, -1, 0, 0, 1, 0], [1, 0, 1, 0, 1, 1],
+        [0, 1, 1, 1, 0, 1], [-1, 0, 0, 1, 0, 0],
+      ])
+        if (!occupied.has(Rules.key(c.x + dx, c.y + dy)))
+          edges.push([c.x + ax, c.y + ay, c.x + bx, c.y + by]);
+    cache[kind] = { key, edges };
+    return edges;
+  }
   function drawCommandAura(ctx, unit, position, tile, selectedUnit) {
     if (!selectedUnit) return;
-    const self = selectedUnit.id === unit.id, ally = selectedUnit.team === unit.team,
-      aura = Rules.commandAura(unit);
-    if (MapCamera.rangeVisible("command") && aura.active && (self || (ally && Rules.dist(unit, selectedUnit) <= aura.radius))) {
-      drawAuraArea(ctx, unit, position, tile, Rules.commandCells(game, unit), "#f3ce68", [8, 5]);
+    const self = selectedUnit.id === unit.id, ally = selectedUnit.team === unit.team;
+    if (!self && !ally) return;
+    if (MapCamera.rangeVisible("command")) {
+      const aura = Rules.commandAura(unit);
+      if (aura.active && (self || Rules.dist(unit, selectedUnit) <= aura.radius))
+        drawAuraArea(ctx, unit, position, tile, cachedAuraEdges(unit, "command", aura.radius, Rules.onMap(unit)), "#f3ce68", [8, 5]);
     }
-    if (MapCamera.rangeVisible("supply") && Rules.modelOf(unit).supplyAura && (self || (ally && Rules.inSupplyRange(unit, selectedUnit))))
-      drawAuraArea(ctx, unit, position, tile, Rules.supplyCells(game, unit), "#51e5d3", [2, 4]);
+    if (MapCamera.rangeVisible("supply")) {
+      const aura = Rules.modelOf(unit).supplyAura;
+      if (aura && (self || Rules.inSupplyRange(unit, selectedUnit)))
+        drawAuraArea(ctx, unit, position, tile, cachedAuraEdges(unit, "supply", aura.range, true), "#51e5d3", [2, 4]);
+    }
   }
-  function drawAuraArea(ctx, unit, position, tile, area, stroke, dash) {
+  function drawAuraArea(ctx, unit, position, tile, edges, stroke, dash) {
     const center = Rules.center(unit);
-    const occupied = new Set(area.map((c) => Rules.key(c.x, c.y)));
     ctx.save();
     ctx.strokeStyle = stroke;
     ctx.lineWidth = 2;
-    ctx.setLineDash(dash);
-    ctx.beginPath();
-    for (const c of area) {
-      const x = position.x + (c.x - center.x - 0.5) * tile;
-      const y = position.y + (c.y - center.y - 0.5) * tile;
-      for (const [dx, dy, ax, ay, bx, by] of [
-        [0, -1, 0, 0, 1, 0],
-        [1, 0, 1, 0, 1, 1],
-        [0, 1, 1, 1, 0, 1],
-        [-1, 0, 0, 1, 0, 0],
-      ])
-        if (!occupied.has(Rules.key(c.x + dx, c.y + dy))) {
-          ctx.moveTo(x + ax * tile, y + ay * tile);
-          ctx.lineTo(x + bx * tile, y + by * tile);
-        }
+    ctx.setLineDash([]);
+    // Individual solid dashes use GPU quads; one dashed polygon would rasterize
+    // its entire bounding rectangle and upload it again whenever the camera pans.
+    for (const [ax, ay, bx, by] of edges) {
+      const x = position.x + (ax - center.x - 0.5) * tile;
+      const y = position.y + (ay - center.y - 0.5) * tile;
+      for (let offset = 0; offset < tile; offset += dash[0] + dash[1]) {
+        const end = Math.min(tile, offset + dash[0]);
+        ctx.beginPath();
+        ctx.moveTo(x + (bx - ax) * offset, y + (by - ay) * offset);
+        ctx.lineTo(x + (bx - ax) * end, y + (by - ay) * end);
+        ctx.stroke();
+      }
     }
-    ctx.stroke();
     ctx.restore();
   }
   function drawRing(ctx, unit, position, tile) {

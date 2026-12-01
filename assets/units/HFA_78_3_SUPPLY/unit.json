@@ -549,8 +549,8 @@
     "speed": 100,
     "partStructuralStrength": 100,
     "footprint": {
-      "width": 2,
-      "height": 2
+      "width": 1,
+      "height": 1
     }
   },
   "attackBonuses": {

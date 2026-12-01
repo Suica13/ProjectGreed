@@ -1234,7 +1234,7 @@ const SpriteRenderer = (() => {
     if (!prefabModels.has(model.prefabId)) prefabModels.set(model.prefabId, []);
     prefabModels.get(model.prefabId).push(id);
   }
-  function battleKeys(snapshot) {
+  function battleKeys(snapshot, { mapOnly = false } = {}) {
     const ids = new Set(),
       visited = new Set();
     function visit(value) {
@@ -1250,6 +1250,13 @@ const SpriteRenderer = (() => {
       snapshot.combatActors, snapshot.effectActors, snapshot.combats, snapshot.effectCombats,
       snapshot.battle, snapshot.playback?.skillEffect, snapshot.lastEvent, snapshot.effectEvent]) visit(value);
     if(snapshot.game?.campaignBattlefield)ids.add("Facility_HQ__standard");
+    if (mapOnly) {
+      // Passive map effects are cheap and can be visible before any combat.
+      const passive = [ART.presentation.lowHp?.effect, ART.presentation.deathElectricEffect,
+        "Burned_Hit_1", "ABC_1", "I_Field_2", "GN_Field"];
+      return [...new Set([...keysForModels([...ids]),
+        ...passive.map(id => ART.effects[id]?.asset).filter(Boolean)])];
+    }
     const cacheKey = [...ids].sort().join("|");
     if (battleAssetSets.has(cacheKey)) return battleAssetSets.get(cacheKey);
     const prefabs = new Set([...ids].map((id) => ART.models[id].prefabId));

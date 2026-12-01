@@ -986,13 +986,8 @@ function createRoomEngine({
           ? [0, 1].map((teamId) => ({
               team: teamId,
               units: room.game.battlefield
-                ? (room.game.battlefield.reserves || [])
-                    .filter((reserve) => reserve.team === teamId)
-                    .flatMap((reserve) =>
-                      battlefieldLosses(room, reserve.ownerSeat).lostUnits.filter((record) =>
-                        record.id.startsWith(reserve.id + ":loss:"),
-                      ),
-                    )
+                ? [...new Set(Object.values(room.battleRoster || {}).filter(record => record.team === teamId).map(record => record.seat))]
+                    .flatMap(seat => battlefieldLosses(room, seat).lostUnits)
                 : Object.entries(room.battleRoster || {})
                     .filter(
                       ([id, record]) =>
@@ -1340,7 +1335,7 @@ function createRoomEngine({
       G.battlefieldMode.captureNearby(G, room.game);
       awardBattlefieldCaptures(room);
       G.battlefieldMode.sync(G, room.game);
-      syncBattlefieldStock(room);
+      syncRegularStock(room);
       if (room.game.winner !== null && room.phase === "idle") room.phase = "finished";
     }
     if (!room.returnCountdown) {
@@ -2071,7 +2066,6 @@ function createRoomEngine({
           roomDevelopment().normalizeTechnologyPoints(player.technologyPoints),
         ]),
     );
-    if (room.settings.mode === "battlefield") return;
     for (const player of room.seats) {
       if (!player || player.bot || player.formationPreset) continue;
       const used = { inventory: {}, kits: {} };
@@ -2099,78 +2093,11 @@ function createRoomEngine({
       });
     }
   }
-  function syncBattlefieldStock(room) {
-    const reserves = room.game.battlefield?.reserves;
-    if (!reserves) return;
-    const usedIds = new Map();
-    for (const actor of room.game.units) {
-      const seat = G.ownerOf(actor);
-      if (!usedIds.has(seat)) usedIds.set(seat, new Set());
-      if (actor.stockId) usedIds.get(seat).add(actor.stockId);
-    }
-    for (const actor of room.game.units.filter((actor) => actor.hp > 0 && !actor.stockId)) {
-      const player = room.seats[G.ownerOf(actor)];
-      if (!player || player.bot || !player.storedUnits) continue;
-      const unitId = actor.deploymentUnitId || G.models[actor.model].prefabId,
-        available = player.storedUnits.filter((item) => !item.destroyed && item.unitId === unitId && !usedIds.get(player.seat).has(item.id)),
-        item = available.find((item) => item.kitId === G.models[actor.model].kitId) || available[0];
-      if (item) { restoreStockActor(actor, item); usedIds.get(player.seat).add(item.id); }
-    }
-    for (const reserve of reserves) {
-      const player = room.seats[reserve.ownerSeat];
-      if (!player || player.bot) {
-        reserve.stockAvailable = true;
-        continue;
-      }
-      const settled = reserve.stockLossesSettled || 0;
-      const losses = (reserve.losses || 0) - settled;
-      if (losses <= 0 || !room.economySettled) continue;
-      const lost = { inventory: { [reserve.unitId]: losses }, kits: {} };
-      for (const [kind, values] of Object.entries(lost))
-        for (const [id, count] of Object.entries(values)) {
-          player[kind] ||= {};
-          player[kind][id] = Math.max(0, (player[kind][id] || 0) - count);
-        }
-      reserve.stockLossesSettled = reserve.losses;
-      room.economyAwards.push({
-        id: randomId(),
-        matchId: room.matchId,
-        memberId: player.id,
-        kind: "loss",
-        money: 0,
-        supplies: 0,
-        stockLost: lost,
-        stockLostItems: room.game.units.filter((actor) => actor.hp <= 0 && actor.stockId &&
-          G.ownerOf(actor) === reserve.ownerSeat && actor.formationIndex === reserve.formationIndex)
-          .map((actor) => ({ stockId: actor.stockId, unitId: reserve.unitId, kitId: reserve.kitId })),
-      });
-    }
-    const occupied = new Map();
-    const pendingLosses = new Map();
-    for (const reserve of reserves) {
-      const key = reserve.ownerSeat + ":" + reserve.unitId;
-      pendingLosses.set(key, (pendingLosses.get(key) || 0) + Math.max(0, (reserve.losses || 0) - (reserve.stockLossesSettled || 0)));
-    }
-    for (const reserve of reserves) {
-      if (reserve.readyRound !== null && !reserve.request) continue;
-      if (!occupied.has(reserve.ownerSeat)) occupied.set(reserve.ownerSeat, { chassis: new Map() });
-      const counts = occupied.get(reserve.ownerSeat);
-      counts.chassis.set(reserve.unitId, (counts.chassis.get(reserve.unitId) || 0) + 1);
-    }
-    for (const reserve of reserves) {
-      const player = room.seats[reserve.ownerSeat];
-      if (!player || player.bot) continue;
-      const counts = occupied.get(reserve.ownerSeat);
-      const chassis = counts?.chassis.get(reserve.unitId) || 0;
-      reserve.stockRemaining = Math.max(0, (player.inventory?.[reserve.unitId] || 0) - (pendingLosses.get(reserve.ownerSeat + ":" + reserve.unitId) || 0));
-      reserve.stockAvailable = reserve.stockRemaining > chassis;
-    }
-  }
   function syncRegularStock(room) {
     if (
       !room.started ||
       !room.economySettled ||
-      !["regular", "mission", "sweep"].includes(room.settings.mode) ||
+      !["regular", "mission", "sweep", "battlefield"].includes(room.settings.mode) ||
       room.campaign ||
       room.startedFromSave ||
       room.replay
@@ -2214,16 +2141,12 @@ function createRoomEngine({
   function battlefieldLosses(room, seat) {
     const lostUnits = [],
       losses = {};
-    for (const reserve of room.game.battlefield?.reserves || []) {
-      if (reserve.ownerSeat !== seat) continue;
-      const count = reserve.losses || 0;
-      losses[reserve.unitId] = (losses[reserve.unitId] || 0) + count;
-      for (let i = 0; i < count; i++)
-        lostUnits.push({
-          id: reserve.id + ":loss:" + i,
-          unitId: reserve.unitId,
-          model: reserve.unitId + "__" + reserve.kitId,
-        });
+    for (const [id, record] of Object.entries(room.battleRoster || {})) {
+      if (record.seat !== seat || room.game.units.some(actor => actor.hp > 0 &&
+        (record.formationIndex === undefined ? actor.id === id :
+          G.ownerOf(actor) === seat && actor.formationIndex === record.formationIndex))) continue;
+      losses[record.unitId] = (losses[record.unitId] || 0) + 1;
+      lostUnits.push({ id, unitId: record.unitId, model: record.stockModel });
     }
     return { lostUnits, losses };
   }
@@ -2290,7 +2213,7 @@ function createRoomEngine({
     settleContractPilotExperience(room);
     const bonus = roomBattleEconomy().settlementMultipliers(getRewardMultipliers());
     if (room.settings.mode === "battlefield") {
-      syncBattlefieldStock(room);
+      syncRegularStock(room);
       for (const player of room.seats) {
         if (!player || player.bot) continue;
         const entryReward = G.battlefieldMode.baseReward(room.settings, G.seatTeam(player.seat));
@@ -2483,18 +2406,6 @@ function createRoomEngine({
       if (member && !member.bot) {
         const losses = (room.hiredCasualties ||= {});
         losses[room.matchId + ":" + actor.id] ||= { memberId: member.id, grade: actor.pilot.grade };
-        const available = remainingCrew(room, member);
-        const reserves = (room.game.battlefield?.reserves || []).filter(r => r.ownerSeat === member.seat)
-          .sort((a, b) => Number(a.readyRound !== null || a.formationIndex === actor.formationIndex) -
-            Number(b.readyRound !== null || b.formationIndex === actor.formationIndex));
-        for (const reserve of reserves) {
-          const pilot = reserve.template.pilot;
-          if (!pilot?.hired) continue;
-          if (available[pilot.grade] > 0) available[pilot.grade]--;
-          else if (reserve.readyRound !== null || reserve.formationIndex === actor.formationIndex)
-            reserve.template.pilot = G.pilots.roll(null, G.pilots.hash(actor.id), member.seat, 0,
-              G.models[reserve.unitId + "__" + reserve.kitId]);
-        }
       }
     }
     if (room.replay || !actor?.pilot?.custom) return;
@@ -2525,10 +2436,6 @@ function createRoomEngine({
       shipKill,
       requiresRecruitment,
     });
-    // Respawning a mercenary roster slot must retain the pilot's current XP.
-    for (const reserve of room.game.battlefield?.reserves || [])
-      if (reserve.ownerSeat === G.ownerOf(actor) && reserve.template.pilot?.id === actor.pilot.id)
-        reserve.template.pilot = structuredClone(actor.pilot);
     if (owner && !owner.bot)
       (room.pilotAwards ||= []).push({
         id: randomId(),
@@ -3349,29 +3256,6 @@ function createRoomEngine({
       };
     }
     if (room.phase !== "idle") return null;
-    if (room.game.battlefield) {
-      for (const reserve of room.game.battlefield.reserves || []) {
-        const player = room.seats[reserve.ownerSeat];
-        if (
-          !aiControlled(room, player) ||
-          !allowed(player) ||
-          room.turnDone[player.seat] ||
-          G.seatTeam(player.seat) !== room.game.team ||
-          reserve.readyRound === null ||
-          reserve.readyRound > room.game.round ||
-          reserve.request ||
-          reserve.stockAvailable === false
-        )
-          continue;
-        const sites = G.battlefieldMode.aiDeploymentSites(G, room.game, room.game.team);
-        if (sites.length)
-          return {
-            player,
-            action: "battlefield_deploy",
-            fields: { reserveId: reserve.id, siteId: sites[0].id },
-          };
-      }
-    }
     const pendingMover = room.game.units.find(
       (u) =>
         u.hp > 0 && !u.contractExtracted && G.isUnitTurn(room.game, u) &&

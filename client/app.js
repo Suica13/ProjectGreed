@@ -1970,11 +1970,10 @@ function drawMapFrame(now) {
         ctx.strokeStyle = "#ff8790";
         ctx.lineWidth = 1.5;
         const inset = Math.min(3, tile * .15), length = Math.max(1, tile * .22);
-        ctx.beginPath();
         for (const [cx, cy, dx, dy] of [[px+inset,py+inset,1,1],[px+tile-inset,py+tile-inset,-1,-1]]) {
-          ctx.moveTo(cx, cy + dy * length);ctx.lineTo(cx, cy);ctx.lineTo(cx + dx * length, cy);
+          ctx.beginPath();ctx.moveTo(cx, cy + dy * length);ctx.lineTo(cx, cy);ctx.stroke();
+          ctx.beginPath();ctx.moveTo(cx, cy);ctx.lineTo(cx + dx * length, cy);ctx.stroke();
         }
-        ctx.stroke();
       }
       if (!immersive && chosen && mode === "attack-weapons") {
         const aiming = AttackControls.targetFor(chosen);
@@ -2172,8 +2171,8 @@ function drawMapFrame(now) {
     }
     pos.y -= (window.BattlefieldUI?.dropHeight(u, now) || 0) * tile;
     EnvironmentVisuals.observe(u, groundCell, now);
-    const visualScale = (tile/Rules.mapCellPixels) * ART.presentation.unitMapScale *
-      (battleSettings.mapScale/(ART.presentation.mapCellScale || 1)) * frameModelOf(u).presentation.mapScale * formationOffset.scale;
+    const visualScale = BattlefieldUI.facilityMapScale(u.model, tile, (tile/Rules.mapCellPixels) * ART.presentation.unitMapScale *
+      (battleSettings.mapScale/(ART.presentation.mapCellScale || 1)) * frameModelOf(u).presentation.mapScale * formationOffset.scale);
     const radius = unitThumbnails
       ? tile * Math.max(unitSize.width, unitSize.height) / 2 + 32
       : SpriteRenderer.radius(u.model)*visualScale + tile;

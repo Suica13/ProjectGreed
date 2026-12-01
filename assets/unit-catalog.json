@@ -652,15 +652,7 @@
     "maps/encounter/a_baoa_qu_space_3v3.json",
     "maps/encounter/colony_interior_3v3.json",
     "maps/encounter/mass_driver_facility_3v3.json",
-    "maps/battlefield/frontline.json",
-    "maps/battlefield/twin_ridges.json",
-    "maps/battlefield/ruined_basin.json",
     "maps/contracts/battlefield_sweep.json",
-    "maps/battlefield/battlefield_asteroid_corridor.json",
-    "maps/battlefield/battlefield_ship_graveyard.json",
-    "maps/battlefield/battlefield_lunar_orbit.json",
-    "maps/battlefield/battlefield_mangrove_delta.json",
-    "maps/battlefield/battlefield_frozen_basin.json",
     "maps/encounter/jungle_delta_3v3.json",
     "maps/encounter/glacier_gates_3v3.json",
     "maps/encounter/desert_relay_3v3.json",
@@ -681,7 +673,8 @@
     "maps/missions/zeon_14.json",
     "maps/missions/zeon_18.json",
     "maps/missions/zeon_22.json",
-    "maps/missions/zeon_25.json"
+    "maps/missions/zeon_25.json",
+    "maps/battlefield/newcity.json"
   ],
   "defaultMap": "frontier_1v1"
 }

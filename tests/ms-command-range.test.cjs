@@ -30,8 +30,21 @@ test("MS command range draws for its selection or an affected ally and leaves su
   const draw=selected=>{fills=0;context.identity.drawCommandAura(ctx,a,{x:0,y:0},32,selected);return fills;};
   assert.equal(draw(a),0);
   a.pilot.stats.leadership=101;
-  assert.equal(draw(a),1);
-  assert.equal(draw(b),1);
+  assert(draw(a)>0);
+  assert(draw(b)>0);
   assert.equal(draw(enemy),0);assert.equal(draw(null),0);
   b.x=20;assert.equal(draw(b),0);
+});
+
+test("aura geometry is cached across camera movement and invalidates when range or position changes",()=>{
+ const {game,a}=fixture();a.pilot.stats.leadership=101;
+ let calls=0;const rules={...G,commandCells(...args){calls++;return G.commandCells(...args);}};
+ const context=vm.createContext({Rules:rules,game,MapCamera:{rangeVisible:k=>k==='command'}});
+ vm.runInContext(fs.readFileSync('client/unit-identity.js','utf8')+';globalThis.identity=UnitIdentity;',context);
+ let segments=0;const ctx={save(){},restore(){},beginPath(){segments=0;},moveTo(){},lineTo(){segments++;},setLineDash(d){assert.equal(d.length,0);},stroke(){assert.equal(segments,1);}};
+ const draw=(tile=32)=>context.identity.drawCommandAura(ctx,a,{x:tile*2,y:tile},tile,a);
+ draw();draw(64);draw(16);assert.equal(calls,1);
+ a.x++;draw();assert.equal(calls,2);
+ a.embarked={carrierId:'carrier'};draw();assert.equal(calls,3);
+ delete a.embarked;draw();assert.equal(calls,4);
 });

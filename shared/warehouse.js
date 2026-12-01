@@ -47,6 +47,7 @@ const Warehouse = (() => {
     if (armorOrigin !== null && (typeof armorOrigin !== "string" || !/^[A-Za-z0-9_]+$/.test(armorOrigin) || armorOrigin.length > 100)) throw Error("Invalid armor origin");
     const unitGrowth=growth.normalize(value.unitGrowth),oldModel=plugins.apply(model,value.plugins);
     let installed=plugins.normalize(value.plugins,model);
+    installed=installed.map((id,index)=>index<6?id:null);
     if(value.unitGrowth===undefined)installed=installed.map((id,index)=>index<growth.slotCount(unitGrowth)?id:null);
     installed=plugins.normalize(installed,model,unitGrowth);
     model=plugins.apply(model,installed,unitGrowth);

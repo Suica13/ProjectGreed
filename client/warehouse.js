@@ -396,7 +396,7 @@ window.WarehouseUI = (() => {
     }
     slotHeading.append(element("h3","","零件槽位"),capacity);slots.append(slotHeading);
     const grid=element("div","warehouse-plugin-slots");
-    UnitPlugins.normalize(item.plugins,model).forEach((id,index)=>{
+    UnitPlugins.normalize(item.plugins,model).slice(0,6).forEach((id,index)=>{
       const button=element("button","warehouse-plugin-slot"),part=UnitPlugins.byId.get(id);
       button.type="button";button.dataset.pluginSlot=index;button.disabled=index>=UnitGrowth.slotCount(item.unitGrowth) || busy || !!item.rentalUses;
       if(item.rentalUses)button.title=I18n.text("租赁单位不能调整零件");

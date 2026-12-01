@@ -373,9 +373,13 @@ const BriefingUI = (() => {
     if (value.settings.mode === "mission" && mission) {
       const objectives = mission.objectives || MissionMode.objectives(value.game, Rules);
       const stamp = JSON.stringify({
-        fired: mission.fired, protect: mission.protect, choices: mission.choices,
+        // Script bookkeeping, reinforcement counts and progress are not new orders.
+        protect: [...(mission.protect || [])].sort(), extractionOpen: !!mission.extractionOpen,
         conditions: Object.fromEntries(["victory", "failure"].map(kind => [kind,
-          (objectives?.[kind] || []).map(({kind, total, unitId, label}) => ({kind, total, unitId, label}))])),
+          (objectives?.[kind] || []).map(({kind, total, unitId, label}) => ({
+            kind, unitId, label,
+            ...(["survive", "hold", "escort"].includes(kind) ? {total} : {}),
+          }))])),
       });
       const previous = missionUpdates.get(value.matchId);
       if (!previous) missionUpdates.set(value.matchId, {stamp, pending:false});

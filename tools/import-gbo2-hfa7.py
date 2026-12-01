@@ -118,7 +118,7 @@ def main():
    if bone in parts:layer['requiredParts']=[parts[bone]]
   p['unitTags']=['MA','LargeUnit']
   p['stats'].update(speed=100,partStructuralStrength=100)
-  p['stats']['footprint']={'width':2,'height':2}
+  p['stats']['footprint']={'width':1,'height':1}
   if id=='HFA_78_3_SUPPLY':
    import native_irradiation
    native_irradiation.MAIN=ROOT

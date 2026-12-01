@@ -2,7 +2,7 @@
 "use strict";
 const BattlefieldMode = (() => {
   const siteControl = typeof SiteControl !== "undefined" ? SiteControl : require("./site-control.js");
-  const defaultMapId = "battlefield_frontline";
+  const defaultMapId = "battlefield_newcity";
   const captureRadius = 2,
     baseRadius = captureRadius + 2,
     rebuildDelay = 10;
@@ -324,33 +324,14 @@ const BattlefieldMode = (() => {
       baseDamage: [0, 0],
       initialBaseHP: [0, 0],
       baseHP: {},
+      basesTotal: [0, 1].map(team => config.facilities.filter(f => f.team === team && f.type === "base").length),
+      basesAlive: [0, 1].map(team => config.facilities.filter(f => f.team === team && f.type === "base").length),
       defeated: {},
       completed: 0,
       wave: 0,
       reinforcementQueue: [],
       nextUnit: 1,
-      reserves: game.units
-        .filter((unit) => !unit.facility && G.ownerOf(unit) >= 2)
-        .map((unit) => {
-          const model = G.models[unit.deploymentModel] || G.modelOf(unit);
-          return {
-            id: String(unit.id),
-            ownerSeat: G.ownerOf(unit),
-            team: unit.team,
-            formationIndex: unit.formationIndex,
-            unitId: model.prefabId,
-            kitId: model.kitId,
-            template: {
-              pilot: structuredClone(unit.pilot),
-              performance: unit.performance,
-              environment: unit.environment,
-              angle: unit.angle,
-            },
-            readyRound: null,
-            request: null,
-            losses: 0,
-          };
-        }),
+      reserves: [],
       lastReinforcementRound: 0,
       reinforcementInterval: config.reinforcementInterval,
       maxAIUnits: config.maxAIUnits || 120,
@@ -377,18 +358,12 @@ const BattlefieldMode = (() => {
     const state = game.battlefield;
     if (!state) return;
     if (!state.wave && !game.deployment?.some((ready) => !ready)) reinforce(G, game);
-    const livingFormations = new Map();
     for (const unit of game.units) {
       if (unrepairable(game, unit)) {
         const before = state.baseHP[unit.id];
         unit.hp = Math.min(unit.hp, before);
         state.baseDamage[unit.team] += before - Math.max(0, unit.hp);
         state.baseHP[unit.id] = Math.max(0, unit.hp);
-      }
-      if (unit.hp > 0) {
-        const owner = G.ownerOf(unit);
-        if (!livingFormations.has(owner)) livingFormations.set(owner, new Set());
-        livingFormations.get(owner).add(unit.formationIndex);
       }
       if (unit.hp <= 0 && !state.defeated[unit.id]) {
         state.defeated[unit.id] = true;
@@ -403,17 +378,11 @@ const BattlefieldMode = (() => {
             G.modelOf(unit).cost + ((unit.pilot?.custom || unit.pilot?.hired) ? G.pilots.cost(unit.pilot) : 0);
       }
     }
-    for (const reserve of state.reserves || []) {
-      // Escape forms retain the formation index: repair only when all surviving
-      // components of this roster slot have been destroyed.
-      const alive = livingFormations.get(reserve.ownerSeat)?.has(reserve.formationIndex);
-      if (!alive && reserve.readyRound === null) {
-        const pricing = typeof Economy !== "undefined" ? Economy : require("./economy.js");
-        reserve.losses = (reserve.losses || 0) + 1;
-        reserve.repairTurns = pricing.productionTiming(reserve.unitId, reserve.kitId).turns;
-        reserve.readyRound = game.round + reserve.repairTurns;
-      }
-    }
+    const bases = game.units.filter(unit => unit.facility?.type === "base");
+    state.basesTotal ||= [0, 1].map(team => bases.filter(unit => unit.team === team).length);
+    state.basesAlive = [0, 1].map(team => bases.filter(unit => unit.team === team && unit.hp > 0).length);
+    // Discard legacy repair queues: destroyed player formations never respawn.
+    state.reserves = [];
     state.strength = state.maximum.map((maximum, team) =>
       Math.max(
         0,
@@ -424,23 +393,12 @@ const BattlefieldMode = (() => {
       ),
     );
     if (game.winner !== null) return;
-    const lost = [0, 1].map(
-      (team) =>
-        state.strength[team] <= 0 ||
-        !game.units.some(
-          (unit) => unit.team === team && unit.facility?.type === "base" && unit.hp > 0,
-        ),
-    );
+    const lost = state.basesAlive.map((count, team) => count === 0 || state.strength[team] <= 0);
     if (lost.some(Boolean)) {
       game.winner = lost[0] && lost[1] ? -1 : lost[0] ? 1 : 0;
       state.result = "base-or-strength";
     } else if (state.completed >= state.maxRounds) {
-      game.winner =
-        state.strength[0] === state.strength[1]
-          ? -1
-          : state.strength[0] > state.strength[1]
-            ? 0
-            : 1;
+      game.winner = state.strength[0] === state.strength[1] ? -1 : state.strength[0] > state.strength[1] ? 0 : 1;
       state.result = "time-limit";
     }
   }
@@ -734,75 +692,8 @@ const BattlefieldMode = (() => {
       Number(b.id.startsWith("point:"))-Number(a.id.startsWith("point:")) ||
       front(a)-front(b) || a.id.localeCompare(b.id));
   }
-  function requestDeployment(G, game, seat, reserveId, siteId) {
-    const state = game.battlefield;
-    if (!state || game.winner !== null) throw Error("当前不能申请部署");
-    const reserve = state.reserves?.find(
-      (item) => item.id === reserveId && item.ownerSeat === seat,
-    );
-    if (!reserve || reserve.readyRound === null) throw Error("只能申请部署自己已阵亡的单位");
-    if (reserve.stockAvailable === false) throw Error("库存已耗尽，无法重新部署");
-    if (reserve.request) throw Error("该单位已申请部署");
-    if (reserve.readyRound > game.round) throw Error("单位尚未维修完成");
-    if (!deploymentSites(G, game, G.seatTeam(seat)).some((site) => site.id === siteId))
-      throw Error("请选择己方据点或存活主基地");
-    reserve.request = { siteId, arrivalRound: game.round + 1 };
-    return { type: "battlefield_deploy_request", reserveId, siteId, arrivalRound: game.round + 1 };
-  }
-  function deployReserves(G, game) {
-    if (game.winner !== null) return;
-    const state = game.battlefield;
-    let placement = null;
-    for (const reserve of state.reserves || []) {
-      const request = reserve.request;
-      if (!request || request.arrivalRound > game.round) continue;
-      const site = deploymentSites(G, game, reserve.team).find(
-        (item) => item.id === request.siteId,
-      );
-      if (!site) {
-        reserve.request = null;
-        (game.turnEffects ||= []).push({
-          type: "battlefield_deploy_cancelled",
-          ownerSeat: reserve.ownerSeat,
-        });
-        continue;
-      }
-      const actor = G.makeUnit(
-        { unitId: reserve.unitId, kitId: reserve.kitId },
-        reserve.ownerSeat,
-        "pmc-airdrop-" + state.nextUnit,
-        { x: 0, y: 0 },
-        reserve.template.angle,
-        game.seed,
-        reserve.template.performance,
-        reserve.template.environment,
-      );
-      actor.pilot = structuredClone(reserve.template.pilot);
-      if (actor.pilot?.ace) actor.pilot.needsRecruitment = false;
-      const model = G.modelOf(actor);
-      Object.assign(actor, {
-        hp: model.hp,
-        en: model.en,
-        shield: model.shield.hp,
-        formationIndex: reserve.formationIndex,
-        airdropRound: game.round,
-      });
-      if (model.iField) actor.iFieldHp = model.iField.capacity;
-      if (model.gnField) actor.gnFieldHp = model.gnField.capacity;
-      const cells = [];
-      placement ||= G.placementQuery(game);
-      for (let y = site.y - 5; y <= site.y + 5; y++)
-        for (let x = site.x - 5; x <= site.x + 5; x++)
-          if (containsSite(site, x, y) && placement.fits(actor, x, y)) cells.push({ x, y });
-      if (!cells.length) continue; // Keep the request queued until a legal landing cell is free.
-      Object.assign(actor, cells[Math.floor(G.random(game) * cells.length)]);
-      state.nextUnit++;
-      reserve.request = null;
-      reserve.readyRound = null;
-      game.units.push(actor);
-      placement.include(actor);
-      (game.turnEffects ||= []).push({ type: "airdrop", unitId: actor.id, team: actor.team });
-    }
+  function requestDeployment() {
+    throw Error("雇佣兵战争不允许重新部署");
   }
   function advance(G, game) {
     const state = game.battlefield;
@@ -829,7 +720,6 @@ const BattlefieldMode = (() => {
       }
     }
     sync(G, game);
-    deployReserves(G, game);
     if (game.winner === null) placeReinforcements(G, game);
     if (
       state.completed > 0 &&

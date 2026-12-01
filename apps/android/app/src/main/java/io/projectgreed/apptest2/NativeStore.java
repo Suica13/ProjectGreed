@@ -66,7 +66,20 @@ final class NativeStore {
         if (bytes.length > MAX_BYTES) throw new IOException("应用存档超过64 MiB64 MiB");
         files.write(name, bytes);
         // A provider may report success after a partial write. Never acknowledge it.
-        if (!load(name).toString().equals(value.toString())) throw new IOException("Native save verification failed");
+        // Compare the exact encoded bytes in bounded chunks. Re-parsing and
+        // serializing the entire profile repeatedly is expensive on Android,
+        // especially with uploaded portraits and a large hangar.
+        try (InputStream input = files.openRead(name)) {
+            byte[] buffer = new byte[16384];
+            int offset = 0, count;
+            while ((count = input.read(buffer)) != -1) {
+                if (count > bytes.length - offset) throw new IOException("Native save verification failed");
+                for (int i = 0; i < count; i++)
+                    if (buffer[i] != bytes[offset + i]) throw new IOException("Native save verification failed");
+                offset += count;
+            }
+            if (offset != bytes.length) throw new IOException("Native save verification failed");
+        }
     }
     synchronized String read() {
         try {

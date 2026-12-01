@@ -120,3 +120,5 @@
 - [CE0071T1联络任务链](design/ce-contact.md)
 
 - [WebGL 战场渲染与验证](maintenance/webgl-renderer.md)
+
+- [雇佣兵战争：ProjectWar新都市](maps/projectwar-newcity.md)

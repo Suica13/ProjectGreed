@@ -26,10 +26,10 @@ for(const width of [1440,390])test(`map range inspection separates overlays at $
  }
  const drawing=await page.evaluate(()=>{
   const unit=game.units.find(u=>Rules.modelOf(u).ship),calls=[];
-  const ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},fillRect(){calls.push('fill');},setLineDash(d){calls.push(d);}};
+  const ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){calls.push(this.strokeStyle);},fillRect(){calls.push('fill');},setLineDash(d){calls.push(d);}};
   UnitIdentity.drawCommandAura(ctx,unit,{x:100,y:100},16,unit);return calls;
  });
- expect(drawing).not.toContain('fill');expect(drawing).toContainEqual([8,5]);expect(drawing).toContainEqual([2,4]);
+ expect(drawing).not.toContain('fill');expect(drawing).toContain('#f3ce68');expect(drawing).toContain('#51e5d3');expect(drawing).toContainEqual([]);
  await page.screenshot({path:`tmp/verification/screenshots/map-ranges-${width}.png`});
  await filter.selectOption('none');
  expect(await page.evaluate(()=>{mode='move';return MapCamera.rangeVisible('move');})).toBe(true);

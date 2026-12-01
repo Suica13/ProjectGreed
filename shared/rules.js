@@ -323,7 +323,6 @@ const Tactics = (() => {
     return value;
   }
   function validateBattleMode(value = "regular") {
-    if (value === "battlefield") throw Error("雇佣兵战争模式暂时锁定");
     if (!["regular", "quick", "battlefield", "sweep", "mission"].includes(value))
       throw Error("对战模式无效");
     return value;
@@ -337,7 +336,6 @@ const Tactics = (() => {
   }
   const openEras = ["UC_0079_T1", "UC_0079_T2"];
   function validateOpenContent(settings) {
-    if (settings.mode === "battlefield") throw Error("雇佣兵战争模式暂时锁定");
     if (settings.mode === "mission") return;
     if (settings.mode === "battlefield" && settings.costLimit > 7500)
       throw Error("雇佣兵战争暂时最多开放7500 COST作战规模");
@@ -433,10 +431,24 @@ const Tactics = (() => {
   function aiTechnologyAllows(model, faction) {
     return !!model && development.treeAllows(technologyIds.get(model.prefabId) || model.prefabId, faction);
   }
-  function restrictionReason(model, restrictions = {}) {
+  // Pilot-only variants inherit the purchased hull's technology cap. Keep this
+  // separate from AI tree eligibility and ownership/licensing checks.
+  const capTechnologyIds = new Map(technologyIds);
+  for (const prefab of catalog.prefabs)
+    for (const form of prefab.pilotForms || [])
+      if (!development.treeAllows(form.unitId)) capTechnologyIds.set(form.unitId, prefab.id);
+  function capTechnologyId(id) {
+    const seen = new Set();
+    while (capTechnologyIds.has(id) && capTechnologyIds.get(id) !== id && !seen.has(id)) {
+      seen.add(id);
+      id = capTechnologyIds.get(id);
+    }
+    return id;
+  }
+  function restrictionReason(model, restrictions = {}, ownedModel = model) {
     if (model.wip) return "wip";
     if (restrictions.aiTechnologyOnly && !model.facility && !aiTechnologyAllows(model)) return "not_allowed";
-    if (!model.facility && !development.allowsPointCaps(technologyIds.get(model.prefabId)||model.prefabId, restrictions.technologyCaps)) return "technology_limit";
+    if (!model.facility && !development.allowsPointCaps(capTechnologyId(model.prefabId), restrictions.technologyCaps)) return "technology_limit";
     if (restrictions.aiBannedUnits?.includes(model.prefabId)) return "not_allowed";
     if (
       restrictions.aiAllowedEras &&
@@ -456,9 +468,9 @@ const Tactics = (() => {
         restrictions.characterFaction,
       ) &&
       !restrictions.ignoreDevelopment &&
-      !development.allows(restrictions.characterFaction, model.prefabId, restrictions.researched) &&
-      (restrictions.licenses ?? restrictions.ownedLicenses)?.[model.prefabId] !== true &&
-      !stockAccess(model, restrictions)
+      !development.allows(restrictions.characterFaction, ownedModel.prefabId, restrictions.researched) &&
+      (restrictions.licenses ?? restrictions.ownedLicenses)?.[ownedModel.prefabId] !== true &&
+      !stockAccess(ownedModel, restrictions)
     )
       return "not_developed";
     if (restrictions.environment && (model.adaptability?.[restrictions.environment] ?? 100) <= 0)
@@ -491,7 +503,10 @@ const Tactics = (() => {
       growthElite: equipped.growthElite,
       pluginEraBypass: equipped.pluginEraBypass,
     };
-    return restrictionReason(chassis, restrictions) ||
+    // Ownership stays on the purchased hull when its pilot selects an ACE form.
+    const requested = entry.unitId + "__" + entry.kitId;
+    const ownedModel = models[models[requested]?.canonicalModel || requested] || chassis;
+    return restrictionReason(chassis, restrictions, ownedModel) ||
       restrictionReason(equipped, { ...restrictions, characterFaction: null });
   }
   function planFormation(

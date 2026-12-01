@@ -61,8 +61,8 @@ const UnitGrowth=(()=>{
   }
   return e;
  }
- const slotCount=value=>{const level=normalize(value).level;return level===6?8:level+1;};
- const slotLevel=index=>index<2?1:Math.min(6,index);
+ const slotCount=value=>Math.min(6,normalize(value).level+1);
+ const slotLevel=index=>index>=6?null:index<2?1:index;
  const categoryCaps=role=>({'攻击':role==='general'?2:3,'防御':role==='raid'?2:3,'机动':role==='support'?2:3,'辅助':3,'特殊':2});
  function uncappedWeapon(unit,weapon){return weapon?.slot!=='skill' && unit?.unitGrowth?.elite===(weapon?.type==='melee'?'melee_master':'shooting_master');}
  function survive(unit){if(unit.hp<=0&&unit.unitGrowth?.elite==='guts'&&!unit.growthGutsUsed){unit.hp=1;unit.growthGutsUsed=true;return true;}return false;}

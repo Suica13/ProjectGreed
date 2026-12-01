@@ -12,12 +12,17 @@ public final class NativeStoreTest {
     static final class Folder implements SnapshotFiles {
         final Map<String, byte[]> documents = new HashMap<>();
         boolean unavailable, partialPrimary;
+        int corruptPrimary;
         public boolean exists(String name) throws Exception { access(); return documents.containsKey(name); }
         public InputStream openRead(String name) throws Exception {
             access(); if (!documents.containsKey(name)) throw new FileNotFoundException(name);
             return new ByteArrayInputStream(documents.get(name));
         }
         public void write(String name, byte[] bytes) throws Exception {
+            if (name.equals("profile.json") && corruptPrimary != 0) {
+                bytes = Arrays.copyOf(bytes, bytes.length + (corruptPrimary == 1 ? 1 : 0));
+                bytes[bytes.length - 1] = ' ';
+            }
             access(); documents.put(name, partialPrimary && name.equals("profile.json") ? "broken".getBytes(StandardCharsets.UTF_8) : bytes.clone());
         }
         public void preserveDamaged(String name) { documents.put("damaged", documents.remove(name)); }
@@ -80,5 +85,20 @@ public final class NativeStoreTest {
         Folder folder=new Folder();NativeStore store=new NativeStore(folder,false,seed(2,"1000"));store.ensureSaved();
         assertFalse(commit(store,1,"0").getBoolean("ok"));
         assertEquals(2,read(new NativeStore(folder,true,null)).getLong("revision"));
+    }
+    @Test public void largeUnicodeProfileVerifiesAcrossChunkBoundaries() throws Exception {
+        Folder folder=new Folder();NativeStore store=new NativeStore(folder,false,seed(0,"1"));store.ensureSaved();
+        String large="驾驶员😀".repeat(100000);
+        assertTrue(commit(store,0,large).getBoolean("ok"));
+        assertEquals(large,read(new NativeStore(folder,true,null)).getJSONObject("values").getString("wallet"));
+    }
+    @Test public void extraBytesAndSameLengthCorruptionAreRejected() throws Exception {
+        for (int mode : new int[]{1,2}) {
+            Folder folder=new Folder();NativeStore store=new NativeStore(folder,false,seed(0,"1000"));store.ensureSaved();
+            folder.corruptPrimary=mode;
+            assertFalse(commit(store,0,"500").getBoolean("ok"));
+            assertEquals(0,read(store).getLong("revision"));
+            assertEquals("1000",read(store).getJSONObject("values").getString("wallet"));
+        }
     }
 }
