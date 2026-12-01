@@ -127,7 +127,7 @@
           "requires": [
             "zeon-12"
           ],
-          "text": "合约条件：0079 · N5以上 · EFSF · 地面／宇宙\n\n开始：\n前线需要能顶着炮火继续推进的机器。试验队给你留了一台热带型大魔，把真实交战记录带回来，别拿靶场成绩敷衍我。\n\n任务目标：使用借用热带型大魔累计击毁20台联邦MS\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-13\",\n  \"difficulty\": 5,\n  \"kind\": \"kills\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_DomPowerfulPlan\",\n  \"money\": 32000,\n  \"required\": 20,\n  \"inventory\": {},\n  \"ground\": true,\n  \"era\": \"UC_0079_T1\",\n  \"progressVersion\": 1,\n  \"requires\": [\n    \"zeon-12\"\n  ],\n  \"requiredAttackerUnit\": \"MS_09F_TROP\",\n  \"grant\": {\n    \"MS_09F_TROP\": 1\n  },\n  \"reclaim\": {\n    \"MS_09F_TROP\": 1\n  },\n  \"objectiveText\": \"使用借用热带型大魔累计击毁20台联邦MS\",\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100\n}\n\n完成：\n机器收到了，记录也完整。工程师会继续改，前线不能停在原地等他们。"
+          "text": "条件：合约模式 · N5以上 · UC_0079_T1 · 敌军：EFSF · 地面\n\n开始：\n前线需要能顶着炮火继续推进的机器。试验队给你留了两台热带型大魔，把真实交战记录带回来，别拿靶场成绩敷衍我。\n\n任务目标：使用热带型大魔累计击毁40台联邦MS（0/40）\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-13\",\n  \"name\": \"推进的重量\",\n  \"difficulty\": 5,\n  \"kind\": \"kills\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_DomPowerfulPlan\",\n  \"money\": 34000,\n  \"required\": 40,\n  \"inventory\": {},\n  \"ground\": true,\n  \"era\": \"UC_0079_T1\",\n  \"progressVersion\": 1,\n  \"requires\": [\n    \"zeon-12\"\n  ],\n  \"requiredAttackerUnit\": \"MS_09F_TROP\",\n  \"grant\": {\n    \"MS_09F_TROP\": 2\n  },\n  \"reclaim\": {\n    \"MS_09F_TROP\": 2\n  },\n  \"objectiveText\": \"使用热带型大魔累计击毁40台联邦MS\",\n  \"contactId\": \"zeon\",\n  \"number\": 13,\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100,\n  \"supplies\": 0\n}\n\n完成：\n机器收到了，记录也完整。工程师会继续改，前线不能停在原地等他们。"
         },
         {
           "id": "zeon-14",
@@ -154,7 +154,7 @@
           "requires": [
             "zeon-15"
           ],
-          "text": "合约条件：0079 · N7以上 · EFSF · 地面／宇宙\n\n开始：\n主力机的选择已经定了，但另一套方案还没有死。把这台强人带出去，让它在实战里说话。别替设计师争论，战报会替你回答。\n\n任务目标：使用借用强人累计击毁20台联邦MS\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-16\",\n  \"difficulty\": 7,\n  \"kind\": \"kills\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_GyanPowerfulPlan\",\n  \"money\": 36000,\n  \"required\": 20,\n  \"inventory\": {},\n  \"ground\": true,\n  \"era\": \"UC_0079_T1\",\n  \"progressVersion\": 1,\n  \"requires\": [\n    \"zeon-15\"\n  ],\n  \"requiredAttackerUnit\": \"MS_15A\",\n  \"grant\": {\n    \"MS_15A\": 1\n  },\n  \"reclaim\": {\n    \"MS_15A\": 1\n  },\n  \"objectiveText\": \"使用借用强人累计击毁20台联邦MS\",\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100\n}\n\n完成：\n我看到了记录。这条开发线值得留下，前线需要的不止一种答案。借用机留下，许可归你。"
+          "text": "条件：合约模式 · N7以上 · UC_0079_T1 · 敌军：EFSF · 地面\n\n开始：\n主力机的选择已经定了，但另一套方案还没有死。把这批量产型强人带出去，让它们在实战里说话。别替设计师争论，战报会替你回答。\n\n任务目标：使用借用量产型强人累计击毁50台联邦MS（0/50）\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-16\",\n  \"name\": \"另一种答案\",\n  \"difficulty\": 7,\n  \"kind\": \"kills\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_GyanPowerfulPlan\",\n  \"money\": 38000,\n  \"required\": 50,\n  \"inventory\": {},\n  \"ground\": true,\n  \"era\": \"UC_0079_T1\",\n  \"progressVersion\": 1,\n  \"requires\": [\n    \"zeon-15\"\n  ],\n  \"requiredAttackerUnit\": \"MS_15A\",\n  \"requiredLoan\": \"zeon-16\",\n  \"ownKillsOnly\": true,\n  \"grant\": {\n    \"MS_15A\": 3\n  },\n  \"reclaim\": {\n    \"MS_15A\": 3\n  },\n  \"objectiveText\": \"使用借用量产型强人累计击毁50台联邦MS\",\n  \"contactId\": \"zeon\",\n  \"number\": 16,\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100,\n  \"supplies\": 0\n}\n\n完成：\n我看到了记录。这条开发线值得留下，前线需要的不止一种答案。借用机留下，许可归你。"
         },
         {
           "id": "zeon-17",
@@ -172,7 +172,7 @@
           "requires": [
             "zeon-23"
           ],
-          "text": "任务模式：接取后解锁 mission_zeon_18\n\n开始：\n联邦的狙击队盯住了试验队的撤离路线。不要让他们把新机的轮廓拍回去。清掉封锁，试验人员会从另一侧离开。\n\n任务目标：歼灭联邦狙击型MS小队并撤离\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-18\",\n  \"kind\": \"mission\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_HygoggDevelopmentPlan\",\n  \"money\": 39000,\n  \"required\": 1,\n  \"inventory\": {},\n  \"ground\": true,\n  \"era\": \"UC_0079_T1\",\n  \"progressVersion\": 2,\n  \"requires\": [\n    \"zeon-23\"\n  ],\n  \"targetUnit\": \"RGM_79SP2\",\n  \"targetCount\": 3,\n  \"requiresExtraction\": true,\n  \"objectiveText\": \"歼灭联邦狙击型MS小队并撤离\",\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100,\n  \"missionId\": \"mission_zeon_18\"\n}\n\n完成：\n试验队已经回来了。他们说低温下的记录还不够，我让他们先看看活着回来的人。新的许可已经办妥。"
+          "text": "条件：任务模式 · UC_0079_T2 · 敌军：EFSF · 地面\n\n开始：\n佣兵，我们长话短说。联邦的北极基地出现了新型MS。\n我需要你带领你的小队，处理新型MS和基地。\n任务完成会有你感兴趣的东西，准备好就出击吧。\n\n任务目标：歼灭联邦新型MS以及北极基地（0/2）\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-18\",\n  \"name\": \"寒流\",\n  \"kind\": \"mission\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_HygoggDevelopmentPlan\",\n  \"money\": 40000,\n  \"required\": 2,\n  \"inventory\": {},\n  \"ground\": true,\n  \"era\": \"UC_0079_T2\",\n  \"progressVersion\": 3,\n  \"requires\": [\n    \"zeon-23\"\n  ],\n  \"targetUnit\": \"RGM_79SP2\",\n  \"targetCount\": 3,\n  \"requiresExtraction\": false,\n  \"objectiveText\": \"歼灭联邦新型MS以及北极基地\",\n  \"contactId\": \"zeon\",\n  \"number\": 18,\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100,\n  \"missionId\": \"mission_zeon_18\",\n  \"supplies\": 2000\n}\n\n完成：\n北极基地和新型MS已经处理完毕。高战蟹开发计划的调拨许可归你，报酬也准备好了。"
         },
         {
           "id": "zeon-19",
@@ -199,10 +199,10 @@
           "requires": [
             "zeon-24"
           ],
-          "text": "合约条件：0079 · N10以上 · EFSF · space\n\n开始：\n残存的部队正在重新集结。航路和识别资料还锁在旧中继站里，联邦也在找它。接通线路，把完整资料传回来，再离开那里。不要把活着的人留给一份过期的地图。\n\n任务目标：守住中继站完成三回合上传并撤离\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-21\",\n  \"difficulty\": 10,\n  \"kind\": \"upload\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_OperationStardust\",\n  \"money\": 47000,\n  \"required\": 1,\n  \"inventory\": {},\n  \"ground\": false,\n  \"era\": \"UC_0079_T1\",\n  \"progressVersion\": 1,\n  \"requires\": [\n    \"zeon-24\"\n  ],\n  \"environment\": \"space\",\n  \"eventName\": \"残存舰队航路中继站\",\n  \"requiresExtraction\": true,\n  \"objectiveText\": \"守住中继站完成三回合上传并撤离\",\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100\n}\n\n完成：\n资料已经送到集结舰队。新的行动会沿着这些航路展开。你完成了这段委托，后面的命令由他们自己承担。"
+          "text": "条件：合约模式 · N10以上 · UC_0079_T2 · 敌军：EFSF · 宇宙\n\n开始：\n佣兵，好久不见，距离上一次任务我们有三年多没见了。\n话不多说，给你个任务。我们残存的部队正在重新集结。旧中继站里面有些航路、识别码和资料。\n现在联邦正在寻找旧中继站，在它附近还设了一个补给基地。\n我需要你把联邦的补给基地打掉，顺便把旧中继站里面的东西拿回来。\n任务完成后会给你对应的报酬，准备好就出击吧。\n\n任务目标：守住中继站并摧毁联邦补给基地后撤离（0/2）\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-21\",\n  \"name\": \"星尘航路\",\n  \"difficulty\": 10,\n  \"kind\": \"upload\",\n  \"licensePlan\": \"Tech_ZEON_0079_T2_OperationStardust\",\n  \"money\": 47000,\n  \"required\": 2,\n  \"inventory\": {},\n  \"ground\": false,\n  \"era\": \"UC_0079_T2\",\n  \"progressVersion\": 2,\n  \"requires\": [\n    \"zeon-24\"\n  ],\n  \"environment\": \"space\",\n  \"eventName\": \"残存舰队航路中继站\",\n  \"requiresExtraction\": true,\n  \"objectiveText\": \"守住中继站并摧毁联邦补给基地后撤离\",\n  \"contactId\": \"zeon\",\n  \"number\": 21,\n  \"enemyFaction\": \"EFSF\",\n  \"affinity\": 100,\n  \"supplies\": 2000,\n  \"stages\": [\n    {\n      \"kind\": \"upload\",\n      \"eventName\": \"残存舰队航路中继站\"\n    },\n    {\n      \"kind\": \"enemybase\",\n      \"eventName\": \"联邦补给基地\",\n      \"guardCount\": 9,\n      \"turrets\": 2\n    }\n  ],\n  \"stageProgress\": true\n}\n\n完成：\n资料已经送到集结舰队。新的行动会沿着这些航路展开。你完成了这段委托，后面的命令由他们自己承担。"
         },
         {
-          "status": "已实现",
+          "status": "无需调整",
           "id": "zeon-22",
           "name": "雪线撤收",
           "requires": [
@@ -211,7 +211,7 @@
           "text": "任务模式：接取后解锁 mission_zeon_22\n\n开始：\n联邦正在切断雪原上的撤收通道。那些落在后面的部队仍带着公国的识别码，我不会把他们留给敌人的广播。去打通道路，让他们带着装备回来。\n\n任务目标：清除雪线阻击部队并掩护撤收\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-22\",\n  \"kind\": \"mission\",\n  \"required\": 1,\n  \"money\": 30000,\n  \"inventory\": {\n    \"MS_09F\": 1\n  },\n  \"objectiveText\": \"清除雪线阻击部队并掩护撤收\",\n  \"requires\": [\n    \"zeon-14\"\n  ],\n  \"enemyFaction\": \"EFSF\",\n  \"era\": \"UC_0079_T1\",\n  \"affinity\": 100,\n  \"progressVersion\": 1,\n  \"ground\": true,\n  \"environment\": \"ground\",\n  \"missionId\": \"mission_zeon_22\",\n  \"targetUnit\": \"RGM_79D\",\n  \"targetCount\": 12,\n  \"requiresExtraction\": true\n}\n\n完成：\n通道已经打开，撤收部队回到了集结点。阵地可以重新争夺，人不能从报告里补回来。"
         },
         {
-          "status": "已实现",
+          "status": "无需调整",
           "id": "zeon-23",
           "name": "失联名册",
           "requires": [
@@ -220,7 +220,7 @@
           "text": "合约条件：0079 · N7以上 · EFSF · ground\n\n开始：\n一支整备队失去了联络，最后的报告停在运输节点。去把人员名册和调拨记录取回来。我们需要知道谁还活着，也需要知道物资去了哪里。\n\n任务目标：回收运输节点记录并撤离\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-23\",\n  \"difficulty\": 7,\n  \"kind\": \"salvage\",\n  \"required\": 1,\n  \"money\": 35000,\n  \"inventory\": {\n    \"MS_06F2\": 2\n  },\n  \"objectiveText\": \"回收运输节点记录并撤离\",\n  \"requires\": [\n    \"zeon-17\"\n  ],\n  \"enemyFaction\": \"EFSF\",\n  \"era\": \"UC_0079_T1\",\n  \"affinity\": 100,\n  \"progressVersion\": 1,\n  \"ground\": true,\n  \"environment\": \"ground\",\n  \"wreckUnit\": \"SamsonGroundTransportTruck\",\n  \"eventName\": \"失联整备队的运输记录\",\n  \"requiresExtraction\": true\n}\n\n完成：\n名册交给我。失联的人有了下落，接下来该追问那些改过记录的人了。"
         },
         {
-          "status": "已实现",
+          "status": "无需调整",
           "id": "zeon-24",
           "name": "归航屏障",
           "requires": [
@@ -229,13 +229,20 @@
           "text": "合约条件：0079 · N9以上 · EFSF · space\n\n开始：\n归航舰队的外围航路出现了联邦巡逻队。他们在等我们疲惫的时候扑上来。打散这道封锁，别让撤回来的士兵死在最后一段路上。\n\n任务目标：击坠联邦MS共30台\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-24\",\n  \"difficulty\": 9,\n  \"kind\": \"kills\",\n  \"required\": 30,\n  \"money\": 42000,\n  \"inventory\": {\n    \"MS_14A\": 1\n  },\n  \"objectiveText\": \"击坠联邦MS共30台\",\n  \"requires\": [\n    \"zeon-20\"\n  ],\n  \"enemyFaction\": \"EFSF\",\n  \"era\": \"UC_0079_T1\",\n  \"affinity\": 100,\n  \"progressVersion\": 1,\n  \"ground\": false,\n  \"environment\": \"space\"\n}\n\n完成：\n归航舰队已经通过。把伤员交给医疗队，剩下的人还有自己的岗位。"
         },
         {
-          "status": "已实现",
+          "status": "无需调整",
           "id": "zeon-25",
           "name": "余烬守望",
           "requires": [
             "zeon-21"
           ],
           "text": "任务模式：接取后解锁 mission_zeon_25\n\n开始：\n航路资料已经送到，但联邦截击队也追到了集结宙域。保护那些还没完成整备的舰艇，为它们争取离开的时间。公国的旗帜不该只剩在残骸上。\n\n任务目标：歼灭集结宙域的联邦截击部队并撤离\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-25\",\n  \"kind\": \"mission\",\n  \"required\": 1,\n  \"money\": 50000,\n  \"inventory\": {\n    \"MS_14F\": 1\n  },\n  \"objectiveText\": \"歼灭集结宙域的联邦截击部队并撤离\",\n  \"requires\": [\n    \"zeon-21\"\n  ],\n  \"enemyFaction\": \"EFSF\",\n  \"era\": \"UC_0079_T1\",\n  \"affinity\": 100,\n  \"progressVersion\": 1,\n  \"ground\": false,\n  \"environment\": \"space\",\n  \"missionId\": \"mission_zeon_25\",\n  \"targetUnit\": \"RGM_79N\",\n  \"targetCount\": 18,\n  \"requiresExtraction\": true\n}\n\n完成：\n最后一艘运输舰也离开了。今天留下来的名字，我会写进完整的战报。你们的委托完成了。"
+        },
+        {
+          "id": "zeon-26",
+          "name": "古董失物",
+          "status": "无需调整",
+          "requires": [],
+          "text": "条件：合约模式 · N8以上 · UC_0079_T2 · 敌军：EFSF · 地面\n\n开始：\n佣兵，最近我们吉翁上面一位大人物的古董丢失了，需要把它找回来。\n得到确切情报，这件古董在联邦的一个小基地里面。\n这活很简单，把古董拿回来，顺带把联邦这个小基地给炸了。\n放心，这票干完好处少不了你的，准备好了就出击吧。\n\n任务目标：找到古代北宋的壶并摧毁联邦小基地后撤离（0/2）\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"zeon-26\",\n  \"number\": 26,\n  \"name\": \"古董失物\",\n  \"contactId\": \"zeon\",\n  \"kind\": \"salvage\",\n  \"difficulty\": 8,\n  \"era\": \"UC_0079_T2\",\n  \"enemyFaction\": \"EFSF\",\n  \"ground\": true,\n  \"environment\": \"ground\",\n  \"required\": 2,\n  \"progressVersion\": 1,\n  \"requires\": [],\n  \"money\": 42000,\n  \"supplies\": 3000,\n  \"affinity\": 100,\n  \"inventory\": {\n    \"YMS_15\": 1\n  },\n  \"requiresExtraction\": true,\n  \"stageProgress\": true,\n  \"stages\": [\n    {\n      \"kind\": \"salvage\",\n      \"eventName\": \"古代北宋的壶\",\n      \"wreckUnit\": \"RGM_79\"\n    },\n    {\n      \"kind\": \"enemybase\",\n      \"eventName\": \"联邦小基地\",\n      \"guardCount\": 6,\n      \"turrets\": 1\n    }\n  ],\n  \"objectiveText\": \"找到古代北宋的壶并摧毁联邦小基地后撤离\"\n}\n\n完成：\n壶已经交上去了，基地也没留下。报酬和那台强人都归你，这件事到此为止。"
         }
       ]
     }

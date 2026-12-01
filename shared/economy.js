@@ -475,9 +475,9 @@ const Economy = (() => {
     next.claimed = { ...next.claimed, [award.id]: award.matchId };
     return commit(next, extraWrites);
   }
-  function queueRewardUnits(next, inventory = {}, rentals = []) {
+  function queueRewardUnits(next, inventory = {}, rentals = [], unitLevel = 1) {
     const entries = [
-      ...Object.entries(inventory).map(([unitId,count]) => ({unitId,kitId:defaultKit(unitId),count})),
+      ...Object.entries(inventory).map(([unitId,count]) => ({unitId,kitId:defaultKit(unitId),count,unitGrowth:{level:unitLevel}})),
       ...rentals,
     ];
     const total=entries.reduce((sum,entry)=>sum+entry.count,0);
@@ -1027,10 +1027,11 @@ const Economy = (() => {
     if(!task || entry?.status!=="ready") throw Error("任务尚未完成或已交付");
     reclaimContactLoan(next,entry);
     entry.status="claimed";next.money+=task.money+(task.moneyPerKill||0)*(entry.rewardKills||0);
+    next.supplies+=task.supplies||0;
     const merchantId=contacts.contactId(task);
     if(merchantId==="efsf")next.contactAffinity += task.affinity || 100;
     else next.merchantAffinities[merchantId]=(next.merchantAffinities[merchantId]||0)+(task.affinity||100);
-    queueRewardUnits(next, task.inventory);
+    queueRewardUnits(next, task.inventory, [], task.rewardUnitLevel || 1);
     for(const plan of contacts.planIds(task))grantPlan(next,plan);
     return commit(next);
   }

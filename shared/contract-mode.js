@@ -1682,6 +1682,9 @@ const ContractMode = (() => {
     state.contactKillRecords ||= [];
     if(model.unitTags?.includes("MS") && !state.contactKillRecords.some(record=>record.id===to.id))
       state.contactKillRecords.push({id:to.id,factions:model.availableFactions||[model.faction],
+        ownerId:owner.id, distance:G.dist(from,to),
+        attackerLoan:owner.storedUnits?.find(item=>item.id===from.stockId)?.contactLoan,
+        deployedCount:room.game.units.filter(u=>G.ownerOf(u)===owner.seat && !u.deploymentStaged && G.modelOf(u).prefabId===G.modelOf(from).prefabId).length,
         attackerUnit:G.modelOf(from).prefabId,attackerKit:G.modelOf(from).kitId,attackerFactions:G.modelOf(from).availableFactions||[G.modelOf(from).faction],attackerPlugins:[...(from.plugins || [])],
         melee:weapon?.type==="melee",
         artillery:!!weapon && (weapon.slot==="skill" || !!weapon.special) && weaponClasses.classify(weapon)==="mortar"});
@@ -1697,6 +1700,10 @@ const ContractMode = (() => {
       if(task.kind==="all_events") return room.game.units.some(u=>G.ownerOf(u)===player.seat && u.hp>0 && u.contractExtracted && u.contractAllEventsAtExtraction) && state.objectives.length > 0 && state.objectives.every(o=>o.status==="completed") ? [{id,amount:1}] : [];
       if(task.kind==="kills")return [{id,amount:(state.contactKillRecords||[]).filter(record=>
         (task.enemyFaction==="NONE" || record.factions.includes(task.enemyFaction||"ZEON")) &&
+        (!task.ownKillsOnly || record.ownerId===player.id) &&
+        (!task.requiredLoan || record.attackerLoan===task.requiredLoan) &&
+        (!task.minKillDistance || record.distance>=task.minKillDistance) &&
+        (!task.requiredDeployedCount || record.deployedCount>=task.requiredDeployedCount) &&
         (!task.requiredAttackerUnit || [task.requiredAttackerUnit,...(task.alternateAttackerUnits||[])].includes(record.attackerUnit)) &&
         (!task.requiredAttackerKit || record.attackerKit===task.requiredAttackerKit) &&
         (!task.requiredAttackerFaction || record.attackerFactions?.includes(task.requiredAttackerFaction)) &&
@@ -1710,7 +1717,7 @@ const ContractMode = (() => {
       }
       if(objectives.length!==(task.stages?.length || 1) || objectives.some(o=>o.status!=="completed") ||
         (task.kind==="salvage"&&!escaped))return [];
-      return [{id,amount:1}];
+      return [{id,amount:task.stageProgress ? objectives.length : 1}];
     });
   }
   // Absolute, read-only progress for this recipient. Settlement remains the

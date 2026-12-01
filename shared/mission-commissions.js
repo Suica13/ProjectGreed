@@ -52,10 +52,11 @@ const MissionCommissions = (() => {
       if (!s.visited.includes(node.id) && units.some(u => G.dist(u, point) <= (c.kind === "recon" ? 3 : 1)))
         s.visited.push(node.id);
     }
-    const current = c.kind === "kills" ? s.kills.filter(k => k.valid && k.ms).length :
+    const groups = c.targetGroups?.map(group => m.actors.filter(a => a.group === group));
+    const current = groups ? groups.filter(actors => actors.length && actors.every(dead)).length : c.kind === "kills" ? s.kills.filter(k => k.valid && k.ms).length :
       c.requiredAttackTargets ? targets.filter(a => s.kills.some(k => k.actor === a.id && k.valid)).length :
       c.nodes?.length ? s.visited.length : targets.filter(dead).length;
-    const total = c.required ?? c.nodes?.length ?? targets.length;
+    const total = c.required ?? groups?.length ?? c.nodes?.length ?? targets.length;
     const extracted = !c.extraction || (units.length > 0 && units.every(u => inside(u,c.extraction)));
     const complete = current >= total && extracted;
     return {current, total, complete, extracted};
@@ -73,7 +74,7 @@ const MissionCommissions = (() => {
   function commissionProgress(room,G,player) {
     const m = G.getMap(room.settings.mapId).mission, s = room.game.mission?.commission;
     if (!s || room.game.winner !== 0 || !s.participants.includes(player.id) || player.seat === null) return [];
-    return [{id:m.contactTask,amount:1,...(m.commission.killReward ? {kills:s.kills.filter(k=>k.valid && k.ms).length} : {})}];
+    return [{id:m.contactTask,amount:m.commission.progressAmount || 1,...(m.commission.killReward ? {kills:s.kills.filter(k=>k.valid && k.ms).length} : {})}];
   }
   return {visible,unlocked,requireEntry,initialize,recordDefeat,observe,progress,poll,commissionProgress};
 })();

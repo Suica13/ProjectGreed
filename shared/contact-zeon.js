@@ -517,10 +517,10 @@ const ZeonContact = (() => {
     "difficulty": 5,
     "kind": "kills",
     "licensePlan": "Tech_ZEON_0079_T2_DomPowerfulPlan",
-    "money": 32000,
-    "description": "前线需要能顶着炮火继续推进的机器。试验队给你留了一台热带型大魔，把真实交战记录带回来，别拿靶场成绩敷衍我。",
+    "money": 34000,
+    "description": "前线需要能顶着炮火继续推进的机器。试验队给你留了两台热带型大魔，把真实交战记录带回来，别拿靶场成绩敷衍我。",
     "ending": "机器收到了，记录也完整。工程师会继续改，前线不能停在原地等他们。",
-    "required": 20,
+    "required": 40,
     "inventory": {},
     "ground": true,
     "era": "UC_0079_T1",
@@ -530,16 +530,17 @@ const ZeonContact = (() => {
     ],
     "requiredAttackerUnit": "MS_09F_TROP",
     "grant": {
-      "MS_09F_TROP": 1
+      "MS_09F_TROP": 2
     },
     "reclaim": {
-      "MS_09F_TROP": 1
+      "MS_09F_TROP": 2
     },
-    "objectiveText": "使用借用热带型大魔累计击毁20台联邦MS",
+    "objectiveText": "使用热带型大魔累计击毁40台联邦MS",
     "contactId": "zeon",
     "number": 13,
     "enemyFaction": "EFSF",
-    "affinity": 100
+    "affinity": 100,
+    "supplies": 0
   },
   {
     "id": "zeon-14",
@@ -599,10 +600,10 @@ const ZeonContact = (() => {
     "difficulty": 7,
     "kind": "kills",
     "licensePlan": "Tech_ZEON_0079_T2_GyanPowerfulPlan",
-    "money": 36000,
-    "description": "主力机的选择已经定了，但另一套方案还没有死。把这台强人带出去，让它在实战里说话。别替设计师争论，战报会替你回答。",
+    "money": 38000,
+    "description": "主力机的选择已经定了，但另一套方案还没有死。把这批量产型强人带出去，让它们在实战里说话。别替设计师争论，战报会替你回答。",
     "ending": "我看到了记录。这条开发线值得留下，前线需要的不止一种答案。借用机留下，许可归你。",
-    "required": 20,
+    "required": 50,
     "inventory": {},
     "ground": true,
     "era": "UC_0079_T1",
@@ -611,17 +612,20 @@ const ZeonContact = (() => {
       "zeon-15"
     ],
     "requiredAttackerUnit": "MS_15A",
+    "requiredLoan": "zeon-16",
+    "ownKillsOnly": true,
     "grant": {
-      "MS_15A": 1
+      "MS_15A": 3
     },
     "reclaim": {
-      "MS_15A": 1
+      "MS_15A": 3
     },
-    "objectiveText": "使用借用强人累计击毁20台联邦MS",
+    "objectiveText": "使用借用量产型强人累计击毁50台联邦MS",
     "contactId": "zeon",
     "number": 16,
     "enemyFaction": "EFSF",
-    "affinity": 100
+    "affinity": 100,
+    "supplies": 0
   },
   {
     "id": "zeon-17",
@@ -655,26 +659,27 @@ const ZeonContact = (() => {
     "name": "寒流",
     "kind": "mission",
     "licensePlan": "Tech_ZEON_0079_T2_HygoggDevelopmentPlan",
-    "money": 39000,
-    "description": "联邦的狙击队盯住了试验队的撤离路线。不要让他们把新机的轮廓拍回去。清掉封锁，试验人员会从另一侧离开。",
-    "ending": "试验队已经回来了。他们说低温下的记录还不够，我让他们先看看活着回来的人。新的许可已经办妥。",
-    "required": 1,
+    "money": 40000,
+    "description": "佣兵，我们长话短说。联邦的北极基地出现了新型MS。\n我需要你带领你的小队，处理新型MS和基地。\n任务完成会有你感兴趣的东西，准备好就出击吧。",
+    "ending": "北极基地和新型MS已经处理完毕。高战蟹开发计划的调拨许可归你，报酬也准备好了。",
+    "required": 2,
     "inventory": {},
     "ground": true,
-    "era": "UC_0079_T1",
-    "progressVersion": 2,
+    "era": "UC_0079_T2",
+    "progressVersion": 3,
     "requires": [
       "zeon-23"
     ],
     "targetUnit": "RGM_79SP2",
     "targetCount": 3,
-    "requiresExtraction": true,
-    "objectiveText": "歼灭联邦狙击型MS小队并撤离",
+    "requiresExtraction": false,
+    "objectiveText": "歼灭联邦新型MS以及北极基地",
     "contactId": "zeon",
     "number": 18,
     "enemyFaction": "EFSF",
     "affinity": 100,
-    "missionId": "mission_zeon_18"
+    "missionId": "mission_zeon_18",
+    "supplies": 2000
   },
   {
     "id": "zeon-19",
@@ -739,24 +744,38 @@ const ZeonContact = (() => {
     "kind": "upload",
     "licensePlan": "Tech_ZEON_0079_T2_OperationStardust",
     "money": 47000,
-    "description": "残存的部队正在重新集结。航路和识别资料还锁在旧中继站里，联邦也在找它。接通线路，把完整资料传回来，再离开那里。不要把活着的人留给一份过期的地图。",
+    "description": "佣兵，好久不见，距离上一次任务我们有三年多没见了。\n话不多说，给你个任务。我们残存的部队正在重新集结。旧中继站里面有些航路、识别码和资料。\n现在联邦正在寻找旧中继站，在它附近还设了一个补给基地。\n我需要你把联邦的补给基地打掉，顺便把旧中继站里面的东西拿回来。\n任务完成后会给你对应的报酬，准备好就出击吧。",
     "ending": "资料已经送到集结舰队。新的行动会沿着这些航路展开。你完成了这段委托，后面的命令由他们自己承担。",
-    "required": 1,
+    "required": 2,
     "inventory": {},
     "ground": false,
-    "era": "UC_0079_T1",
-    "progressVersion": 1,
+    "era": "UC_0079_T2",
+    "progressVersion": 2,
     "requires": [
       "zeon-24"
     ],
     "environment": "space",
     "eventName": "残存舰队航路中继站",
     "requiresExtraction": true,
-    "objectiveText": "守住中继站完成三回合上传并撤离",
+    "objectiveText": "守住中继站并摧毁联邦补给基地后撤离",
     "contactId": "zeon",
     "number": 21,
     "enemyFaction": "EFSF",
-    "affinity": 100
+    "affinity": 100,
+    "supplies": 2000,
+    "stages": [
+      {
+        "kind": "upload",
+        "eventName": "残存舰队航路中继站"
+      },
+      {
+        "kind": "enemybase",
+        "eventName": "联邦补给基地",
+        "guardCount": 9,
+        "turrets": 2
+      }
+    ],
+    "stageProgress": true
   },
   {
     "id": "zeon-22",
@@ -866,8 +885,48 @@ const ZeonContact = (() => {
     "targetUnit": "RGM_79N",
     "targetCount": 18,
     "requiresExtraction": true
+  },
+  {
+    "id": "zeon-26",
+    "number": 26,
+    "name": "古董失物",
+    "contactId": "zeon",
+    "kind": "salvage",
+    "difficulty": 8,
+    "era": "UC_0079_T2",
+    "enemyFaction": "EFSF",
+    "ground": true,
+    "environment": "ground",
+    "required": 2,
+    "progressVersion": 1,
+    "requires": [],
+    "money": 42000,
+    "supplies": 3000,
+    "affinity": 100,
+    "inventory": {
+      "YMS_15": 1
+    },
+    "requiresExtraction": true,
+    "stageProgress": true,
+    "stages": [
+      {
+        "kind": "salvage",
+        "eventName": "古代北宋的壶",
+        "wreckUnit": "RGM_79"
+      },
+      {
+        "kind": "enemybase",
+        "eventName": "联邦小基地",
+        "guardCount": 6,
+        "turrets": 1
+      }
+    ],
+    "objectiveText": "找到古代北宋的壶并摧毁联邦小基地后撤离",
+    "description": "佣兵，最近我们吉翁上面一位大人物的古董丢失了，需要把它找回来。\n得到确切情报，这件古董在联邦的一个小基地里面。\n这活很简单，把古董拿回来，顺带把联邦这个小基地给炸了。\n放心，这票干完好处少不了你的，准备好了就出击吧。",
+    "ending": "壶已经交上去了，基地也没留下。报酬和那台强人都归你，这件事到此为止。"
   }
 ];
+
   return {
     intro,
     tasks,

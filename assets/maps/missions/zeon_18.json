@@ -1,7 +1,7 @@
 {
   "id": "mission_zeon_18",
   "name": "寒流 · 寒流",
-  "description": "歼灭联邦狙击型MS小队并撤离",
+  "description": "歼灭联邦新型MS以及北极基地",
   "width": 48,
   "height": 40,
   "environment": "ground",
@@ -34,17 +34,16 @@
   "deploymentRadius": 4,
   "mission": {
     "version": 1,
-    "era": "UC_0079_T1",
+    "era": "UC_0079_T2",
     "contactTask": "zeon-18",
     "commission": {
       "kind": "command",
-      "label": "歼灭联邦狙击型MS小队并撤离",
-      "extraction": {
-        "x": 0,
-        "y": 28,
-        "width": 14,
-        "height": 12
-      }
+      "label": "歼灭联邦新型MS以及北极基地",
+      "targetGroups": [
+        "targets",
+        "base"
+      ],
+      "progressAmount": 2
     },
     "noRewards": true,
     "technologyLimitEnabled": false,
@@ -102,6 +101,19 @@
         "genericPilot": "veteran"
       },
       {
+        "id": "arctic-base",
+        "unitId": "Facility_HQ",
+        "kitId": "standard",
+        "x": 40,
+        "y": 8,
+        "team": 1,
+        "initial": true,
+        "group": "base",
+        "angle": 180,
+        "stationary": true,
+        "facilityLevel": 2
+      },
+      {
         "id": "ally-0",
         "unitId": "MS_06J",
         "kitId": "machine_gun",
@@ -152,13 +164,13 @@
               {
                 "actor": "ally-0",
                 "name": "吉翁前线指挥部",
-                "text": "敌军封锁了前方道路。沿雪线推进，清除指定阻击部队，后续小队将从侧翼支援。"
+                "text": "联邦的新型MS就在北极基地内。歼灭新型机小队并摧毁基地，两项目标都必须完成。"
               }
             ]
           },
           {
             "type": "message",
-            "text": "歼灭联邦狙击型MS小队并撤离"
+            "text": "歼灭联邦新型MS以及北极基地"
           }
         ]
       },
@@ -4344,7 +4356,7 @@
     "version": 1,
     "id": "mission_zeon_18",
     "name": "寒流 · 寒流",
-    "description": "歼灭联邦狙击型MS小队并撤离",
+    "description": "歼灭联邦新型MS以及北极基地",
     "width": 48,
     "height": 40,
     "tileWidth": 32,
@@ -14484,17 +14496,16 @@
     },
     "mission": {
       "version": 1,
-      "era": "UC_0079_T1",
+      "era": "UC_0079_T2",
       "contactTask": "zeon-18",
       "commission": {
         "kind": "command",
-        "label": "歼灭联邦狙击型MS小队并撤离",
-        "extraction": {
-          "x": 0,
-          "y": 28,
-          "width": 14,
-          "height": 12
-        }
+        "label": "歼灭联邦新型MS以及北极基地",
+        "targetGroups": [
+          "targets",
+          "base"
+        ],
+        "progressAmount": 2
       },
       "noRewards": true,
       "technologyLimitEnabled": false,
@@ -14552,6 +14563,19 @@
           "genericPilot": "veteran"
         },
         {
+          "id": "arctic-base",
+          "unitId": "Facility_HQ",
+          "kitId": "standard",
+          "x": 40,
+          "y": 8,
+          "team": 1,
+          "initial": true,
+          "group": "base",
+          "angle": 180,
+          "stationary": true,
+          "facilityLevel": 2
+        },
+        {
           "id": "ally-0",
           "unitId": "MS_06J",
           "kitId": "machine_gun",
@@ -14602,13 +14626,13 @@
                 {
                   "actor": "ally-0",
                   "name": "吉翁前线指挥部",
-                  "text": "敌军封锁了前方道路。沿雪线推进，清除指定阻击部队，后续小队将从侧翼支援。"
+                  "text": "联邦的新型MS就在北极基地内。歼灭新型机小队并摧毁基地，两项目标都必须完成。"
                 }
               ]
             },
             {
               "type": "message",
-              "text": "歼灭联邦狙击型MS小队并撤离"
+              "text": "歼灭联邦新型MS以及北极基地"
             }
           ]
         },

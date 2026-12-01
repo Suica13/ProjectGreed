@@ -4,7 +4,7 @@ function economy(saved){const data=new Map(saved?[['projectgreed.economy.v1',cod
 function finish(E,t){E.acceptContactTask(t.id);const id='t2-'+t.id;E.creditAward({id,matchId:id,money:0,supplies:0,contactProgress:[{id:t.id,amount:t.required}]});E.completeContactTask(t.id);}
 test('Zeon T2 covers all ten technology plans and persists one-time rewards and returned loans',()=>{
  let E=economy();E.meetLiaison('zeon');const line=C.tasks.filter(t=>t.contactId==='zeon');
- assert.equal(line.length,25);assert(line.filter(t=>t.number>=12&&!t.missionId).every(t=>t.difficulty>=5&&t.difficulty<=10));
+ assert.equal(line.length,26);assert(line.filter(t=>t.number>=12&&!t.missionId).every(t=>t.difficulty>=5&&t.difficulty<=10));
  const ordered=[],pending=[...line];while(pending.length){const i=pending.findIndex(t=>t.requires.every(id=>ordered.some(t=>t.id===id)));assert(i>=0);ordered.push(pending.splice(i,1)[0]);}
  for(const t of ordered){finish(E,t);const before=E.snapshot().money;assert.throws(()=>E.completeContactTask(t.id));E=economy(E.snapshot());assert.equal(E.snapshot().money,before);}
  assert(C.available(E.snapshot(),'anaheim'));

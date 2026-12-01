@@ -2,8 +2,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),M=require('../shared/map-document'),B=require('./rebuild-biome-maps.cjs'),G=require('../shared/rules'),C=require('../shared/contact-tasks');
 const ids=['efsf-13','efsf-15','efsf-16','zeon-12','zeon-14','zeon-18','zeon-22','zeon-25'];
-const scenarioSettings={'efsf-13':{costLimit:6000},'efsf-15':{costLimit:6000},'efsf-16':{costLimit:12000},'zeon-12':{costLimit:12000},'zeon-14':{costLimit:15000},'zeon-18':{costLimit:21000,genericPilot:'veteran'},'zeon-22':{costLimit:15000},'zeon-25':{era:'UC_0079_T2',costLimit:27000,genericPilot:'veteran'}};
-for(const id of ids){
+const scenarioSettings={'efsf-13':{costLimit:6000},'efsf-15':{costLimit:6000},'efsf-16':{costLimit:12000},'zeon-12':{costLimit:12000},'zeon-14':{costLimit:15000},'zeon-18':{era:'UC_0079_T2',costLimit:21000,genericPilot:'veteran'},'zeon-22':{costLimit:15000},'zeon-25':{era:'UC_0079_T2',costLimit:27000,genericPilot:'veteran'}};
+for(const id of ids.filter(id=>!process.argv.includes('--only') || id===process.argv[process.argv.indexOf('--only')+1])){
  const task=C.byId.get(id),zeon=task.contactId==='zeon',space=id==='zeon-25',city=['efsf-13','efsf-15'].includes(id),recon=id==='efsf-16',salvage=id==='zeon-12',coastal=['zeon-12','zeon-14'].includes(id);
  const width=city?56:48,height=city?48:40,location=city?(id==='efsf-13'?'马卡丹':'马卡丹中心区'):recon?'战区59':task.name;
  const doc=M.create({id:task.missionId,name:location+' · '+task.name,width,height,environment:space?'space':'ground',supportedModes:['mission'],playersPerTeam:5,description:task.objectiveText});
@@ -27,6 +27,10 @@ for(const id of ids){
   const unitId=city?(i%5===0?'MS_07B':'MS_06F'):recon?['MS_06F2','MS_09','MS_14A'][i%3]:salvage?'RGM_79':task.targetUnit||'RGM_79D';
   actor('enemy-'+i,unitId,pos,1,wave===0,recon||salvage?'guards':'targets',{...(scenarioSettings[id].genericPilot?{genericPilot:scenarioSettings[id].genericPilot}:{})});
  }
+ if(id==='zeon-18'){
+  commission.targetGroups=['targets','base'];commission.progressAmount=2;
+  actor('arctic-base','Facility_HQ',{x:width-8,y:8},1,true,'base',{stationary:true,facilityLevel:2});
+ }
  if(recon){
   for(let i=0;i<16;i++){
    const pos={x:17+(i%4)*8,y:4+Math.floor(i/4)*6};
@@ -40,7 +44,7 @@ for(const id of ids){
   for(let i=0;i<2;i++)actor('allied-ship-'+i,i?'PapuaClass':'MusaiClassLateType',{x:6+i*8,y:height-16},0,true,'allies');
  }
  for(let i=0;i<3;i++)actor('ally-'+i,zeon?(space?'MS_06F2':'MS_06J'):'RGM_79',{x:10+i*2,y:height-14},0,i===0,'allies');
- const briefing=city?'城区道路仍然完整，居民区保持秩序。沿主干道推进，吉翁巡逻队正在向这里集结。':recon?'暴雪正在覆盖平原。保持无线电联络，确认标记炮台的位置再撤回，不要提前摧毁侦察目标。':salvage?'试验记录就在沿岸打捞站。掩护回收队接近目标，拿到资料后沿海岸通道撤回。':space?'联邦截击队接近集结宙域。各舰保持掩护，打开南侧撤离通道！':coastal?'沿岸巡逻队封锁了运输通道。清除目标部队，接应后方运输队。':'敌军封锁了前方道路。沿雪线推进，清除指定阻击部队，后续小队将从侧翼支援。';
+ const briefing=id==='zeon-18'?'联邦的新型MS就在北极基地内。歼灭新型机小队并摧毁基地，两项目标都必须完成。':city?'城区道路仍然完整，居民区保持秩序。沿主干道推进，吉翁巡逻队正在向这里集结。':recon?'暴雪正在覆盖平原。保持无线电联络，确认标记炮台的位置再撤回，不要提前摧毁侦察目标。':salvage?'试验记录就在沿岸打捞站。掩护回收队接近目标，拿到资料后沿海岸通道撤回。':space?'联邦截击队接近集结宙域。各舰保持掩护，打开南侧撤离通道！':coastal?'沿岸巡逻队封锁了运输通道。清除目标部队，接应后方运输队。':'敌军封锁了前方道路。沿雪线推进，清除指定阻击部队，后续小队将从侧翼支援。';
  m.events.push({id:'briefing',name:'作战简报',when:{type:'start'},actions:[{type:'dialogue',lines:[{actor:'ally-0',name:zeon?'吉翁前线指挥部':'联邦前线指挥部',text:briefing}]},{type:'message',text:task.rulesText||task.objectiveText}]});
  for(let wave=1;wave<Math.ceil(total/batch);wave++){
   const actors=m.actors.filter(a=>a.id.startsWith('enemy-')&&Number(a.id.slice(6))>=wave*batch&&Number(a.id.slice(6))<(wave+1)*batch).map(a=>a.id);
@@ -86,4 +90,4 @@ for(const id of ids){
 const catalogFile=path.join(root,'assets/unit-catalog.json'),catalog=JSON.parse(fs.readFileSync(catalogFile));
 for(const id of ids){const ref='maps/missions/'+id.replace('-','_')+'.json';if(!catalog.maps.includes(ref))catalog.maps.push(ref);}
 fs.writeFileSync(catalogFile,JSON.stringify(catalog,null,2)+'\n');
-console.log('Built '+ids.length+' liaison operations.');
+console.log('Built '+(process.argv.includes('--only')?1:ids.length)+' liaison operations.');

@@ -267,6 +267,13 @@
             "efsf-28"
           ],
           "text": "任务模式：接取后解锁 mission_efsf_29\n\n开始：\n听好了佣兵头子，这次的委托特别重要。\r\n我猜你已经听说了那群残党搞了什么事。\r\n也许你参与其中，但我们不在乎。\r\n这次他们想重演悉尼的灾难，这群该死的恐怖分子。\r\n他们这群混蛋想砸的地方是我们的辖区。\r\n阻止他们那群混蛋！！！\n\n任务目标：20回合内击溃敌方所有战舰\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"efsf-29\",\n  \"era\": \"UC_0079_T2\",\n  \"kind\": \"mission\",\n  \"missionId\": \"mission_efsf_29\",\n  \"required\": 1,\n  \"progressVersion\": 2,\n  \"requires\": [\n    \"efsf-28\"\n  ],\n  \"objective\": \"20回合内击溃敌方所有战舰\",\n  \"money\": 44000,\n  \"affinity\": 100,\n  \"inventory\": {},\n  \"objectiveText\": \"20回合内击溃敌方所有战舰\",\n  \"licensePlan\": \"Tech_EFSF_0079_T2_GPProject\",\n  \"rulesText\": \"20回合内击溃全部4艘敌舰（含格万赞级）；敌方战舰不再增援。\"\n}\n\n完成：\n干的好佣兵们，也许这次我应该叫你们大英雄？\n不论如何，你们阻止了这次灾难，但这次真的玩大了。\n需要有人承担这场灾难的责任，不不不，肯定不是你们。\n那支实验部队的舰长被我们推出去担责了。\n放心，我们也不至于那么冷血，他在里面老老实实呆个几年就能出来了。\n那支部队解散了，这些装备配属权回到我们手里了。\n让我们老老实实做生意吧。"
+        },
+        {
+          "id": "efsf-30",
+          "name": "天神射手",
+          "status": "无需调整",
+          "requires": [],
+          "text": "条件：合约模式 · N7以上 · UC_0079_T2 · 敌军：ZEON · 地面\n\n开始：\n啊，你来了，佣兵头子\n你知道专家和业余爱好者的区别在哪里吗？以正确的方式达成目标的能力。\n使用非常规手段在远距离猎杀敌人就是这样的例子，猎杀对象不是那些吉翁的残兵败将，而是和你一样精干敏锐的战士……重要的不只是MS和配件的选择，具备成为真正狙击手的潜力。但仍然需要加以试炼，检验你真正的成色。只要你不怕，就完成任务吧。\n\n任务目标：使用三台狙击型吉姆Ⅱ在三格以外累计狙杀60台吉翁MS（0/60）\n\n逻辑与奖励配置（单位编号为项目实际ID）：\n{\n  \"id\": \"efsf-30\",\n  \"number\": 30,\n  \"name\": \"天神射手\",\n  \"contactId\": \"efsf\",\n  \"kind\": \"kills\",\n  \"difficulty\": 7,\n  \"era\": \"UC_0079_T2\",\n  \"enemyFaction\": \"ZEON\",\n  \"ground\": true,\n  \"environment\": \"ground\",\n  \"required\": 60,\n  \"progressVersion\": 1,\n  \"requires\": [],\n  \"money\": 34000,\n  \"supplies\": 1500,\n  \"affinity\": 100,\n  \"inventory\": {\n    \"RGM_79SP2\": 3\n  },\n  \"rewardUnitLevel\": 6,\n  \"requiredAttackerUnit\": \"RGM_79SP2\",\n  \"requiredDeployedCount\": 3,\n  \"minKillDistance\": 4,\n  \"ownKillsOnly\": true,\n  \"objectiveText\": \"使用三台狙击型吉姆Ⅱ在三格以外累计狙杀60台吉翁MS\",\n  \"rulesText\": \"至少编入并部署3台狙击型吉姆Ⅱ；只统计本人这些机体在距离大于3格时的击毁，可跨局累计。\"\n}\n\n完成：\n这份战报足够说明问题了。机器交给懂得用它们的人才不算浪费，这三台整备好的狙击型吉姆Ⅱ归你。"
         }
       ],
       "portrait": {

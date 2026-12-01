@@ -390,3 +390,21 @@ test("completed progress recovers delivery without rechecking changed prerequisi
  assert.equal(C.normalize([{id:task.id,status:'accepted',progress:0,progressVersion:task.progressVersion}])[0].status,'accepted');
  assert.equal(C.normalize([{id:task.id,status:'accepted',progress:1,progressVersion:task.progressVersion-1}])[0].status,'accepted');
 });
+
+
+test('updated contact rewards persist supplies, max-level snipers and correctly counted temporary units',()=>{
+ const C=require('../shared/contact-tasks');
+ for(const id of ['zeon-13','zeon-16','zeon-18','zeon-21','zeon-26','efsf-30']){
+  const task=C.byId.get(id),initial=funded().E.snapshot();
+  initial.contactIntro=true;initial.merchantIntros.zeon=true;
+  initial.contactTasks=C.tasks.filter(t=>t.id!==id).map(t=>({id:t.id,status:'claimed',progress:t.required}));
+  const {E}=load(initial);E.acceptContactTask(id);
+  for(const [unitId,count] of Object.entries(task.grant||{}))assert.equal(E.snapshot().storage.deliveries.filter(u=>u.unitId===unitId&&u.contactLoan===id).length,count);
+  const before=E.snapshot();E.creditAward({id:'new-task-'+id,matchId:'new-task-'+id,money:0,supplies:0,contactProgress:[{id,amount:task.required}]});
+  E.completeContactTask(id);const after=E.snapshot();
+  assert.equal(after.money-before.money,task.money);assert.equal(after.supplies-before.supplies,task.supplies||0);
+  if(id==='efsf-30'){const units=after.storage.deliveries.filter(u=>u.unitId==='RGM_79SP2');assert.equal(units.length,3);assert(units.every(u=>u.unitGrowth.level===6));}
+  if(task.reclaim)assert(![...after.storage.units,...after.storage.ships,...after.storage.deliveries].some(u=>u.contactLoan===id));
+  const restored=load(after).E;assert.equal(restored.snapshot().supplies,after.supplies);assert.throws(()=>restored.completeContactTask(id));
+ }
+});

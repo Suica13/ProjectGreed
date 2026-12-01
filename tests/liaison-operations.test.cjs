@@ -11,7 +11,7 @@ for(const id of ids)test(id+' gates entry, initializes native actors, spawns rei
  for(const e of map.mission.events)for(const a of e.actions)if(a.type==='spawn')M.spawn(room,G,a.actors);
  const n=room.game.units.length;for(const e of map.mission.events)for(const a of e.actions)if(a.type==='spawn')M.spawn(room,G,a.actors);assert.equal(room.game.units.length,n);
  const state=room.game.mission.commission,c=map.mission.commission;
- state.visited=(c.nodes||[]).map(n=>n.id);for(const u of room.game.units)if(u.missionGroup==='targets')u.hp=0;
+ state.visited=(c.nodes||[]).map(n=>n.id);for(const u of room.game.units)if(['targets',...(c.targetGroups||[])].includes(u.missionGroup))u.hp=0;
  const player=room.game.units[0];if(c.extraction)Object.assign(player,{x:c.extraction.x+2,y:c.extraction.y+2});
  assert(M.commissions.progress(room,G).complete,id);M.commissions.poll(room,G);assert.equal(room.game.mission.requestedWinner,0);
  room.game.winner=0;assert.deepEqual(M.reward(room,G),{money:0,supplies:0,inventory:{}});assert.equal(M.technologyReward(room,G),0);assert.equal(M.commissions.commissionProgress(room,G,host)[0].id,id);
@@ -21,8 +21,8 @@ test('snow maps retain intact houses, fixed northern weather and sixteen turrets
  assert(city.tiles.flat().filter(t=>t==='residential').length>500);assert(city.tiles.flat().filter(t=>t==='rubble').length<30);
  assert.equal(city.climate.hemisphere,'north');assert.equal(city.climate.weather.allowed[0],'snow');assert.equal(plain.climate.weather.allowed[0],'blizzard');assert.equal(plain.mission.commission.nodes.length,5);assert.equal(plain.mission.actors.filter(a=>a.stationary).length,16);
 });
-test('Zeon has fourteen later tasks and five stages without dependency cycles',()=>{
- const line=C.tasks.filter(t=>t.contactId==='zeon');assert.equal(line.filter(t=>t.number>=12).length,14);assert.equal(line.filter(t=>t.missionId).length,5);
+test('Zeon has fifteen later tasks and five stages without dependency cycles',()=>{
+ const line=C.tasks.filter(t=>t.contactId==='zeon');assert.equal(line.filter(t=>t.number>=12).length,15);assert.equal(line.filter(t=>t.missionId).length,5);
  const visited=new Set();function visit(t,stack=new Set()){assert(!stack.has(t.id));if(visited.has(t.id))return;stack.add(t.id);for(const id of t.requires)visit(C.byId.get(id),new Set(stack));visited.add(t.id);}line.forEach(t=>visit(t));
  for(const t of line.filter(t=>t.number>=12&&!t.missionId))assert(t.difficulty>=5&&t.difficulty<=10);
 });
@@ -44,4 +44,17 @@ test('task initial units and rewards persist in the depot and borrowed units can
  const before=E.snapshot();E.acceptContactTask('zeon-5');const after=E.snapshot();assert.equal(after.storage.units.length,before.storage.units.length);assert.equal(after.storage.deliveries.length,before.storage.deliveries.length+1);
  const loan=after.storage.deliveries.find(i=>i.contactLoan==='zeon-5');assert(loan);assert(E.isContactLoan(loan));assert(after.storage.deliveries.some(i=>i.unitId==='MS_06F'&&!i.contactLoan));
  const saved=codec.parse(store.get('projectgreed.economy.v1'));assert(saved.storage.deliveries.some(i=>i.contactLoan==='zeon-5'));
+});
+
+
+test('Cold Current requires both the new MS squad and Arctic base and credits two objectives',()=>{
+ const {room,host,map}=fixture('zeon-18');
+ assert.equal(map.mission.era,'UC_0079_T2');
+ assert.deepEqual(map.mission.commission.targetGroups,['targets','base']);
+ for(const event of map.mission.events)for(const a of event.actions)if(a.type==='spawn')M.spawn(room,G,a.actors);
+ for(const u of room.game.units)if(u.missionGroup==='targets')u.hp=0;
+ assert.equal(M.commissions.progress(room,G).current,1);assert(!M.commissions.progress(room,G).complete);
+ const base=room.game.units.find(u=>u.missionGroup==='base');assert(base);base.hp=0;
+ M.commissions.poll(room,G);assert.equal(room.game.mission.requestedWinner,0);
+ room.game.winner=0;assert.deepEqual(M.commissions.commissionProgress(room,G,host),[{id:'zeon-18',amount:2}]);
 });

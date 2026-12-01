@@ -992,5 +992,35 @@
     "objectiveText": "20回合内击溃敌方所有战舰",
     "licensePlan": "Tech_EFSF_0079_T2_GPProject",
     "rulesText": "20回合内击溃全部4艘敌舰（含格万赞级）；敌方战舰不再增援。"
+  },
+  {
+    "id": "efsf-30",
+    "number": 30,
+    "name": "天神射手",
+    "contactId": "efsf",
+    "kind": "kills",
+    "difficulty": 7,
+    "era": "UC_0079_T2",
+    "enemyFaction": "ZEON",
+    "ground": true,
+    "environment": "ground",
+    "required": 60,
+    "progressVersion": 1,
+    "requires": [],
+    "money": 34000,
+    "supplies": 1500,
+    "affinity": 100,
+    "inventory": {
+      "RGM_79SP2": 3
+    },
+    "rewardUnitLevel": 6,
+    "requiredAttackerUnit": "RGM_79SP2",
+    "requiredDeployedCount": 3,
+    "minKillDistance": 4,
+    "ownKillsOnly": true,
+    "objectiveText": "使用三台狙击型吉姆Ⅱ在三格以外累计狙杀60台吉翁MS",
+    "rulesText": "至少编入并部署3台狙击型吉姆Ⅱ；只统计本人这些机体在距离大于3格时的击毁，可跨局累计。",
+    "description": "啊，你来了，佣兵头子\n你知道专家和业余爱好者的区别在哪里吗？以正确的方式达成目标的能力。\n使用非常规手段在远距离猎杀敌人就是这样的例子，猎杀对象不是那些吉翁的残兵败将，而是和你一样精干敏锐的战士……重要的不只是MS和配件的选择，具备成为真正狙击手的潜力。但仍然需要加以试炼，检验你真正的成色。只要你不怕，就完成任务吧。",
+    "ending": "这份战报足够说明问题了。机器交给懂得用它们的人才不算浪费，这三台整备好的狙击型吉姆Ⅱ归你。"
   }
 ]

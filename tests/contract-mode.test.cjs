@@ -1918,3 +1918,50 @@ test("reward containers follow team fog visibility in both snapshot paths", (t) 
   assert.equal(C.visibleContainers({containers: boxes}, null).length, 2);
   assert.deepEqual(C.visibleContainers({containers: boxes}, {visibleCells: []}), []);
 });
+
+
+test("updated liaison two-stage contracts require both objectives and extraction", t => {
+ for (const [id,n,environment] of [['zeon-21',10,'space'],['zeon-26',8,'ground']]) {
+  const task=require('../shared/contact-tasks').byId.get(id);
+  const f=fixture(t,{difficulty:n,environment,faction:'EFSF',alliedFaction:'ZEON',contactTasks:[{id,status:'accepted',progressVersion:task.progressVersion}]});
+  const objectives=f.room.game.contract.objectives.filter(o=>o.contactTaskId===id);
+  assert.equal(objectives.length,2);assert(objectives.some(o=>o.type==='enemybase'));
+  objectives[0].status='completed';f.actor.contractExtracted=true;
+  assert.deepEqual(C.commissionProgress(f.room,G,f.member),[]);
+  objectives[1].status='completed';f.actor.contractExtracted=false;
+  assert.deepEqual(C.commissionProgress(f.room,G,f.member),[]);
+  f.actor.contractExtracted=true;
+  assert.deepEqual(C.commissionProgress(f.room,G,f.member),[{id,amount:2}]);
+ }
+});
+
+test("sniper commission requires three deployed own GM snipers and kills beyond three cells",t=>{
+ const id='efsf-30',f=fixture(t,{difficulty:7,contactTasks:[{id,status:'accepted',progressVersion:1}]});
+ const g=f.room.game,actor=f.actor;
+ actor.model=Object.keys(G.models).find(id=>G.models[id].prefabId==='RGM_79SP2');
+ Object.assign(actor,{x:3,y:3});
+ const target=g.units.find(u=>u.team===1&&G.modelOf(u).unitTags.includes('MS'));
+ let serial=0;
+ const kill=(x,from=actor)=>{const victim={...target,id:'sniper-victim-'+ ++serial,x,y:3};delete victim.contactKillRecorded;C.recordDefeat(f.room,G,from,victim,G.modelOf(victim));C.recordDefeat(f.room,G,from,victim,G.modelOf(victim));};
+ kill(12);assert.equal(C.commissionProgress(f.room,G,f.member)[0].amount,0);
+ g.units.push({...actor,id:'sniper-two'},{...actor,id:'sniper-three',deploymentStaged:true});
+ kill(12);assert.equal(C.commissionProgress(f.room,G,f.member)[0].amount,0);
+ delete g.units.at(-1).deploymentStaged;
+ kill(6);assert.equal(C.commissionProgress(f.room,G,f.member)[0].amount,0);
+ kill(7);assert.equal(C.commissionProgress(f.room,G,f.member)[0].amount,1);
+ g.contract.contactKillRecords.push({...g.contract.contactKillRecords.at(-1),id:'other-player',ownerId:'another'});
+ assert.equal(C.commissionProgress(f.room,G,f.member)[0].amount,1);
+});
+
+
+test("Gyan commission only credits the player's borrowed chassis",t=>{
+ const id='zeon-16',task=require('../shared/contact-tasks').byId.get(id),f=fixture(t,{difficulty:7,faction:'EFSF',alliedFaction:'ZEON',contactTasks:[{id,status:'accepted',progressVersion:task.progressVersion}]});
+ const actor=f.actor,g=f.room.game;actor.model='MS_15A__standard';actor.stockId='gyan-loan';
+ const W=require('../shared/warehouse');
+ f.member.storedUnits=W.profile([{id:'gyan-loan',unitId:'MS_15A',kitId:'standard',contactLoan:id}],G.models);
+ assert.equal(f.member.storedUnits[0].contactLoan,id);
+ const template=g.units.find(u=>u.team===1&&G.modelOf(u).unitTags.includes('MS'));
+ const kill=key=>{const target={...template,id:key};delete target.contactKillRecorded;C.recordDefeat(f.room,G,actor,target,G.modelOf(target));};
+ kill('loan');actor.stockId='owned';kill('owned');
+ assert.deepEqual(C.commissionProgress(f.room,G,f.member),[{id,amount:1}]);
+});

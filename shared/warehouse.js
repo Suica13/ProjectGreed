@@ -111,7 +111,9 @@ const Warehouse = (() => {
       if (!model || typeof item.id !== "string" || item.id.length > 100 || ids.has(item.id))
         throw Error("库存单位状态无效");
       ids.add(item.id);
-      return { id: item.id, unitId: item.unitId, kitId: item.kitId, ...condition(item, model) };
+      if (item.contactLoan !== undefined && (typeof item.contactLoan !== "string" || !/^[a-z0-9-]{1,100}$/.test(item.contactLoan))) throw Error("临时单位任务标记无效");
+      return { id: item.id, unitId: item.unitId, kitId: item.kitId, ...condition(item, model),
+        ...(item.contactLoan ? {contactLoan:item.contactLoan} : {}) };
     });
   }
   function normalize(value, models, inventory, defaultKit) {

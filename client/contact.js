@@ -128,7 +128,7 @@ window.ContactUI = (() => {
       conditions: [
         I18n.text("合约模式"),
         "N" + task.difficulty + I18n.text("以上"),
-        task.era?.startsWith("UC_0079") ? "0079" : task.era ? task.era.replace("UC_", "").replaceAll("_", "") : ContactTasks.contactId(task)==="anaheim" ? "当前年代" : "0079",
+        task.era === "UC_0079_T2" ? "0079T2" : task.era?.startsWith("UC_0079") ? "0079" : task.era ? task.era.replace("UC_", "").replaceAll("_", "") : ContactTasks.contactId(task)==="anaheim" ? "当前年代" : "0079",
         I18n.text(task.anyEnemyFaction ? "阵营不限" : task.enemyFaction === "NONE" ? "武装介入" : "敌军：" + (Rules.factionInfo[task.enemyFaction || "ZEON"]?.name || task.enemyFaction)),
         ...(task.ground ? [I18n.text("地面")] : task.environment === "space" ? [I18n.text("宇宙")] : []),
       ].join(" · "),
@@ -284,7 +284,7 @@ window.ContactUI = (() => {
           img = element("img");
         img.src = unitIcon(modelId);
         img.alt = "";
-        row.append(img, element("span", "", m.name + (temporary ? I18n.text("(临时单位)") : "") + " ×" + count));
+        row.append(img, element("span", "", m.name + (temporary ? I18n.text("(临时单位)") : task.rewardUnitLevel ? "（LV"+task.rewardUnitLevel+"）" : "") + " ×" + count));
         group.append(row);
       }
       return group;
