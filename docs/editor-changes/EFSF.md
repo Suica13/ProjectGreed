@@ -11,6 +11,7 @@
 
 | 时间（日本时间） | 来源IP | 单位 | 修改对象 | 修改内容 | 详细日志 |
 |---|---|---|---|---|---|
+| 2026-12-02 00:18:50 | local | 重型全装甲7号机（HFA_78_3_SUPPLY） | 单位特例 | /stats/hp：68750 → 150000 | [JSON](../../server-data/editor-changes/2026-12-02/2026-12-01T15-18-50-268Z-101fe914-cc87-4826-9ecd-8aff5bd6db07.json) |
 | 2026-12-01 02:16:27 | local | 重型全装甲7号机（HFA_78_3_SUPPLY） | 单位特例 | /weapons/EF_HFA_78_3_BeamCannon_Double/en：0 → 80<br>/weapons/EF_HFA_78_3_BodyMS/en：0 → 50<br>/weapons/EF_HFA_78_3_MegaBeamCannon/en：0 → 160 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T17-16-27-523Z-3572a88f-b846-4432-939d-f36c8604b7d3.json) |
 | 2026-12-01 00:36:46 | local | 苍白骑士&#91;宇宙战规格&#93;（RX_80PR_SpaceType） | 单位特例 | /weapons/EF_Minigun/attackRounds：2 → 1<br>/weapons/EF_Minigun_L/attackRounds：2 → 1 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T15-36-46-217Z-e2f6fb85-d3e1-4fb0-a40d-6647cecd24a9.json) |
 | 2026-12-01 00:25:35 | local | 枪手高达（RX_78SP） | 单位特例 | /weapons/EF_RX_78SP_BR_Sniper_Aim/damageComponents/beam：6000 → 12500<br>/weapons/EF_RX_78SP_BR_Sniper_Aim/damageComponents/beamAP：6000 → 9200 | [JSON](../../server-data/editor-changes/2026-12-01/2026-11-30T15-25-35-288Z-66250fdf-5acc-489e-8280-043b34200953.json) |

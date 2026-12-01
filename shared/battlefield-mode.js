@@ -3,6 +3,7 @@
 const BattlefieldMode = (() => {
   const siteControl = typeof SiteControl !== "undefined" ? SiteControl : require("./site-control.js");
   const defaultMapId = "battlefield_newcity";
+  const rewardMultiplier = 0.5;
   const captureRadius = 2,
     baseRadius = captureRadius + 2,
     rebuildDelay = 10;
@@ -29,12 +30,12 @@ const BattlefieldMode = (() => {
   }
   function defeatReward(cost, assist = false, facility = null) {
     const money = (facility ? facility.money / (assist ? 2 : 1) : cost / (assist ? 4 : 2)) *
-      (assist ? 1 : 1.5);
+      (assist ? 1 : 1.5) * rewardMultiplier;
     return { money, supplies: money * 1.5 };
   }
   function baseDamageReward(settings, team) {
     const level = eraData.weight(settings.battlefieldTeams?.[team]?.era) - 1;
-    const money = 500 + 250 * Math.max(0, level);
+    const money = (500 + 250 * Math.max(0, level)) * rewardMultiplier;
     return { money, supplies: money * 1.5 };
   }
   function rebuildFacilities(G, game) {
@@ -121,9 +122,9 @@ const BattlefieldMode = (() => {
           // Compatibility only; normal PMC formations have no single-unit cap.
           unitCostLimit: 250,
           unitLimit: 18,
-          money,
-          supplies: round(money * 1.5),
-          technology: round((1000 + 1000 * progress) * factor),
+          money: money * rewardMultiplier,
+          supplies: round(money * 1.5) * rewardMultiplier,
+          technology: round((1000 + 1000 * progress) * factor) * rewardMultiplier,
         });
       });
     }),
@@ -168,15 +169,15 @@ const BattlefieldMode = (() => {
     const round = (value) => Math.round(value / 25) * 25;
     const money = round((5000 + 10000 * progress) * factor) * 2;
     return {
-      money,
-      supplies: round(money * 1.5),
-      technology: round((1000 + 1000 * progress) * factor),
+      money: money * rewardMultiplier,
+      supplies: round(money * 1.5) * rewardMultiplier,
+      technology: round((1000 + 1000 * progress) * factor) * rewardMultiplier,
     };
   }
   function captureReward(settings, team) {
     const era = settings.battlefieldTeams?.[team]?.era || "UC_0079_T2";
     const money = { "UC_0079_T1": 500, "CE_0071_T1": 500, "UC_0079_T2": 750, "UC_0087_T1": 1000, "UC_0087_T2": 1500 }[era];
-    return { money, supplies: money * 1.5 };
+    return { money: money * rewardMultiplier, supplies: money * 1.5 * rewardMultiplier };
   }
   function technologyReward(settings, team, won, activity = 1) {
     return (
@@ -389,7 +390,7 @@ const BattlefieldMode = (() => {
         maximum -
           state.losses[team] -
           (state.controlLosses?.[team] || 0) -
-          Math.floor((maximum * state.baseDamage[team]) / state.initialBaseHP[team]),
+          Math.floor(maximum * 0.25 * (state.basesTotal[team] - state.basesAlive[team])),
       ),
     );
     if (game.winner !== null) return;
@@ -737,6 +738,7 @@ const BattlefieldMode = (() => {
     return G.aiChoice(game, unit);
   }
   return {
+    rewardMultiplier,
     blockedCells,
     containsSite,
     baseRadius,

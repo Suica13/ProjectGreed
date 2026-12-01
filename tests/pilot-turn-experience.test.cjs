@@ -83,6 +83,7 @@ for (const mode of ["quick", "battlefield", "mission"])
   test(`XP is authoritative in the current turn before settlement: ${mode}`, async (t) => {
     const f = fixture(t, mode),
       { room, actor, target, pilot } = f;
+    actor.stockId = "xp-test-stock";
     target.pilot = G.pilots.createCustom("custom-round-casualty", "Casualty");
     for (let i = 0; i < room.seats.length; i++)
       if (room.seats[i]?.bot && G.seatTeam(i) === 0) room.turnDone[i] = true;
@@ -110,7 +111,7 @@ for (const mode of ["quick", "battlefield", "mission"])
       G.pilots.combatExperience(
         G.modelOf(actor).cost,
         G.modelOf(target).cost,
-        mode === "quick" ? 0.1 : 1,
+        mode === "quick" ? 0.1 : mode === "battlefield" ? 0.5 : 1,
       ),
     );
     assert.equal(snapshot.rewardsSettled, false);
@@ -120,8 +121,9 @@ for (const mode of ["quick", "battlefield", "mission"])
     assert.equal(store.pilots[0].experience, actor.pilot.experience);
     assert.equal(G.pilots.creditAwards(store, snapshot.pilotAwards, { settled: true }), false);
     if (mode === "battlefield") {
-      const reserve = room.game.battlefield.reserves.find((r) => r.template.pilot?.id === pilot.id);
-      assert.equal(reserve.template.pilot.experience, actor.pilot.experience);
+      assert.deepEqual(room.game.battlefield.reserves, []);
+      const xp = room.unitExperience.filter(r => r.stockId === actor.stockId);
+      assert.equal(xp.reduce((sum, r) => sum + r.points, 0), award.experiencePoints);
     }
   });
 

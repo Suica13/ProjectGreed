@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "101fe914-cc87-4826-9ecd-8aff5bd6db07",
+  "timestamp": "2026-12-01T15:18:50.268Z",
+  "localTimestamp": "2026-12-02 00:18:50",
+  "timeZone": "Asia/Tokyo",
+  "operation": "unit",
+  "target": {
+    "id": "HFA_78_3_SUPPLY",
+    "newId": "HFA_78_3_SUPPLY",
+    "name": "重型全装甲7号机"
+  },
+  "source": {
+    "ip": "local"
+  },
+  "beforeRevision": "198b4ae50ed29052456e6d5c86ee3b3c719a663f185423e1c5692b817cba15f3",
+  "units": [
+    {
+      "id": "HFA_78_3_SUPPLY",
+      "previousId": "HFA_78_3_SUPPLY",
+      "name": "重型全装甲7号机",
+      "factions": [
+        "EFSF"
+      ],
+      "faction": "EFSF",
+      "previousName": "重型全装甲7号机",
+      "file": "assets/units/HFA_78_3_SUPPLY/unit.json",
+      "changes": [
+        {
+          "path": "/stats/hp",
+          "kind": "replaced",
+          "beforeExists": true,
+          "afterExists": true,
+          "before": 68750,
+          "after": 150000
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "file": "shared/editor-adjustments.json",
+      "changes": [
+        {
+          "path": "/units/HFA_78_3_SUPPLY/~1stats~1hp",
+          "kind": "replaced",
+          "beforeExists": true,
+          "afterExists": true,
+          "before": 23750,
+          "after": 105000
+        }
+      ]
+    }
+  ],
+  "logFile": "server-data/editor-changes/2026-12-02/2026-12-01T15-18-50-268Z-101fe914-cc87-4826-9ecd-8aff5bd6db07.json",
+  "afterRevision": "f150065fdc56cc3713eeb3a9d20276749d54161838e7b5c430c56e10b7004ab0"
+}

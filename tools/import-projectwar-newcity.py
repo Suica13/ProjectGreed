@@ -26,8 +26,8 @@ def nearest(x,y,area=None,size=3):
  return min(choices,key=lambda p:((p[0]-x)**2+(p[1]-y)**2,p[1],p[0]))
 # Authored road cells. Facilities and point anchors occupy ONE cell; their
 # capture/support radii are independent and must not displace their artwork.
-base_cells={'base-A':(7,3),'base-B':(7,9),'base-C':(7,15),
-            'base-X':(22,3),'base-Y':(22,9),'base-Z':(22,15)}
+base_cells={'base-A':(3,3),'base-B':(3,7),'base-C':(3,13),
+            'base-X':(27,3),'base-Y':(27,7),'base-Z':(27,13)}
 point_cells={'point-1':(9,4),'point-2':(20,4),'point-7':(14,7),
              'point-10':(9,16),'point-11':(20,16)}
 facilities=[];points=[]

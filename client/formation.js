@@ -2216,43 +2216,12 @@ const Formation = (() => {
       return false;
     }
   }
-  let reserveAcknowledgment = "";
-  async function checkBattlefieldReserves(entries, proceed) {
-    if (Net.snapshot?.settings.mode !== "battlefield") return proceed();
-    const counts = new Map();
-    for (const entry of entries) counts.set(entry.unitId, (counts.get(entry.unitId) || 0) + 1);
-    const signature =
-      (Net.snapshot?.matchId || Net.room || "") +
-      JSON.stringify([...counts].map(([id, count]) => [id, count, Economy.quantity(id)]));
-    if (signature === reserveAcknowledgment) return proceed();
-    const missing = [...counts].filter(([id, count]) => Economy.quantity(id) - count < 2);
-    if (
-      missing.length &&
-      !(await GameDialog.confirm("以下单位没有预备库存，确定要准备吗？", {
-        title: "预备库存不足",
-        items: missing.map(
-          ([id, count]) =>
-            (UnitModels[Economy.defaultModel(id)]?.name || id) +
-            " · 出击 " +
-            count +
-            " · 备用 " +
-            Math.max(0, Economy.quantity(id) - count),
-        ),
-        confirmText: "确定准备",
-      }))
-    )
-      return;
-    reserveAcknowledgment = signature;
-    return proceed();
-  }
   function checkLicenses(entries, proceed) {
     const stock = new Map(storedItems().filter((item) => !item.destroyed).map((item) => [item.id, item]));
     if (entries.some((entry) => !entry.stockId || stock.get(entry.stockId)?.unitId !== entry.unitId || stock.get(entry.stockId)?.kitId !== entry.kitId)) {
       GameDialog.alert("编组包含不在格纳库中的单位，请重新编组。");
       return;
     }
-    const originalProceed = proceed;
-    proceed = () => checkBattlefieldReserves(entries, originalProceed);
     const quick = Net.snapshot?.settings.mode === "quick";
     if (
       quick

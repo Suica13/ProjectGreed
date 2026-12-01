@@ -4,8 +4,8 @@ const base=G.models.RGM_79__beam_spray;
 function economy(saved){const data=new Map(saved?[['projectgreed.economy.v1',JSON.stringify(saved)]]:[]);let fail=false;const c=vm.createContext({require:require('module').createRequire(path.resolve('shared/economy.js')),module:{exports:{}},structuredClone,ART:G.catalog,localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>{if(fail)throw Error('disk full');data.set(k,v)},removeItem:k=>data.delete(k)}});vm.runInContext(fs.readFileSync('shared/economy.js','utf8'),c);return {E:c.module.exports,fail:()=>fail=true};}
 const level=(n,trait=null,elite=null)=>({level:n,experience:0,trait,elite});
 test('separate COST thresholds, surplus and immutable selections',()=>{
- let g=U.normalize();for(const [i,mult]of [3,9,15,30,50].entries()){assert.equal(U.required(g,base),base.cost*mult);g=U.gain(g,base.cost*mult,base);assert.equal(g.level,i+2);assert.equal(g.experience,0);}
- assert.equal(U.required(g,base),0);assert.deepEqual(U.gain(g,999,base),g);assert.equal(U.gain(null,base.cost*12+3,base).experience,3);
+ let g=U.normalize();for(const [i,mult]of [1.5,4.5,7.5,15,25].entries()){const needed=Math.round(base.cost*mult);assert.equal(U.required(g,base),needed);g=U.gain(g,needed,base);assert.equal(g.level,i+2);assert.equal(g.experience,0);}
+ assert.equal(U.required(g,base),0);assert.deepEqual(U.gain(g,999,base),g);assert.equal(U.gain(null,Math.round(base.cost*1.5)+Math.round(base.cost*4.5)+3,base).experience,3);
  assert.throws(()=>U.choose(null,'trait','hp'));g=U.choose(g,'trait','hp');assert.throws(()=>U.choose(g,'trait','en'));assert.equal(U.choose(g,'elite','guts').elite,'guts');
 });
 test('legacy slots are returned to inventory without repairing chassis',()=>{
@@ -24,7 +24,7 @@ test('category caps and physical level are enforced by formation rules',()=>{
  assert.equal(G.validateFormation([{unitId:'RGM_79',kitId:'beam_spray',unitGrowth:level(2),plugins:['frame','antenna']}],Infinity).length,1);
 });
 test('trait scaling, elite attributes and base-cost requirements',()=>{
- for(const trait of U.traits){const m=P.apply(base,[],level(6,trait.id));assert(Number.isFinite(m.cost));assert.equal(U.required(level(5,trait.id),base),base.cost*50);}
+ for(const trait of U.traits){const m=P.apply(base,[],level(6,trait.id));assert(Number.isFinite(m.cost));assert.equal(U.required(level(5,trait.id),base),base.cost*25);}
  assert.equal(U.effects(level(2,'hp')).hpPercent,.05);assert(Math.abs(U.effects(level(6,'hp')).hpPercent-.15)<1e-9);
  assert.equal(P.apply(base,[],level(6,null,'bird_eye')).sensors.sight,Math.round(base.sensors.sight*1.25));
  assert.equal(P.apply(base,[],level(6,null,'mobile_warrior')).speed,Math.round(base.speed*1.05));

@@ -7,7 +7,7 @@ test('NewCity is the only offered battlefield and preserves the source bases and
  const map=G.getMap(B.defaultMapId);M.validate(map.tileMap);B.validateMap(map);assert.equal(map.width,30);assert.equal(map.height,19);assert.equal(map.tileMap.spawns.length,10);assert.equal(map.tileMap.tileWidth,40);
  assert.deepEqual(map.battlefield.points.map(p=>p.id),source.points.map(p=>p.id));
  for(const team of [0,1])assert.equal(map.battlefield.facilities.filter(f=>f.team===team&&f.type==='base').length,3);
- assert.deepEqual(map.battlefield.facilities.map(b=>[b.x,b.y]),[[7,3],[7,9],[7,15],[22,3],[22,9],[22,15]]);
+ assert.deepEqual(map.battlefield.facilities.map(b=>[b.x,b.y]),[[3,3],[3,7],[3,13],[27,3],[27,7],[27,13]]);
  assert.deepEqual(map.battlefield.points.map(p=>[p.x,p.y]),[[9,4],[20,4],[14,7],[9,16],[20,16]]);
  const occupied=new Set();
  for(const site of [...map.battlefield.facilities,...map.battlefield.points]){
@@ -26,7 +26,14 @@ test('destroyed player formations never redeploy, including legacy queued reques
  const g=game(),actor=g.units.find(u=>G.ownerOf(u)===2);actor.hp=0;g.battlefield.reserves=[{id:actor.id,ownerSeat:2,readyRound:0,request:{siteId:'base:base-A',arrivalRound:0}}];B.sync(G,g);assert.deepEqual(g.battlefield.reserves,[]);assert.throws(()=>B.requestDeployment(G,g,2,actor.id,'base:base-A'),/不允许重新部署/);g.round=20;B.advance(G,g);assert.equal(g.units.filter(u=>G.ownerOf(u)===2&&u.hp>0).length,0);
 });
 test('three headquarters remain required when strength survives; strength attrition and round limit still decide results',()=>{
- const g=game(),bases=g.units.filter(u=>u.team===0&&u.facility?.type==='base');bases[0].hp=0;B.sync(G,g);assert.equal(g.winner,null);assert.deepEqual(g.battlefield.basesAlive,[2,3]);assert(g.battlefield.strength[0]<g.battlefield.maximum[0]);bases[1].hp=0;B.sync(G,g);assert.equal(g.winner,null);bases[2].hp=0;B.sync(G,g);assert.equal(g.winner,1);
+ const g=game(),bases=g.units.filter(u=>u.team===0&&u.facility?.type==='base'),maximum=g.battlefield.maximum[0];
+ bases[0].hp=Math.floor(bases[0].hp/2);B.sync(G,g);assert.equal(g.battlefield.strength[0],maximum);
+ for(let i=0;i<3;i++){
+  bases[i].hp=0;B.sync(G,g);assert.equal(g.battlefield.strength[0],maximum*(1-(i+1)*.25));
+  assert.equal(g.winner,i===2?1:null);assert.equal(g.battlefield.basesAlive[0],2-i);
+  B.sync(G,g);assert.equal(g.battlefield.strength[0],maximum*(1-(i+1)*.25));
+ }
+
  const depleted=game();depleted.battlefield.losses[1]=depleted.battlefield.maximum[1];B.sync(G,depleted);assert.equal(depleted.winner,0);assert.equal(depleted.battlefield.basesAlive[1],3);
  const timed=game();timed.battlefield.completed=100;timed.battlefield.losses[0]=100;B.sync(G,timed);assert.equal(timed.winner,1);assert.equal(timed.battlefield.result,'time-limit');
 });

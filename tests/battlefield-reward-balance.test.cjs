@@ -1,0 +1,21 @@
+﻿const test=require("node:test"),assert=require("node:assert/strict");
+const B=require("../shared/battlefield-mode"),E=require("../shared/battle-economy");
+test("battlefield all reward sources are halved before existing settlement rounding",()=>{
+ const settings={mode:"battlefield",costLimit:1500,unitLimit:18,battlefieldTeams:[{era:"UC_0079_T1"},{era:"UC_0079_T1"}]};
+ assert.deepEqual(B.baseReward(settings,0),{money:5000,supplies:7500,technology:500});
+ const preset=B.roomPreset(settings);
+ for(const key of ["money","supplies","technology"])assert.equal(preset[key],B.baseReward(settings,0)[key]);
+ assert.deepEqual(B.captureReward(settings,0),{money:250,supplies:375});
+ assert.deepEqual(B.baseDamageReward(settings,0),{money:250,supplies:375});
+ assert.deepEqual(B.defeatReward(1000),{money:375,supplies:562.5});
+ assert.deepEqual(B.defeatReward(1000,true),{money:125,supplies:187.5});
+ assert.deepEqual(B.defeatReward(0,false,B.facilityReward(1)),{money:300,supplies:450});
+ assert.deepEqual(B.defeatReward(0,true,B.facilityReward(1)),{money:100,supplies:150});
+ assert.equal(B.technologyReward(settings,0,null),500);
+ assert.equal(B.technologyReward(settings,0,true),550);
+ assert.equal(B.technologyReward(settings,0,false),550);
+ assert.equal(B.technologyReward(settings,0,true,2),1100);
+ assert.equal(E.rates("PMC","battlefield").experience,B.rewardMultiplier);
+ assert.equal(E.rates("PMC","quick").experience,.1);
+ for(const mode of ["mission","contract","campaign"])assert.equal(E.rates("PMC",mode).experience,1);
+});

@@ -27,10 +27,8 @@ for (const width of [1600, 390])
     expect(await page.evaluate(() => Net.snapshot.you.seat)).toBe(2);
     expect(await page.locator("#removeSeatAI0, #removeSeatAI1").count()).toBe(0);
     await page.locator("#startRoomGame").click();
-    await page.getByRole("button", {name:"确定准备",exact:true}).click();
     await expect(page.locator("#confirmFinalFormation")).toBeVisible();
     await page.locator("#confirmFinalFormation").click();
-    await page.getByRole("button", {name:"确定准备",exact:true}).click();
     await expect(page.locator("#confirmDeployment")).toBeVisible();
     await page.locator("#confirmDeployment").click();
     await expect(page.locator("#battlefieldStatus")).toBeVisible();

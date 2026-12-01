@@ -1,7 +1,7 @@
 /* Persistent physical-chassis progression; no client-supplied combat multipliers. */
 "use strict";
 const UnitGrowth=(()=>{
- const thresholds=[0,3,9,15,30,50];
+ const thresholds=[0,1.5,4.5,7.5,15,25];
  const traits=[
   ['beam_shooter','光束射手','光束加成+2%，每级+1%'],['shell_shooter','实弹射手','实弹加成+2%，每级+1%'],
   ['melee','格斗特化','格斗加成+2%，每级+1%'],['shooting','射击特化','射击加成+2%，每级+1%'],

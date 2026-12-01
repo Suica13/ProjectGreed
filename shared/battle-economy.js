@@ -113,7 +113,7 @@ const BattleEconomy = (() => {
     const speed = mode === "quick" ? 0.1 : 1;
     return {
       currency: speed,
-      experience: speed,
+      experience: mode === "battlefield" ? 0.5 : speed,
     };
   }
   // Freeze input from the deployed roster, never the room budget or surviving army.

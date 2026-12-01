@@ -752,7 +752,7 @@
       "/stats/cost": 225
     },
     "HFA_78_3_SUPPLY": {
-      "/stats/hp": 23750,
+      "/stats/hp": 105000,
       "/stats/en": 320,
       "/stats/accuracy": 5,
       "/stats/speed": 32,
