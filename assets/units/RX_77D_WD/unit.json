@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 2,
+  "id": "RX_77D_WD",
+  "code": "RX-77D_WD",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini",
+  "materials": {
+    "textures": {
+      "RX-77D_WD_Crotch_1.png": "textures/RX-77D_WD_Crotch_1.png",
+      "RX-77D_WD_Body_1.png": "textures/RX-77D_WD_Body_1.png",
+      "RX-77D_WD_ArmL_1.png": "textures/RX-77D_WD_ArmL_1.png",
+      "RX-77D_WD_ArmR_1.png": "textures/RX-77D_WD_ArmR_1.png",
+      "RX-77D_WD_ShoulderL_1.png": "textures/RX-77D_WD_ShoulderL_1.png",
+      "RX-77D_WD_ShoulderR_1.png": "textures/RX-77D_WD_ShoulderR_1.png",
+      "RX-77D_WD_Head_1.png": "textures/RX-77D_WD_Head_1.png",
+      "RX-77D_WD_Foot_1.png": "textures/RX-77D_WD_Foot_1.png",
+      "RX-77D_WD_LegL_1.png": "textures/RX-77D_WD_LegL_1.png",
+      "RX-77D_WD_LegR_1.png": "textures/RX-77D_WD_LegR_1.png",
+      "GBO2_EF_100mmMG.png": "textures/GBO2_EF_100mmMG.png",
+      "RX-77D_WD_Cannon_1.png": "textures/RX-77D_WD_Cannon_1.png",
+      "MS.png": "textures/MS.png",
+      "GBO2_Boost_1.png": "textures/GBO2_Boost_1.png",
+      "GBO2_BoostReversing_1.png": "textures/GBO2_BoostReversing_1.png",
+      "BoostReversing_1.png": "textures/GBO2_BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RX-77D_WD_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RX-77D_WD_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RX-77D_WD_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RX-77D_WD_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Crotch",
+      "texture": "RX-77D_WD_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmL",
+      "texture": "RX-77D_WD_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmR",
+      "texture": "RX-77D_WD_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Boost",
+      "texture": "GBO2_Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "RX-77D_WD_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "EF_100mmMG_Double",
+      "texture": "GBO2_EF_100mmMG.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 1,
+        "y": 12
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "EF_100mmMG_Double_L",
+      "texture": "GBO2_EF_100mmMG.png",
+      "bone": "LeftArm",
+      "order": 5.5,
+      "scale": 1,
+      "scaleX": -1,
+      "rotation": 0,
+      "offset": {
+        "x": -1,
+        "y": 12
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RX-77D_WD_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RX-77D_WD_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "RX-77D_WD_Cannon",
+      "texture": "RX-77D_WD_Cannon_1.png",
+      "bone": "Body",
+      "order": 6,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": -2
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Head",
+      "texture": "RX-77D_WD_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "Common_Idle": "../../animations/RX_77D_WD__Common_Idle.json",
+    "OnMovingWalk": "../../animations/RX_77D_WD__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RX_77D_WD__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RX_77D_WD__OnMovingBoostReversing.json",
+    "Common_Daze": "../../animations/RX_77D_WD__Common_Daze.json",
+    "Common_Stagger": "../../animations/RX_77D_WD__Common_Stagger.json",
+    "Common_Stun": "../../animations/RX_77D_WD__Common_Stun.json",
+    "Guard": "../../animations/RX_77D_WD__Guard.json",
+    "Common_StandShoot_A": "../../animations/RX_77D_WD__Common_StandShoot_A.json",
+    "Common_Reload_B": "../../animations/RX_77D_WD__Common_Reload_B.json",
+    "Common_Melee_A": "../../animations/RX_77D_WD__Common_Melee_A.json",
+    "Common_Cannon_Shoot_A": "../../animations/RX_77D_WD__Common_Cannon_Shoot_A.json",
+    "Common_Push_A": "../../animations/RX_77D_WD__Common_Push_A.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 28000,
+    "en": 900,
+    "move": 6,
+    "mobility": 110,
+    "cost": 375,
+    "counterLimit": 1,
+    "accuracy": 130,
+    "partStructuralStrength": 120,
+    "partsBreakable": true,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 50,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 10,
+    "speed": 95
+  },
+  "attackBonuses": {
+    "melee": 10,
+    "shooting": 35,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 10,
+      "flat": 100
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 175
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 150
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 15
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "hp": 22500,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.35,
+    "turnSpeed": 1.65,
+    "reaction": 110,
+    "shooting": 135,
+    "melee": 110,
+    "nativeTags": [
+      "RX_77D",
+      "Unit",
+      "MS",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [],
+    "accuracy": 130,
+    "partStructuralStrength": 120,
+    "enBeforeReduction": 900,
+    "enCapacityMultiplier": 1,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 50,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "balanceStatus": "native-level",
+    "unitLevel": 1500,
+    "tacticalMoveBeforeBonus": 5,
+    "v17BaseHp": 22500,
+    "technologyEra": "UC_0079_T2",
+    "importedTechPage": 1,
+    "actionTurnSpeed": 1.65,
+    "mobilityMoveTarget": 6,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.45,
+      "boostSpeed": 1.25,
+      "turnSpeed": 1.3,
+      "reaction": 0,
+      "shooting": 110,
+      "melee": 105,
+      "initialization": "unitCategory=3, unitLevel=4,  baseHpMax=6000, baseMoraleMax=1000, baseEnergyMax=1250, baseDpMax=1000,  baseMoveSpeed=0.45, baseTurnSpeed=1.3, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.25, boostTurnSpeed=1.15, boostOverHeatMax=50, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=110, baseCqbLevel=105,  baseShellDef=15, baseBeamDef=5, baseCqbDef=10, baseDpDef=15, baseMoraleDef=15, baseSpDef=15,  shieldMax=0, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=120, cliftAdaptability=100, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=80, canEnteringAtmosphere=false,  baseActionPoint=2, baseMovePoint=10, slgAttackRange=175"
+    },
+    "referenceUnits": {
+      "stats": "RX_77D",
+      "handling": "RX_77D",
+      "unshielded": true
+    },
+    "technologyWeight": 2,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 0
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "量产型钢加农［WD］",
+  "localization": {
+    "zh": {
+      "name": "量产型钢加农［WD］"
+    },
+    "en": {
+      "name": "Guncannon Mass Production Type [WD]"
+    },
+    "ja": {
+      "name": "量産型ガンキャノン［WD］"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0079_T2"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_100mmMG_Double": {
+      "ref": "GBO2_EF_100mmMG_Double__lv1",
+      "overrides": {
+        "name": "双持100mm机枪",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Double.gw",
+          "barrels": [
+            {
+              "id": "EF_100mmMG_Double",
+              "x": 9,
+              "y": 26
+            },
+            {
+              "id": "EF_100mmMG_Double_L",
+              "x": -9,
+              "y": 26
+            }
+          ],
+          "entry": "action_Weapon0",
+          "package": "GundamWars_BattleOperation2_V5"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_100mmMG_Double",
+              "point": {
+                "x": -0.9999999999999991,
+                "y": -14
+              }
+            },
+            {
+              "layer": "EF_100mmMG_Double_L",
+              "point": {
+                "x": -1.0000000000000009,
+                "y": -14
+              }
+            }
+          ]
+        },
+        "muzzleEffects": [
+          "GBO2_RX_77D_WD_MG_Fire_1",
+          "GBO2_RX_77D_WD_MG_Fire_1"
+        ],
+        "localization": {
+          "zh": {
+            "name": "双持100mm机枪"
+          },
+          "en": {
+            "name": "Dual 100mm Machine Guns"
+          },
+          "ja": {
+            "name": "100mmマシンガン二挺"
+          }
+        },
+        "weaponClass": "machine_gun"
+      }
+    },
+    "Common_Cqb_A": {
+      "ref": "GBO2_Common_Cqb_A__lv2",
+      "overrides": {
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_A_Lv2.gw",
+          "barrels": [
+            {
+              "id": "Common_Cqb_A",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1",
+          "package": "GundamWars_BattleOperation2_V5"
+        },
+        "localization": {
+          "zh": {
+            "name": "格斗"
+          },
+          "en": {
+            "name": "Melee"
+          },
+          "ja": {
+            "name": "格闘"
+          }
+        },
+        "weaponClass": "melee",
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "Common_Push_A": {
+      "ref": "GBO2_Common_Push_A__lv2",
+      "overrides": {
+        "name": "冲撞",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/Common_Push_A_Lv2.gw",
+          "barrels": [
+            {
+              "id": "Common_Push_A",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon3",
+          "package": "GundamWars_BattleOperation2_V5"
+        },
+        "localization": {
+          "zh": {
+            "name": "冲撞"
+          },
+          "en": {
+            "name": "Tackle"
+          },
+          "ja": {
+            "name": "タックル"
+          }
+        },
+        "weaponClass": "melee",
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "SeasonedSniper",
+      "status": "review",
+      "source": "Template/Unit/Skills/SeasonedSniper.gw",
+      "name": "SeasonedSniper"
+    },
+    {
+      "id": "DefCmd",
+      "status": "review",
+      "source": "Template/Unit/Skills/DefCmd.gw",
+      "name": "DefCmd"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 75,
+      "weapons": [
+        "EF_100mmMG_Double",
+        "Common_Cqb_A",
+        "Common_Push_A"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      },
+      "primary": "EF_100mmMG_Double"
+    }
+  ],
+  "armamentSource": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini",
+  "iconReference": {
+    "unitId": "RX_77D",
+    "icon": "RX_77D.png",
+    "badge": "WD",
+    "placement": "bottom-left"
+  }
+}

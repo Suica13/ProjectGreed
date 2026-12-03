@@ -15,6 +15,15 @@ const TechnologyEras = (() => {
   const weight = value => weights[normalize(value)] || 0;
   const eras = Object.freeze(Object.keys(weights));
   const through = value => eras.filter(era => weight(era) <= weight(value));
-  return { weights, normalize, weight, eras, through };
+  function cargoEra(value) {
+    const era = normalize(value);
+    const match = /^(UC|CE|AD)_(\d+)_T\d+$/.exec(era || "");
+    return match ? match[1] + (match[1] === "CE" ? Number(match[2]) : match[2]) : "UC0079";
+  }
+  function cargoId(color, era) {
+    const suffix = cargoEra(era);
+    return color + (suffix === "UC0079" ? "" : "-" + suffix.toLowerCase());
+  }
+  return { weights, normalize, weight, eras, through, cargoEra, cargoId };
 })();
 if (typeof module !== "undefined") module.exports = TechnologyEras;

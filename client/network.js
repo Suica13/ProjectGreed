@@ -182,6 +182,7 @@ const Net = (() => {
     return JSON.stringify(context) === JSON.stringify(actionContext(snapshot));
   }
   function clearActions() {
+    window.BattleAssets?.cancelPreparation();
     clearTimeout(actionTimer);
     actionTimer = null;
     actionQueue.length = 0;
@@ -191,6 +192,7 @@ const Net = (() => {
     if (!n.awaiting || n.awaiting.id !== id) return false;
     clearTimeout(actionTimer);
     actionTimer = null;
+    if (!accepted) window.BattleAssets?.cancelPreparation();
     if (accepted) Deployment.dropAccepted(id);
     if (accepted) GameAudio.actionAccepted?.(n.awaiting.action,
       n.snapshot?.game?.units.find(unit => unit.id === n.awaiting.fields?.unitId));
@@ -245,8 +247,24 @@ const Net = (() => {
       !n.snapshot
     )
       return;
+    const next = actionQueue[0];
+    if (next.paintPending) return;
+    if (next.action === "confirm_formation" && next.fields.ready !== false &&
+        n.snapshot.phase === "assembly" && !next.painted) {
+      next.paintPending = true;
+      BattleAssets.beginPreparation();
+      // Two frames give the overlay a paint before profile serialization and
+      // the offline authority's synchronous map generation occupy this thread.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        next.paintPending = false;
+        next.painted = true;
+        drainActions();
+      }));
+      return;
+    }
     const intent = actionQueue.shift();
     if (!sameContext(intent.context)) {
+      if (intent.painted) BattleAssets.cancelPreparation();
       note("战局阶段已改变，未发送的操作已取消。");
       queueMicrotask(drainActions);
       return;

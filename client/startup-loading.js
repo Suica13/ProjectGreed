@@ -6,16 +6,25 @@ const StartupLoading = (() => {
   let completed = 0,
     total = 0,
     frame = null,
-    stopped = false;
+    stopped = false,
+    indeterminate = false;
   function paint() {
     frame = null;
     bar.max = Math.max(1, total);
+    if (indeterminate) {
+      bar.removeAttribute("value");
+      label.textContent = I18n.text("正在处理，请稍候…");
+      return;
+    }
     bar.value = completed;
     label.textContent =
       (total ? Math.floor((completed / total) * 100) : 0) + "% · " + completed + " / " + total;
   }
   let stageText = "正在加载单位贴图与特效…";
-  function begin(text) {
+  function begin(text, options = {}) {
+    cancelAnimationFrame(frame);
+    frame = null;
+    indeterminate = !!options.indeterminate;
     stopped = false;
     completed = total = 0;
     stageText = text;
@@ -28,6 +37,7 @@ const StartupLoading = (() => {
   }
   function progress(count, size) {
     if (stopped) return;
+    indeterminate = false;
     completed = count;
     total = size;
     document.getElementById("resourceLoadingStage").textContent = I18n.text(stageText);
@@ -36,6 +46,7 @@ const StartupLoading = (() => {
   function finish() {
     stopped = true;
     cancelAnimationFrame(frame);
+    indeterminate = false;
     completed = total;
     paint();
     bar.value = bar.max;

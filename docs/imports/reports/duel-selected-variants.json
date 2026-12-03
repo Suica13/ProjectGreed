@@ -1,0 +1,2524 @@
+[
+  {
+    "id": "RX_78HMT",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78HMT/RX-78HMT.ini",
+    "reference": {
+      "stats": "RX_78_2",
+      "handling": "RX_78_2",
+      "shield": "RX_78_2"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_FA_78_1_BR_RGM_79DO": {
+        "reference": [
+          "FA_78_1",
+          "EF_FA_78_1_BR"
+        ],
+        "payload": {
+          "DpDamage": 200.0,
+          "BeamDamage": 500.0,
+          "ProjectileSpeed": 10.0,
+          "ProjectileLife": 50.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Beam/EF_FA_78_1_BR_RGM_79DO.gw",
+          "barrel": "EF_FA_78_1_BR",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.2,
+          "firstShot": 0.0,
+          "lastShot": 0.0,
+          "firingEvents": 1,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_FA_78_1_BR_SetWeaponIndex",
+            "hiddenAction_EF_FA_78_1_BR_B1_Step_1",
+            "hiddenAction_EF_FA_78_1_BR_Fire_Step_1",
+            "hiddenAction_EF_FA_78_1_BR_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber_Lv2": {
+        "reference": [
+          "FA_78_1",
+          "EF_BeamSaber_A"
+        ],
+        "payload": {
+          "DpDamage": 1100.0,
+          "CqbDamage": 750.0,
+          "CqbBeamDamage": 375.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Lv2.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 2.1,
+          "firstShot": 0.7,
+          "lastShot": 1.75,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_A_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff",
+            "hiddenAction_Weapon1B",
+            "hiddenAction_EF_BeamSaber_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_Final"
+          ]
+        }
+      },
+      "EF_HeadVulcan_Lv2": {
+        "reference": [
+          "RX_78_2",
+          "Common_DoubleVulcan_MS"
+        ],
+        "payload": {
+          "DpDamage": 60.0,
+          "ShellDamage": 37.5,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_HeadVulcan_Lv2.gw",
+          "barrel": "EF_HeadVulcan",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.0,
+          "lastShot": 0.5,
+          "firingEvents": 12,
+          "projectiles": 12,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn_NoBlockGuard",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_HeadVulcan_SetWeaponIndex",
+            "hiddenAction_EF_HeadVulcan_B6_Step_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Sub_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_2",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_EarlyStandardTypeShield_Throw": {
+        "reference": [
+          "RX_78_2",
+          "Common_Push_A"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 500.0,
+          "ShellDamage": 500.0,
+          "ProjectileSpeed": 7.5,
+          "ProjectileLife": 3.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_EarlyStandardTypeShield_Throw.gw",
+          "barrel": "EF_EarlyStandardTypeShield_Throw",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 1.4,
+          "firstShot": 0.4,
+          "lastShot": 0.4,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_EarlyStandardTypeShield_Throw_SetWeaponIndex",
+            "hiddenAction_EF_EarlyStandardTypeShield_Throw_A_Step_1",
+            "hiddenAction_EF_EarlyStandardTypeShield_Throw_Fire_A_Step_1",
+            "hiddenAction_EF_EarlyStandardTypeShield_Throw_Fire_A_Step_2",
+            "hiddenAction_EF_EarlyStandardTypeShield_Throw_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RX_78XX_CortesCustom",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78XX_CortesCustom/RX-78XX_CortesCustom.ini",
+    "reference": {
+      "stats": "RX_78XX",
+      "handling": "RX_78XX",
+      "unshielded": true
+    },
+    "multiShieldCount": 0,
+    "weapons": {
+      "EF_75mmMG_D_Lv2": {
+        "reference": [
+          "RX_78XX",
+          "EF_75mmMG_Double"
+        ],
+        "payload": {
+          "DpDamage": 22.5,
+          "ShellDamage": 65.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 80.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_75mmMG_D_Lv2.gw",
+          "barrel": "EF_75mmMG_D",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.875,
+          "firstShot": 0.0,
+          "lastShot": 0.6749999999999999,
+          "firingEvents": 20,
+          "projectiles": 20,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_75mmMG_D_SetWeaponIndex",
+            "hiddenAction_PlayCommon_SemiAuto_DoubleShoot_A_Step_1",
+            "hiddenAction_PlayCommon_SemiAuto_DoubleShoot_A_Step_2",
+            "hiddenAction_EF_75mmMG_D_B10_Step_1",
+            "hiddenAction_EF_75mmMG_D_Fire_Step_1",
+            "hiddenAction_EF_75mmMG_D_Fire_Step_Sub",
+            "hiddenAction_EF_75mmMG_D_Fire_Step_2",
+            "hiddenAction_EF_75mmMG_D_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamDagger_Lv2": {
+        "reference": [
+          "RX_78XX",
+          "EF_BeamDagger_Double_AALDF"
+        ],
+        "payload": {
+          "DpDamage": 1100.0,
+          "CqbDamage": 650.0,
+          "CqbBeamDamage": 325.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamDagger_Lv2.gw",
+          "barrel": "EF_BeamDagger",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamDagger_SetWeaponIndex",
+            "hiddenAction_EF_BeamDagger_A_Step_1",
+            "hiddenAction_EF_BeamDagger_Fire_A_Step_1",
+            "hiddenAction_EF_BeamDagger_Fire_A_Step_2",
+            "hiddenAction_EF_BeamDagger_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_GrenadeKai_Lv2": {
+        "reference": [
+          "RX_78XX",
+          "Common_Grenade_B"
+        ],
+        "payload": {
+          "DpDamage": 350.0,
+          "ShellDamage": 625.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_GrenadeKai_Lv2.gw",
+          "barrel": "EF_GrenadeKai",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.55,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_GrenadeKai_SetWeaponIndex",
+            "hiddenAction_EF_GrenadeKai_B1_Step_1",
+            "hiddenAction_EF_GrenadeKai_Fire_Step_1",
+            "hiddenAction_EF_GrenadeKai_Fire_Step_2",
+            "hiddenAction_EF_GrenadeKai_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RX_78XX_SW",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78XX_SW/RX-78XX_SW.ini",
+    "reference": {
+      "stats": "RX_78XX",
+      "handling": "RX_78XX",
+      "unshielded": true
+    },
+    "multiShieldCount": 0,
+    "weapons": {
+      "EF_90mmMG_Lv2": {
+        "reference": [
+          "RX_78XX",
+          "EF_90mmMG"
+        ],
+        "payload": {
+          "DpDamage": 65.0,
+          "ShellDamage": 95.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_90mmMG_Lv2.gw",
+          "barrel": "EF_90mmMG",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.825,
+          "firstShot": 0.0,
+          "lastShot": 0.625,
+          "firingEvents": 6,
+          "projectiles": 6,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_90mmMG_SetWeaponIndex",
+            "hiddenAction_EF_90mmMG_B6_Step_1",
+            "hiddenAction_EF_90mmMG_Fire_Step_1",
+            "hiddenAction_EF_90mmMG_Fire_Step_2",
+            "hiddenAction_EF_90mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamDagger_Lv2": {
+        "reference": [
+          "RX_78XX",
+          "EF_BeamDagger_Double_AALDF"
+        ],
+        "payload": {
+          "DpDamage": 1100.0,
+          "CqbDamage": 650.0,
+          "CqbBeamDamage": 325.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamDagger_Lv2.gw",
+          "barrel": "EF_BeamDagger",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamDagger_SetWeaponIndex",
+            "hiddenAction_EF_BeamDagger_A_Step_1",
+            "hiddenAction_EF_BeamDagger_Fire_A_Step_1",
+            "hiddenAction_EF_BeamDagger_Fire_A_Step_2",
+            "hiddenAction_EF_BeamDagger_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_HeadVulcan_Lv2": {
+        "reference": [
+          "RX_78_2",
+          "Common_DoubleVulcan_MS"
+        ],
+        "payload": {
+          "DpDamage": 60.0,
+          "ShellDamage": 37.5,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_HeadVulcan_Lv2.gw",
+          "barrel": "EF_HeadVulcan",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.0,
+          "lastShot": 0.5,
+          "firingEvents": 12,
+          "projectiles": 12,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn_NoBlockGuard",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_HeadVulcan_SetWeaponIndex",
+            "hiddenAction_EF_HeadVulcan_B6_Step_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Sub_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_2",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RGM_79_G_SW",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79[G]SW/RGM-79[G]SW.ini",
+    "reference": {
+      "stats": "RGM_79_G",
+      "handling": "RGM_79_G",
+      "shield": "RGM_79_G"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_GroundTypeBazooka": {
+        "reference": [
+          "RGM_79_G",
+          "EF_GroundTypeBazooka"
+        ],
+        "payload": {
+          "DpDamage": 325.0,
+          "ShellDamage": 500.0,
+          "ProjectileSpeed": 7.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+          "barrel": "EF_GroundTypeBazooka",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.75,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_GroundTypeBazooka_SetWeaponIndex",
+            "hiddenAction_EF_GroundTypeBazooka_B6_Step_1",
+            "hiddenAction_EF_GroundTypeBazooka_Fire_Step_0",
+            "hiddenAction_EF_GroundTypeBazooka_Fire_Step_1",
+            "hiddenAction_EF_GroundTypeBazooka_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber_Lv2": {
+        "reference": [
+          "RGM_79_G",
+          "EF_BeamSaber_A"
+        ],
+        "payload": {
+          "DpDamage": 1100.0,
+          "CqbDamage": 750.0,
+          "CqbBeamDamage": 375.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Lv2.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 1.4,
+          "firstShot": 0.7,
+          "lastShot": 0.7,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_A_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_GroundTypeMissileLauncher": {
+        "reference": [
+          "RGM_79_G",
+          "EF_GroundTypeMissileLauncher"
+        ],
+        "payload": {
+          "DpDamage": 125.0,
+          "ShellDamage": 275.0,
+          "ProjectileSpeed": 1.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher.gw",
+          "barrel": "EF_GroundTypeMissileLauncher",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.95,
+          "firstShot": 0.25,
+          "lastShot": 0.75,
+          "firingEvents": 3,
+          "projectiles": 3,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_GroundTypeMissileLauncher_SetWeaponIndex",
+            "hiddenAction_EF_GroundTypeMissileLauncher_B3_Stop_Step_1",
+            "hiddenAction_EF_GroundTypeMissileLauncher_Fire_Stop_Step_0",
+            "hiddenAction_EF_GroundTypeMissileLauncher_Fire_Stop_Step_1",
+            "hiddenAction_EF_GroundTypeMissileLauncher_Fire_Stop_Step_2",
+            "hiddenAction_EF_GroundTypeMissileLauncher_Fire_Stop_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RX_79_G_SW",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[G]SW/RX-79[G]SW.ini",
+    "reference": {
+      "stats": "RX_79_G",
+      "handling": "RX_79_G",
+      "shield": "RX_79_G"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_GroundTypeBeamRifle_PR": {
+        "reference": [
+          "RX_79_G",
+          "EF_GroundTypeBeamRifle"
+        ],
+        "payload": {
+          "DpDamage": 350.0,
+          "BeamDamage": 625.0,
+          "ProjectileSpeed": 10.0,
+          "ProjectileLife": 50.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle_PR.gw",
+          "barrel": "EF_GroundTypeBeamRifle",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.2,
+          "firstShot": 0.0,
+          "lastShot": 0.0,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_GroundTypeBeamRifle_SetWeaponIndex",
+            "hiddenAction_EF_GroundTypeBeamRifle_B1_Step_1",
+            "hiddenAction_EF_GroundTypeBeamRifle_Fire_Step_1",
+            "hiddenAction_EF_GroundTypeBeamRifle_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber": {
+        "reference": [
+          "RX_79_G",
+          "EF_BeamSaber_A"
+        ],
+        "payload": {
+          "DpDamage": 750.0,
+          "CqbDamage": 600.0,
+          "CqbBeamDamage": 300.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_RX_79G_ChestMG": {
+        "reference": [
+          "RX_79_G",
+          "Common_SingleVulcan_RX_79_G"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 35.0,
+          "ProjectileSpeed": 12.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_RX_79G_ChestMG.gw",
+          "barrel": "EF_RX_79G_ChestMG",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.0,
+          "lastShot": 0.5,
+          "firingEvents": 7,
+          "projectiles": 7,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_RX_79G_ChestMG_SetWeaponIndex",
+            "hiddenAction_EF_RX_79G_ChestMG_B6_Step_1",
+            "hiddenAction_EF_RX_79G_ChestMG_Fire_Step_1",
+            "hiddenAction_EF_RX_79G_ChestMG_Fire_Step_2",
+            "hiddenAction_EF_RX_79G_ChestMG_Fire_Sub_Step_1",
+            "hiddenAction_EF_RX_79G_ChestMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RX_77_3D_SW",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77-3D_SW/RX-77-3D_SW.ini",
+    "reference": {
+      "stats": "RX_77_3D",
+      "handling": "RX_77_3D",
+      "shield": "RX_77_3D"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_BalzacBazooka_Lv2": {
+        "reference": [
+          "RX_77_3D",
+          "EF_BalzacBazooka"
+        ],
+        "payload": {
+          "DpDamage": 375.0,
+          "ShellDamage": 625.0,
+          "ProjectileSpeed": 10.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_BalzacBazooka_Lv2.gw",
+          "barrel": "EF_BalzacBazooka",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.75,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_BalzacBazooka_SetWeaponIndex",
+            "hiddenAction_EF_BalzacBazooka_B1_Step_1",
+            "hiddenAction_EF_BalzacBazooka_Fire_Step_0",
+            "hiddenAction_EF_BalzacBazooka_Fire_Step_1",
+            "hiddenAction_EF_BalzacBazooka_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "Common_Cqb_Lv2": {
+        "reference": [
+          "RX_77_3D",
+          "Common_Cqb_BF_B"
+        ],
+        "payload": {
+          "DpDamage": 825.0,
+          "CqbDamage": 750.0,
+          "CqbShellDamage": 375.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/Common_Cqb_Lv2.gw",
+          "barrel": "Common_Cqb",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 2.1,
+          "firstShot": 0.35,
+          "lastShot": 0.85,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_Common_Cqb_SetWeaponIndex",
+            "hiddenAction_Common_Cqb_F_Step_1",
+            "hiddenAction_Common_Cqb_Fire_F_Step_1",
+            "hiddenAction_Common_Cqb_Fire_F_Step_2",
+            "hiddenAction_Common_Cqb_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff",
+            "hiddenAction_Weapon1B",
+            "hiddenAction_Common_Cqb_E_Step_1",
+            "hiddenAction_Common_Cqb_Fire_E_Step_1",
+            "hiddenAction_Common_Cqb_Fire_E_Step_2",
+            "hiddenAction_Common_Cqb_Fire_E_Step_Final"
+          ]
+        }
+      },
+      "Common_ShellCannon_A_D_Lv2": {
+        "reference": [
+          "RX_77_3D",
+          "Common_DoubleCannon"
+        ],
+        "payload": {
+          "DpDamage": 250.0,
+          "ShellDamage": 625.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 500.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/Common_ShellCannon_A_D_Lv2.gw",
+          "barrel": "Common_ShellCannon_A_D",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 1.0,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_Common_ShellCannon_A_D_SetWeaponIndex",
+            "hiddenAction_Common_ShellCannon_A_D_B1_Stop_Step_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_0",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Sub_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "MS_07B_VD",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-07B_VD/MS-07B_VD.ini",
+    "reference": {
+      "stats": "MS_07B",
+      "handling": "MS_07B",
+      "shield": "MS_07B"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "ZN_360mmBazooka_Lv2": {
+        "reference": [
+          "MS_06F2",
+          "ZN_360mmBazooka"
+        ],
+        "payload": {
+          "DpDamage": 350.0,
+          "ShellDamage": 800.0,
+          "ProjectileSpeed": 8.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/ZN_360mmBazooka_Lv2.gw",
+          "barrel": "ZN_360mmBazooka",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.75,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_ZN_360mmBazooka_SetWeaponIndex",
+            "hiddenAction_ZN_360mmBazooka_B6_Step_1",
+            "hiddenAction_ZN_360mmBazooka_Fire_Step_0",
+            "hiddenAction_ZN_360mmBazooka_Fire_Step_1",
+            "hiddenAction_ZN_360mmBazooka_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "ZN_HeatSword": {
+        "reference": [
+          "MS_07B",
+          "ZN_HeatSword_A"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 600.0,
+          "CqbShellDamage": 300.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/ZN_HeatSword.gw",
+          "barrel": "ZN_HeatSword",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 1.4,
+          "firstShot": 0.7,
+          "lastShot": 0.7,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_ZN_HeatSword_SetWeaponIndex",
+            "hiddenAction_ZN_HeatSword_A_Step_1",
+            "hiddenAction_ZN_HeatSword_Fire_A_Step_1",
+            "hiddenAction_ZN_HeatSword_Fire_A_Step_2",
+            "hiddenAction_ZN_HeatSword_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "ZN_MS_07B_ArmMG": {
+        "reference": [
+          "MS_07B",
+          "ZN_MS_07B_HandMG"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 60.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_07B_ArmMG.gw",
+          "barrel": "ZN_MS_07B_ArmMG",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.0,
+          "lastShot": 0.5,
+          "firingEvents": 6,
+          "projectiles": 6,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_ZN_MS_07B_ArmMG_SetWeaponIndex",
+            "hiddenAction_ZN_MS_07B_ArmMG_B6_Step_1",
+            "hiddenAction_ZN_MS_07B_ArmMG_Fire_Step_1",
+            "hiddenAction_ZN_MS_07B_ArmMG_Fire_Step_2",
+            "hiddenAction_ZN_MS_07B_ArmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "ZN_HeatRod": {
+        "reference": [
+          "MS_07B",
+          "ZN_MS_07B_HeatRod"
+        ],
+        "payload": {
+          "DpDamage": 100.0,
+          "CqbDamage": 250.0,
+          "StunDamage": 2.5,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 3.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/ZN_HeatRod.gw",
+          "barrel": "ZN_HeatRod",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 1.35,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_ZN_HeatRod_SetWeaponIndex",
+            "hiddenAction_ZN_HeatRod_A_Step_1",
+            "hiddenAction_ZN_HeatRod_Fire_A_Step_1",
+            "hiddenAction_ZN_HeatRod_Fire_A_Step_2",
+            "hiddenAction_ZN_HeatRod_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "MS_14G_VD",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini",
+    "reference": {
+      "stats": "MS_14B",
+      "handling": "MS_14B",
+      "shield": "MS_14B"
+    },
+    "multiShieldCount": 2,
+    "weapons": {
+      "ZN_MS_14_A_BR": {
+        "reference": [
+          "MS_14G",
+          "ZN_MS_14G_BR"
+        ],
+        "payload": {
+          "DpDamage": 325.0,
+          "BeamDamage": 625.0,
+          "ProjectileSpeed": 10.0,
+          "ProjectileLife": 50.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Beam/ZN_MS_14_A_BR.gw",
+          "barrel": "ZN_MS_14_A_BR",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.2,
+          "firstShot": 0.0,
+          "lastShot": 0.0,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_ZN_MS_14_A_BR_SetWeaponIndex",
+            "hiddenAction_ZN_MS_14_A_BR_B1_Step_1",
+            "hiddenAction_ZN_MS_14_A_BR_Fire_Step_1",
+            "hiddenAction_ZN_MS_14_A_BR_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "ZN_TwinBeamSword": {
+        "reference": [
+          "MS_14G",
+          "ZN_TwinBeamSword_BF_B"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 900.0,
+          "CqbBeamDamage": 450.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/ZN_TwinBeamSword.gw",
+          "barrel": "ZN_TwinBeamSword",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 2.25,
+          "firstShot": 0.5,
+          "lastShot": 1.5499999999999998,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_ZN_TwinBeamSword_SetWeaponIndex",
+            "hiddenAction_ZN_TwinBeamSword_F_Step_1",
+            "hiddenAction_ZN_TwinBeamSword_Fire_F_Step_1",
+            "hiddenAction_ZN_TwinBeamSword_Fire_F_Step_2",
+            "hiddenAction_ZN_TwinBeamSword_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff",
+            "hiddenAction_Weapon1B",
+            "hiddenAction_ZN_TwinBeamSword_A_Step_1",
+            "hiddenAction_ZN_TwinBeamSword_Fire_A_Step_1",
+            "hiddenAction_ZN_TwinBeamSword_Fire_A_Step_2",
+            "hiddenAction_ZN_TwinBeamSword_Fire_A_Step_Final"
+          ]
+        }
+      },
+      "ZN_MS_14A_ArmMG": {
+        "reference": [
+          "MS_14G",
+          "ZN_MMP80MG_Kai"
+        ],
+        "payload": {
+          "DpDamage": 20.0,
+          "ShellDamage": 60.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_14A_ArmMG.gw",
+          "barrel": "ZN_MS_14A_ArmMG",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.0,
+          "lastShot": 0.5,
+          "firingEvents": 6,
+          "projectiles": 12,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_ZN_MS_14A_ArmMG_SetWeaponIndex",
+            "hiddenAction_ZN_MS_14A_ArmMG_B6_Step_1",
+            "hiddenAction_ZN_MS_14A_ArmMG_Fire_Step_1",
+            "hiddenAction_ZN_MS_14A_ArmMG_Fire_Step_2",
+            "hiddenAction_ZN_MS_14A_ArmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "ZN_MS_14_A_ArmGL_Lv2": {
+        "reference": [
+          "MS_14G",
+          "ZN_360mmBazooka"
+        ],
+        "payload": {
+          "DpDamage": 250.0,
+          "ShellDamage": 320.0,
+          "ProjectileSpeed": 7.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/ZN_MS_14_A_ArmGL_Lv2.gw",
+          "barrel": "ZN_MS_14_A_ArmGL_L",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 0.4,
+          "firstShot": 0.0,
+          "lastShot": 0.2,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_ZN_MS_14_A_ArmGL_SetWeaponIndex",
+            "hiddenAction_ZN_MS_14_A_ArmGL_B2_L_Step_1",
+            "hiddenAction_ZN_MS_14_A_ArmGL_Fire_L_Step_1",
+            "hiddenAction_ZN_MS_14_A_ArmGL_Fire_L_Step_2",
+            "hiddenAction_ZN_MS_14_A_ArmGL_Fire_L_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RX_77D_WD",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini",
+    "reference": {
+      "stats": "RX_77D",
+      "handling": "RX_77D",
+      "unshielded": true
+    },
+    "multiShieldCount": 0,
+    "weapons": {
+      "EF_100mmMG_Lv2": {
+        "reference": [
+          "RGM_79_G",
+          "EF_100mmMG"
+        ],
+        "payload": {
+          "DpDamage": 40.0,
+          "ShellDamage": 75.0,
+          "ProjectileSpeed": 12.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG_Lv2.gw",
+          "barrel": "EF_100mmMG",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 1.1349999999999998,
+          "firstShot": 0.0,
+          "lastShot": 0.9349999999999998,
+          "firingEvents": 12,
+          "projectiles": 12,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_100mmMG_SetWeaponIndex",
+            "hiddenAction_EF_100mmMG_B6_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_L_Step_2",
+            "hiddenAction_EF_100mmMG_Fire_Step_2",
+            "hiddenAction_EF_100mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "Common_Cqb": {
+        "reference": [
+          "RX_77D",
+          "Common_Cqb_A"
+        ],
+        "payload": {
+          "DpDamage": 1250.0,
+          "CqbDamage": 750.0,
+          "CqbShellDamage": 250.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/Common_Cqb.gw",
+          "barrel": "Common_Cqb_E",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 1.4,
+          "firstShot": 0.15,
+          "lastShot": 0.15,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_Common_Cqb_SetWeaponIndex",
+            "hiddenAction_Common_Cqb_E_Step_1",
+            "hiddenAction_Common_Cqb_Fire_E_Step_1",
+            "hiddenAction_Common_Cqb_Fire_E_Step_2",
+            "hiddenAction_Common_Cqb_Fire_E_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "Common_ShellCannon_A_D_Lv2": {
+        "reference": [
+          "RX_77_3D",
+          "Common_DoubleCannon"
+        ],
+        "payload": {
+          "DpDamage": 250.0,
+          "ShellDamage": 625.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 500.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/Common_ShellCannon_A_D_Lv2.gw",
+          "barrel": "Common_ShellCannon_A_D",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 1.0,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_Common_ShellCannon_A_D_SetWeaponIndex",
+            "hiddenAction_Common_ShellCannon_A_D_B1_Stop_Step_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_0",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Sub_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RGM_79_WD",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79_WD/RGM-79_WD.ini",
+    "reference": {
+      "stats": "RGM_79",
+      "handling": "RGM_79",
+      "shield": "RGM_79"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_100mmMG": {
+        "reference": [
+          "RGM_79_G",
+          "EF_100mmMG"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 75.0,
+          "ProjectileSpeed": 12.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+          "barrel": "EF_100mmMG",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 1.075,
+          "firstShot": 0.0,
+          "lastShot": 0.875,
+          "firingEvents": 6,
+          "projectiles": 6,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_100mmMG_SetWeaponIndex",
+            "hiddenAction_EF_100mmMG_B6_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_2",
+            "hiddenAction_EF_100mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber": {
+        "reference": [
+          "RGM_79",
+          "EF_BeamSaber_A"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 600.0,
+          "CqbBeamDamage": 300.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 1.4,
+          "firstShot": 0.7,
+          "lastShot": 0.7,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_A_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_GroundTypeBazooka": {
+        "reference": [
+          "RGM_79_G",
+          "EF_GroundTypeBazooka"
+        ],
+        "payload": {
+          "DpDamage": 325.0,
+          "ShellDamage": 500.0,
+          "ProjectileSpeed": 7.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+          "barrel": "EF_GroundTypeBazooka",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.75,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_GroundTypeBazooka_SetWeaponIndex",
+            "hiddenAction_EF_GroundTypeBazooka_B6_Step_1",
+            "hiddenAction_EF_GroundTypeBazooka_Fire_Step_0",
+            "hiddenAction_EF_GroundTypeBazooka_Fire_Step_1",
+            "hiddenAction_EF_GroundTypeBazooka_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RGC_80_WD",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGC-80_WD/RGC-80_WD.ini",
+    "reference": {
+      "stats": "RGC_80",
+      "handling": "RGC_80",
+      "shield": "RGC_80"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_100mmMG": {
+        "reference": [
+          "RGM_79_G",
+          "EF_100mmMG"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 75.0,
+          "ProjectileSpeed": 12.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+          "barrel": "EF_100mmMG",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 1.075,
+          "firstShot": 0.0,
+          "lastShot": 0.875,
+          "firingEvents": 6,
+          "projectiles": 6,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_100mmMG_SetWeaponIndex",
+            "hiddenAction_EF_100mmMG_B6_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_2",
+            "hiddenAction_EF_100mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber": {
+        "reference": [
+          "RGM_79_G",
+          "EF_BeamSaber_A"
+        ],
+        "payload": {
+          "DpDamage": 750.0,
+          "CqbDamage": 600.0,
+          "CqbBeamDamage": 300.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "Common_ShellCannon_A": {
+        "reference": [
+          "RGC_80",
+          "Common_Cannon"
+        ],
+        "payload": {
+          "DpDamage": 325.0,
+          "ShellDamage": 700.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 500.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/Common_ShellCannon_A.gw",
+          "barrel": "Common_ShellCannon_A",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 1.0,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_Common_ShellCannon_A_SetWeaponIndex",
+            "hiddenAction_Common_ShellCannon_A_B1_Step_1",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_0",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_1",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RGM_79SP2_WD",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79SP2_WD/RGM-79SP2_WD.ini",
+    "reference": {
+      "stats": "RGM_79SP2",
+      "handling": "RGM_79SP2",
+      "shield": "RGM_79SP2"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_LongRangeBeamSniperRifle_WD": {
+        "reference": [
+          "RGM_79SP2",
+          "EF_R4_BeamSniperRifle"
+        ],
+        "payload": {
+          "DpDamage": 600.0,
+          "BeamAPDamage": 1500.0,
+          "ProjectileSpeed": 18.0,
+          "ProjectileLife": 30.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Beam/EF_LongRangeBeamSniperRifle_WD.gw",
+          "barrel": "EF_LongRangeBeamSniperRifle_WD",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.5,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetAimModeOn",
+            "hiddenAction_EF_LongRangeBeamSniperRifle_WD_SetWeaponIndex",
+            "hiddenAction_EF_LongRangeBeamSniperRifle_WD_B1_AimMode_Stop_Step_1",
+            "hiddenAction_EF_LongRangeBeamSniperRifle_WD_Fire_AimMode_Stop_Step_1",
+            "hiddenAction_EF_LongRangeBeamSniperRifle_WD_Fire_AimMode_Stop_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff",
+            "hiddenAction_SetAimModeOff",
+            "hiddenAction_EF_LongRangeBeamSniperRifle_WD_B1_AimMode_Stop_AI_Step_1",
+            "hiddenAction_EF_LongRangeBeamSniperRifle_WD_Fire_AimMode_Stop_AI_Step_1"
+          ]
+        }
+      },
+      "EF_BeamSaber_D_Lv2": {
+        "reference": [
+          "RGM_79SP2",
+          "EF_BeamSaber_AF_A"
+        ],
+        "payload": {
+          "DpDamage": 1250.0,
+          "CqbDamage": 1500.0,
+          "CqbBeamDamage": 750.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_D_Lv2.gw",
+          "barrel": "EF_BeamSaber_D",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 2.0,
+          "firstShot": 0.5,
+          "lastShot": 0.5,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_D_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_D_A_Step_1",
+            "hiddenAction_EF_BeamSaber_D_Fire_A_Step_1",
+            "hiddenAction_EF_BeamSaber_D_Fire_A_Step_2",
+            "hiddenAction_EF_BeamSaber_D_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_VulcanPod": {
+        "reference": [
+          "RGM_79",
+          "Common_DoubleVulcan_MS"
+        ],
+        "payload": {
+          "DpDamage": 75.0,
+          "ShellDamage": 75.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_VulcanPod.gw",
+          "barrel": "EF_VulcanPod",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.7999999999999999,
+          "firstShot": 0.0,
+          "lastShot": 0.7,
+          "firingEvents": 8,
+          "projectiles": 8,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn_NoBlockGuard",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_VulcanPod_SetWeaponIndex",
+            "hiddenAction_EF_VulcanPod_B6_Step_1",
+            "hiddenAction_EF_VulcanPod_Fire_Step_1",
+            "hiddenAction_EF_VulcanPod_Fire_Step_2",
+            "hiddenAction_EF_VulcanPod_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RMS_179_SemiStriker",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RMS-179_SemiStriker/RMS-179_SemiStriker.ini",
+    "reference": {
+      "stats": "RMS_179_AEUG",
+      "handling": "RMS_179_AEUG",
+      "shield": "RMS_179_AEUG"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_RGM_179_BR": {
+        "reference": [
+          "RMS_179_AEUG",
+          "EF_RMS_179_BR_Yellow"
+        ],
+        "payload": {
+          "DpDamage": 300.0,
+          "BeamDamage": 550.0,
+          "ProjectileSpeed": 12.0,
+          "ProjectileLife": 50.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Beam/EF_RGM_179_BR.gw",
+          "barrel": "EF_RGM_179_BR",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.2,
+          "firstShot": 0.0,
+          "lastShot": 0.0,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_RGM_179_BR_SetWeaponIndex",
+            "hiddenAction_EF_RGM_179_BR_B1_Step_1",
+            "hiddenAction_EF_RGM_179_BR_Fire_Step_1",
+            "hiddenAction_EF_RGM_179_BR_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamLancer_ModeA": {
+        "reference": [
+          "RGM_79FP",
+          "EF_BeamLancer_BF_B"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 900.0,
+          "CqbBeamDamage": 450.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamLancer_ModeA.gw",
+          "barrel": "EF_BeamLancer_ModeA",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.3,
+          "lastShot": 0.3,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamLancer_ModeA_SetWeaponIndex",
+            "hiddenAction_EF_BeamLancer_ModeA_B_Step_1",
+            "hiddenAction_EF_BeamLancer_ModeA_Fire_B_Step_1",
+            "hiddenAction_EF_BeamLancer_ModeA_Fire_B_Step_2",
+            "hiddenAction_EF_BeamLancer_ModeA_Fire_B_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_HeadVulcan": {
+        "reference": [
+          "RX_78_2",
+          "Common_DoubleVulcan_MS"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 30.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_HeadVulcan.gw",
+          "barrel": "EF_HeadVulcan",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.0,
+          "lastShot": 0.5,
+          "firingEvents": 12,
+          "projectiles": 12,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn_NoBlockGuard",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_HeadVulcan_SetWeaponIndex",
+            "hiddenAction_EF_HeadVulcan_B6_Step_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Sub_1",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_2",
+            "hiddenAction_EF_HeadVulcan_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber_Lv2": {
+        "reference": [
+          "RGM_79FP",
+          "EF_BeamSaber_F"
+        ],
+        "payload": {
+          "DpDamage": 825.0,
+          "CqbDamage": 750.0,
+          "CqbBeamDamage": 375.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Lv2.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RX_77_G",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77[G]/RX-77[G].ini",
+    "reference": {
+      "stats": "RX_77_2",
+      "handling": "RX_77_2",
+      "unshielded": true
+    },
+    "multiShieldCount": 0,
+    "weapons": {
+      "EF_100mmMG": {
+        "reference": [
+          "RX_79_G",
+          "EF_100mmMG"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 75.0,
+          "ProjectileSpeed": 12.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+          "barrel": "EF_100mmMG",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 1.075,
+          "firstShot": 0.0,
+          "lastShot": 0.875,
+          "firingEvents": 6,
+          "projectiles": 6,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_100mmMG_SetWeaponIndex",
+            "hiddenAction_EF_100mmMG_B6_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_1",
+            "hiddenAction_EF_100mmMG_Fire_Step_2",
+            "hiddenAction_EF_100mmMG_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_HeatDagger": {
+        "reference": [
+          "RGM_79_G",
+          "EF_BeamSaber_A"
+        ],
+        "payload": {
+          "DpDamage": 750.0,
+          "CqbDamage": 500.0,
+          "CqbShellDamage": 250.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_HeatDagger.gw",
+          "barrel": "EF_HeatDagger",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 1.05,
+          "firstShot": 0.525,
+          "lastShot": 0.525,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_HeatDagger_SetWeaponIndex",
+            "hiddenAction_EF_HeatDagger_A_Step_1",
+            "hiddenAction_EF_HeatDagger_Fire_A_Step_1",
+            "hiddenAction_EF_HeatDagger_Fire_A_Step_2",
+            "hiddenAction_EF_HeatDagger_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "Common_ShellCannon_A_D": {
+        "reference": [
+          "RX_77_3D",
+          "Common_DoubleCannon"
+        ],
+        "payload": {
+          "DpDamage": 250.0,
+          "ShellDamage": 500.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 500.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/Common_ShellCannon_A_D.gw",
+          "barrel": "Common_ShellCannon_A_D",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 1.0,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_Common_ShellCannon_A_D_SetWeaponIndex",
+            "hiddenAction_Common_ShellCannon_A_D_B1_Stop_Step_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_0",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Sub_1",
+            "hiddenAction_Common_ShellCannon_A_D_Fire_Stop_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_GrenadeKai": {
+        "reference": [
+          "RX_78XX",
+          "Common_Grenade_B"
+        ],
+        "payload": {
+          "DpDamage": 350.0,
+          "ShellDamage": 500.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_GrenadeKai.gw",
+          "barrel": "EF_GrenadeKai",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 0.55,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_GrenadeKai_SetWeaponIndex",
+            "hiddenAction_EF_GrenadeKai_B1_Step_1",
+            "hiddenAction_EF_GrenadeKai_Fire_Step_1",
+            "hiddenAction_EF_GrenadeKai_Fire_Step_2",
+            "hiddenAction_EF_GrenadeKai_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RGM_79N_SilverHazeKai",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79N_SilverHazeKai/RGM-79N_SilverHazeKai.ini",
+    "reference": {
+      "stats": "RGM_79N",
+      "handling": "RGM_79N",
+      "shield": "RGM_79N"
+    },
+    "multiShieldCount": 1,
+    "weapons": {
+      "EF_HypeBazookaKai": {
+        "reference": [
+          "RGM_79N",
+          "EF_HypeBazookaKai"
+        ],
+        "payload": {
+          "DpDamage": 425.0,
+          "ShellDamage": 1000.0,
+          "ProjectileSpeed": 8.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_HypeBazookaKai.gw",
+          "barrel": "EF_HypeBazookaKai",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.75,
+          "firstShot": 0.25,
+          "lastShot": 0.25,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_HypeBazookaKai_SetWeaponIndex",
+            "hiddenAction_EF_HypeBazookaKai_B1_Step_1",
+            "hiddenAction_EF_HypeBazookaKai_Fire_Step_0",
+            "hiddenAction_EF_HypeBazookaKai_Fire_Step_1",
+            "hiddenAction_EF_HypeBazookaKai_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamJavelin_SilverHazeKai": {
+        "reference": [
+          "RX_78_2",
+          "EF_BeamJavelin_BF_B"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 900.0,
+          "CqbBeamDamage": 450.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamJavelin_SilverHazeKai.gw",
+          "barrel": "EF_BeamJavelin",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 1.45,
+          "firstShot": 0.5,
+          "lastShot": 1.15,
+          "firingEvents": 2,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamJavelin_SetWeaponIndex",
+            "hiddenAction_EF_BeamJavelin_F_Step_1",
+            "hiddenAction_EF_BeamJavelin_Fire_F_Step_1",
+            "hiddenAction_EF_BeamJavelin_Fire_F_Step_2",
+            "hiddenAction_EF_BeamJavelin_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff",
+            "hiddenAction_Weapon1B",
+            "hiddenAction_EF_BeamJavelin_B_Step_1",
+            "hiddenAction_EF_BeamJavelin_Fire_B_Step_1",
+            "hiddenAction_EF_BeamJavelin_Fire_B_Step_2",
+            "hiddenAction_EF_BeamJavelin_Fire_B_Step_Final"
+          ]
+        }
+      },
+      "EF_ArmMG": {
+        "reference": [
+          "RX_78NT_1",
+          "Common_ArmMG_L"
+        ],
+        "payload": {
+          "DpDamage": 15.0,
+          "ShellDamage": 50.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_ArmMG.gw",
+          "barrel": "EF_ArmMG_L",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 1.075,
+          "firstShot": 0.0,
+          "lastShot": 0.875,
+          "firingEvents": 8,
+          "projectiles": 16,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_ArmMG_SetWeaponIndex",
+            "hiddenAction_EF_ArmMG_B8_L_Step_1",
+            "hiddenAction_EF_ArmMG_Fire_L_Step_1",
+            "hiddenAction_EF_ArmMG_Fire_L_Step_2",
+            "hiddenAction_EF_ArmMG_Fire_L_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  },
+  {
+    "id": "RAG_79_0096ver",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RAG-79/RAG-79.ini",
+    "reference": {
+      "stats": "RAG_79",
+      "handling": "RAG_79",
+      "unshielded": true
+    },
+    "multiShieldCount": 0,
+    "weapons": {
+      "EF_AquaMissileLauncher": {
+        "reference": [
+          "RAG_79",
+          "EF_AquaMissileLauncher"
+        ],
+        "payload": {
+          "DpDamage": 75.0,
+          "ShellDamage": 175.0,
+          "ProjectileSpeed": 1.5,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_AquaMissileLauncher.gw",
+          "barrel": "EF_AquaMissileLauncher",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 1.45,
+          "firstShot": 0.25,
+          "lastShot": 1.25,
+          "firingEvents": 6,
+          "projectiles": 6,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_AquaMissileLauncher_SetWeaponIndex",
+            "hiddenAction_EF_AquaMissileLauncher_B5_Step_1",
+            "hiddenAction_EF_AquaMissileLauncher_Fire_Step_0",
+            "hiddenAction_EF_AquaMissileLauncher_Fire_Step_1",
+            "hiddenAction_EF_AquaMissileLauncher_Fire_Step_2",
+            "hiddenAction_EF_AquaMissileLauncher_Fire_Step_Sub",
+            "hiddenAction_EF_AquaMissileLauncher_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamPickaxe": {
+        "reference": [
+          "RAG_79",
+          "EF_BeamPickaxe_B"
+        ],
+        "payload": {
+          "DpDamage": 1000.0,
+          "CqbDamage": 600.0,
+          "CqbBeamDamage": 300.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamPickaxe.gw",
+          "barrel": "EF_BeamPickaxe",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.725,
+          "firstShot": 0.225,
+          "lastShot": 0.225,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamPickaxe_SetWeaponIndex",
+            "hiddenAction_EF_BeamPickaxe_B_Step_1",
+            "hiddenAction_EF_BeamPickaxe_Fire_B_Step_1",
+            "hiddenAction_EF_BeamPickaxe_Fire_B_Step_2",
+            "hiddenAction_EF_BeamPickaxe_Fire_B_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_RAG_79_ShoulderMS": {
+        "reference": [
+          "RAG_79",
+          "EF_RAG_79_MS"
+        ],
+        "payload": {
+          "DpDamage": 50.0,
+          "ShellDamage": 150.0,
+          "ProjectileSpeed": 1.0,
+          "ProjectileLife": 140.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_RAG_79_ShoulderMS.gw",
+          "barrel": "EF_RAG_79_ShoulderMS",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.4,
+          "firstShot": 0.0,
+          "lastShot": 0.2,
+          "firingEvents": 5,
+          "projectiles": 5,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_RAG_79_ShoulderMS_SetWeaponIndex",
+            "hiddenAction_EF_RAG_79_ShoulderMS_B5_Step_1",
+            "hiddenAction_EF_RAG_79_ShoulderMS_Fire_Step_1",
+            "hiddenAction_EF_RAG_79_ShoulderMS_Fire_Sub_1",
+            "hiddenAction_EF_RAG_79_ShoulderMS_Fire_Step_2",
+            "hiddenAction_EF_RAG_79_ShoulderMS_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_RAG_79_Anchor": {
+        "reference": [
+          "RAG_79",
+          "EF_RAG_79_Anchor_L"
+        ],
+        "payload": {
+          "DpDamage": 250.0,
+          "CqbDamage": 350.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 3.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_RAG_79_Anchor.gw",
+          "barrel": "EF_RAG_79_Anchor",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 0.6,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_RAG_79_Anchor_SetWeaponIndex",
+            "hiddenAction_EF_RAG_79_Anchor_A_Step_1",
+            "hiddenAction_EF_RAG_79_Anchor_Fire_A_Step_1",
+            "hiddenAction_EF_RAG_79_Anchor_Fire_A_Step_2",
+            "hiddenAction_EF_RAG_79_Anchor_Fire_A_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  }
+]

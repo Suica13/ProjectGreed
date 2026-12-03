@@ -19,6 +19,8 @@ MEGA_BEAMS = {
     'PMX_000':'TITANS_PMX_000_MegaBeamCannon',
 }
 
+BEAMS['MSM_10'] = 'ZN_MSM_10_HighBeamRifle'
+
 def apply(prefab,native=None):
     key=MEGA_BEAMS.get(prefab['id'],BEAMS.get(prefab['id']))
     mega=prefab['id'] in MEGA_BEAMS
@@ -83,6 +85,7 @@ def apply(prefab,native=None):
     damage_components={share['key']:share['count']*25 for share in shares}
 
     title='MEGA光束照射' if mega else '光束照射'
+    if prefab['id']=='MSM_10':title='声子增幅炮'
     skill=dict(id='Irradiation',type='irradiation',name=title,range=10,minRange=1,actionCost=5,enCostPercent=50,
         cooldownTurns=3,maxUses=99,consumeAction=False,baseHit=50 if mega else 60,damageComponents=damage_components,
         areaWidth=3 if mega else 0,
@@ -96,6 +99,8 @@ def apply(prefab,native=None):
         localization={'zh':{'name':title},'en':{'name':'MEGA Irradiation Beam' if mega else 'Irradiation Beam'},'ja':{'name':'MEGA照射ビーム' if mega else '照射ビーム'}},
         description=f'基础伤害 {rounded_damage:,} × 1 = {rounded_damage:,}；射程 10 格，宽度 {3 if mega else 1} 格，命中 {50 if mega else 60}%；消耗50%最大EN，冷却 3 个己方回合。对沿途每台单位（含友军）判定一次。')
     if 'BeamCharge_4.ogg' not in [p.name for p in (ASSETS/'sounds').glob('*.ogg')]:raise ValueError('Missing charge audio')
+    if prefab['id']=='MSM_10':
+        skill['localization']={'zh':{'name':title},'en':{'name':'Phonon Maser Cannon'},'ja':{'name':'フォノンメーザー砲'}}
     skills=prefab.setdefault('skills',[]);skills[:]=[s for s in skills if s['id']!='Irradiation'];skills.append(skill)
     weapon['availability']={'hidden':True,'reasons':['converted_skill'],'convertedSkill':'Irradiation'}
     for kit in prefab['weaponKits']:kit['weapons']=[w for w in kit['weapons'] if w!=key]

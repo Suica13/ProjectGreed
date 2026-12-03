@@ -173,13 +173,12 @@ const SkillControls = (() => {
       const model = unit ? Rules.modelOf(unit) : null;
       const damageScale = (1 + (model?.attackBonuses?.shooting || 0) / 100) * PilotSystem.weaponDamageModifier(model?.pilotModifiers, {category:"irradiation", type:"beam"}) * (1 + (model?.talentEffects?.shooting || 0)) * (1 + (model?.talentEffects?.damage || 0));
       if (skill.radial) {
-        const damage = Rules.roundDamage(Object.values(skill.damageComponents).reduce((sum, value) => sum + value, 0) * damageScale);
+        const damage = Rules.roundDamage(UnitPlugins.damageTotal(skill.damageComponents, model) * damageScale);
         return I18n.language === "en" ? `All ports fire together. Radius ${skill.range}; damage ${damage}; accuracy ${skill.baseHit}%. Includes allies. Once per turn.` :
           I18n.language === "ja" ? `全砲門一斉射撃。周囲${skill.range}マス、ダメージ${damage}、命中${skill.baseHit}%。味方を含む。毎ターン1回。` :
           `所有炮门同时射击：周身${skill.range}格，伤害${damage}，命中${skill.baseHit}%，包含友军，每回合一次。`;
       }
-      const damage = Rules.roundDamage(Object.values(skill.damageComponents)
-        .reduce((sum, value) => sum + value, 0) * damageScale)
+      const damage = Rules.roundDamage(UnitPlugins.damageTotal(skill.damageComponents, model) * damageScale)
         .toLocaleString(undefined, { maximumFractionDigits: 2 });
       {
         const en = Number.isFinite(skill.enCost) ? skill.enCost + " EN" : skill.enCostPercent + "%";

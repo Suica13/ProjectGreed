@@ -53,6 +53,18 @@ const fields = {
     mountain: ["战斗行动2默认山地适应性", 0, 100, true, "未另行人工指定时采用此百分比。"],
   },
   units: {
+    era0087Reaction: ["0087单位反应倍率", 0.01, 10, false, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0087ReactionOffset: ["0087单位反应加值", 0, 1000000, true, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0087Accuracy: ["0087单位命中倍率", 0.01, 10, false, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0087AccuracyOffset: ["0087单位命中加值", 0, 1000000, true, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0087Hp: ["0087单位耐久倍率", 0.01, 10, false, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0087HpOffset: ["0087单位耐久加值", 0, 1000000, true, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0093Reaction: ["0093单位反应倍率", 0.01, 10, false, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0093ReactionOffset: ["0093单位反应加值", 0, 1000000, true, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0093Accuracy: ["0093单位命中倍率", 0.01, 10, false, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0093AccuracyOffset: ["0093单位命中加值", 0, 1000000, true, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0093Hp: ["0093单位耐久倍率", 0.01, 10, false, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
+    era0093HpOffset: ["0093单位耐久加值", 0, 1000000, true, "按单位科技年代，通用与移植换算后先乘再加，随后应用人工差值及取整。"],
     partBreakChanceMultiplier: ["部位破坏最终概率倍率",0,1,false,"原公式算出的概率乘此值；不改变战舰模块耐久与命中槽位。"],
     finalMoveMultiplier: ["单位最终基础移动倍率",0.01,10,false,"在移植政策和战舰额外移动后应用，人工差值随后叠加；固定部署单位保持0。"],
     shipMoveBonus: ["战舰额外移动力",0,100,true,"米迪亚和胖叔叔系列除外；通用倍率后、人工差值前应用。"],
@@ -79,6 +91,7 @@ const classFields = {
   rangeBonus: ["分类最大射程增减", -100, 100, true],
 };
 function validate(value) {
+  if(value?.units)for(const [key,n] of Object.entries({"era0087Reaction": 1.05, "era0087ReactionOffset": 15, "era0087Accuracy": 1.025, "era0087AccuracyOffset": 15, "era0087Hp": 1.05, "era0087HpOffset": 10000, "era0093Reaction": 1.1, "era0093ReactionOffset": 30, "era0093Accuracy": 1.05, "era0093AccuracyOffset": 30, "era0093Hp": 1.1, "era0093HpOffset": 20000}))value.units[key]??=n;
   if (value) value.gbo2 ??= {hp:2,shield:2,move:2,uniqueDamage:3,mountain:75};
   if (value?.units) value.units.partBreakChanceMultiplier ??= .75;
   if (value?.units) value.units.finalMoveMultiplier ??= .75;
@@ -405,6 +418,23 @@ function globals(prefab, rules) {
   }
   return roundValues(prefab);
 }
+// This stage follows import-specific stat conversion and precedes editor offsets.
+function resetEraStats(prefab) {
+  if(prefab.eraConversion){Object.assign(prefab.stats,prefab.eraConversion.base);delete prefab.eraConversion;}
+}
+function eraStats(prefab,rules) {
+  resetEraStats(prefab);
+  const normalize=require('./technology-eras.js').normalize;
+  const era=normalize(prefab.sourceStats?.technologyEra || (prefab.tags||[]).find(t=>/^UC_|^0087|^0093/.test(t)) || '');
+  const year=/^UC_(0087|0093)_T\d+$/.exec(era)?.[1];
+  if(!year)return prefab;
+  const base=Object.fromEntries(['mobility','accuracy','hp'].map(k=>[k,prefab.stats[k]]));
+  for(const [key,setting] of [['mobility','Reaction'],['accuracy','Accuracy'],['hp','Hp']]){
+    const prefix='era'+year+setting;
+    prefab.stats[key]=Number((base[key]*(rules.units[prefix]??1)+(rules.units[prefix+'Offset']??0)).toPrecision(14));
+  }
+  prefab.eraConversion={era,base};return prefab;
+}
 // Quantize gameplay values after global rules and again after administrator offsets.
 // Ratios, timing and animation coordinates deliberately retain their precision.
 function roundValues(prefab) {
@@ -427,6 +457,7 @@ function roundValues(prefab) {
   return prefab;
 }
 module.exports = {
+  resetEraStats, eraStats,
   roundValues,
   file,
   fields,

@@ -348,6 +348,17 @@ body dialog.contact-terminal[open] {
     width: 100%;
   }
 }
+.contact-achievements { max-width: 1500px; margin: 0 auto; }
+.achievement-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); gap: 12px; }
+.achievement-card { display:flex; flex-direction:column; gap:8px; padding:16px; border:1px solid #456b83; border-radius:6px; background:#142b3b; min-width:0; }
+.achievement-card h3, .achievement-card p { margin:0; overflow-wrap:anywhere; }
+.achievement-condition { flex:1; line-height:1.65; color:#c3d2df; }
+.achievement-reward { color:#f3d38b; }
+.achievement-card progress { width:100%; height:14px; accent-color:#44c9b0; }
+.achievement-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.achievement-footer button { min-height:40px; }
+.achievement-card.is-claimed { border-color:#3d766c; }
+.contact-achievements[hidden] { display:none; }
 .contact-exchange { display:grid; gap:16px; width:min(100%,480px); box-sizing:border-box; margin:0 auto; padding:20px; border:1px solid #456b83; background:#102638; }
 .contact-exchange h3,.contact-exchange p { margin:0; }
 .contact-exchange label { display:grid; gap:8px; min-width:0; }

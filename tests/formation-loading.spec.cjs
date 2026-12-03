@@ -1,0 +1,50 @@
+﻿const {test,expect}=require('@playwright/test');
+const {pathToFileURL}=require('node:url'),path=require('node:path');
+for(const width of [1600,390])test('formation preparation paints before work, recovers rejection and enters contract / '+width,async({page})=>{
+ test.setTimeout(120000);
+ await page.setViewportSize({width,height:width===390?844:1000});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve('public/client.html')).href);
+ await expect(page.locator('#openSkirmish')).toBeEnabled();
+ await page.locator('#profileCompanyName').fill('Loading Test');
+ await page.locator('#profileOnboardingConfirm').click();
+ await page.evaluate(()=>{
+  Formation.current=()=>{const u=Economy.snapshot().storage.ships[0];return [{unitId:u.unitId,kitId:u.kitId||'standard',stockId:u.id,customPilot:Formation.storedPilot(u)}];};
+ });
+ await page.locator('#openSkirmish').click();
+ await page.locator('#createOfflineRoom').click();
+ await page.locator('#offlineRoomMode').selectOption('sweep');
+ await page.locator('#confirmOfflineMode').click();
+ await expect(page.locator('#startRoomGame')).toBeEnabled();
+ await page.locator('#startRoomGame').click();
+ await expect(page.locator('#confirmFinalFormation')).toBeVisible();
+ await page.evaluate(()=>{
+  const socket=Net.socket,original=socket.send.bind(socket);
+  window.confirmSends=0;window.loadingAtSend=[];
+  socket.send=raw=>{
+   const msg=JSON.parse(raw);
+   if(msg.action!=='confirm_formation')return original(raw);
+   window.confirmSends++;
+   window.loadingAtSend.push(!byId('resourceLoading').hidden&&!byId('resourceProgress').hasAttribute('value'));
+   window.releaseConfirmation=()=>original(raw);
+   window.rejectConfirmation=()=>Net.receive({type:'error',id:msg.id,message:'Test rejection'},socket);
+  };
+ });
+ await page.locator('#confirmFinalFormation').click();
+ await expect(page.locator('#resourceLoading')).toBeVisible();
+ await expect(page.locator('#resourceProgress')).not.toHaveAttribute('value',/.+/);
+ await page.waitForFunction(()=>window.confirmSends===1);
+ await page.evaluate(()=>window.rejectConfirmation());
+ await expect(page.locator('#resourceLoading')).toBeHidden();
+ await expect(page.locator('#confirmFinalFormation')).toBeEnabled();
+ await page.locator('#confirmFinalFormation').click();
+ await page.waitForFunction(()=>window.confirmSends===2);
+ await page.evaluate(()=>byId('confirmFinalFormation').click());
+ expect(await page.evaluate(()=>window.confirmSends)).toBe(2);
+ await page.screenshot({path:'tmp/verification/screenshots/formation-loading-'+width+'.png'});
+ await page.evaluate(()=>window.releaseConfirmation());
+ await expect(page.locator('#confirmDeployment')).toBeVisible({timeout:60000});
+ await expect(page.locator('#resourceLoading')).toBeHidden();
+ expect(await page.evaluate(()=>window.loadingAtSend)).toEqual([true,true]);
+ expect(errors).toEqual([]);
+});

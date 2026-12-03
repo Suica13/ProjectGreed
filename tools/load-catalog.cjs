@@ -340,6 +340,9 @@ function loadCatalog({
     "selectEfsfMsSound",
     "selectZeonMsSound",
     "tankMoveSound",
+    "extractionSuccessSound", "extractionFailureSound", "claimRewardSound",
+    "supplyRewardSound", "supplyDrawSound", "supplyRareRewardSound",
+    "extractionSound", "objectiveReadySound", "eventSpawnSound",
   ]) {
     const sound = result.presentation[key];
     if (
@@ -353,7 +356,7 @@ function loadCatalog({
       throw Error("Invalid presentation sound: " + key);
     sound.asset = "presentation/" + key;
     result.sounds[sound.asset] =
-      "data:audio/ogg;base64," + fs.readFileSync(file(root, sound.file)).toString("base64");
+      "data:audio/" + (sound.file.endsWith(".mp3") ? "mpeg" : "ogg") + ";base64," + fs.readFileSync(file(root, sound.file)).toString("base64");
   }
   if (
     !Number.isFinite(result.presentation.sfxVolume) ||
@@ -1068,6 +1071,12 @@ function loadCatalog({
                 "data:image/png;base64," +
                 fs.readFileSync(file(base, weapon.projectile.texture)).toString("base64");
             weapon.projectile = { ...weapon.projectile, asset: projectileKey };
+            for (const [index, variant] of (weapon.projectile.muzzleVariants || []).entries()) {
+              if (!(variant.scale > 0)) throw Error("Invalid muzzle projectile scale: " + key);
+              variant.asset = projectileKey + "/muzzle/" + index;
+              if (embedAssets) result.assets[variant.asset] = "data:image/png;base64," +
+                fs.readFileSync(file(base, variant.texture)).toString("base64");
+            }
             if (weapon.projectile.container) {
               const container = weapon.projectile.container;
               if (![1,2].includes(container.count) || !(container.deploySeconds > 0) || !(container.scale > 0))

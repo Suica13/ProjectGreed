@@ -1,5 +1,7 @@
 /* 编组保存单位/套件 ID 与可选自定义名称；数值和部署合法性由共用规则决定。 */
 const Formation = (() => {
+  let catalogPage = 0, catalogPageKey = "";
+  const catalogPageSize = 20;
   const { renderPreview, unitSummaryTags, unitTags } = UnitPreview;
   const legacyStorageKey = "slg-formations-v1";
   const formationSaveVersion = 3;
@@ -78,6 +80,11 @@ const Formation = (() => {
     activePilots().filter(p=>!!p.ace===ace).slice(limit).forEach(p=>p.inDormStorage=true);
   }
   savePilots();
+  // Migrate existing owned variants and already assigned ACEs after UI setup.
+  setTimeout(() => {
+    try { Economy.syncSpecialLicenses(pilotStore.pilots); }
+    catch (error) { note(Economy.errorMessage(error)); }
+  }, 0);
   function savePilots() {
     try {
       ProfileStorage.replace([
@@ -179,7 +186,7 @@ const Formation = (() => {
       if (index < 0) continue;
       const item = items.splice(index, 1)[0];
       if (candidate === entry) {
-        return Economy.setStoredPilot(item.id, profile?.hired ? "crew:" + profile.grade : profile?.id || null);
+        return Economy.setStoredPilot(item.id, profile?.hired ? "crew:" + profile.grade : profile?.id || null, profile);
       }
     }
   }
@@ -1995,14 +2002,19 @@ const Formation = (() => {
       const left=UnitPlugins.apply(UnitModels[a.unitId+"__"+a.kitId],a.plugins,a.unitGrowth),right=UnitPlugins.apply(UnitModels[b.unitId+"__"+b.kitId],b.plugins,b.unitGrowth);
       return (sort === "cost" ? left.cost-right.cost : left.name.localeCompare(right.name,"zh")) || order.get(a.id)-order.get(b.id);
     });
+    const pageKey = JSON.stringify([byId("formationSearch").value, catalogFilters, sort, items.map(item=>item.id)]);
+    if (pageKey !== catalogPageKey) { catalogPage = 0; catalogPageKey = pageKey; }
+    const pageCount = Math.max(1, Math.ceil(items.length / catalogPageSize));
+    catalogPage = Math.min(catalogPage, pageCount - 1);
+    const pageItems = items.slice(catalogPage * catalogPageSize, (catalogPage + 1) * catalogPageSize);
     byId("formationStock").closest("label").hidden = true;
     const usable = (item) => !item.destroyed && !used.has(item.id) && canAddUnit(UnitPlugins.apply(UnitModels[item.unitId + "__" + item.kitId],item.plugins,item.unitGrowth));
-    if (!items.some((item) => item.id === selectedStoredId && usable(item))) selectedStoredId = items.find(usable)?.id || null;
-    const chosen = items.find((item) => item.id === selectedStoredId);
+    if (!pageItems.some((item) => item.id === selectedStoredId && usable(item))) selectedStoredId = pageItems.find(usable)?.id || null;
+    const chosen = pageItems.find((item) => item.id === selectedStoredId);
     byId("formationPrefab").value = chosen?.unitId || "";
     if (chosen) pickerKits.set(chosen.unitId, chosen.kitId);
     const rows = document.createDocumentFragment();
-    for (const item of items) {
+    for (const item of pageItems) {
       const model = UnitPlugins.apply(UnitModels[item.unitId + "__" + item.kitId],item.plugins,item.unitGrowth), card = element("div", "catalog-unit"),
         image = element("img"), info = element("span", "catalog-unit-info"), portrait = element("button", "catalog-unit-portrait"),
         row = element("div", "catalog-unit-row");
@@ -2047,6 +2059,21 @@ const Formation = (() => {
     }
     if (!items.length) rows.append(element("p", "empty", pickerHangarFull() ? "格纳库已满" : "没有符合筛选的库存单位"));
     list.replaceChildren(rows);
+    let pager = byId("formationCatalogPager");
+    if (!pager) {
+      pager = element("nav", "formation-catalog-pager");
+      pager.id = "formationCatalogPager";
+      list.before(pager);
+    }
+    pager.setAttribute("aria-label", I18n.text("库存分页"));
+    const previous = element("button", "", "上一页"), next = element("button", "", "下一页");
+    previous.type = next.type = "button";
+    previous.id = "formationCatalogPrevious"; next.id = "formationCatalogNext";
+    previous.disabled = catalogPage === 0; next.disabled = catalogPage === pageCount - 1;
+    previous.onclick = () => { catalogPage--; list.scrollTop=0; renderCatalog(); };
+    next.onclick = () => { catalogPage++; list.scrollTop=0; renderCatalog(); };
+    pager.replaceChildren(previous, element("span", "", `${catalogPage + 1} / ${pageCount} · ${items.length}`), next);
+    pager.hidden = pageCount <= 1;
     list.scrollTop = scroll;
     catalogRenderKey = null;
     list.dataset.revision = String(++catalogRevision);

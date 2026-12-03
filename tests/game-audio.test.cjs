@@ -34,7 +34,19 @@ const snapshot = (phase, round = 1, team = 0) => ({
 });
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
-test("native game notifications are embedded OGG assets and play once for start and own team turns", async () => {
+test("contract extraction and event sounds play once, without replaying completed receipts",async()=>{
+ for(const escaped of [true,false]){
+  const r=runtime(),initial=snapshot("idle");initial.contract={completed:0};r.audio.receive(initial,0,false);
+  const event=structuredClone(initial);event.revision=2;event.game.units.push({id:'event-unit',contractObjectiveId:'event-1',ownerSeat:1});event.contract.completed=1;
+  r.audio.receive(event,0,true);r.audio.receive(event,0,true);await flush();
+  assert.equal(r.played.filter(k=>k==='presentation/eventSpawnSound').length,1);assert.equal(r.played.filter(k=>k==='presentation/objectiveReadySound').length,1);
+  const result=structuredClone(event);result.rewardsSettled=true;Object.assign(result.game.units[0],{hp:escaped?1:0,contractExtracted:escaped});
+  r.audio.receive(result,0,true);r.audio.receive(result,0,true);await flush();assert.equal(r.played.filter(k=>k==='presentation/'+(escaped?'extractionSuccessSound':'extractionFailureSound')).length,1);
+  r.audio.reset();r.audio.receive(result,0,false);r.audio.receive(result,0,true);await flush();assert.equal(r.played.filter(k=>/extraction.*Sound/.test(k)).length,1);
+ }
+});
+
+test("game notifications embed OGG or MP3 assets and play once for start and own team turns", async () => {
   for (const key of [
     "gameStartSound",
     "turnSound",
@@ -48,10 +60,9 @@ test("native game notifications are embedded OGG assets and play once for start 
   ]) {
     const sound = G.catalog.presentation[key];
     assert.ok(sound.duration > 0);
-    assert.equal(
-      Buffer.from(G.catalog.sounds[sound.asset].split(",")[1], "base64").subarray(0, 4).toString(),
-      "OggS",
-    );
+    const bytes=Buffer.from(G.catalog.sounds[sound.asset].split(",")[1], "base64");
+    if(sound.file.endsWith(".ogg")) assert.equal(bytes.subarray(0,4).toString(),"OggS");
+    else {assert.match(G.catalog.sounds[sound.asset],/^data:audio\/mpeg;/);assert(bytes.length>100);}
   }
   const r = runtime();
   r.audio.receive(snapshot("waiting"), 0, false);

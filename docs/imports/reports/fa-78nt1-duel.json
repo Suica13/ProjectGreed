@@ -1,0 +1,187 @@
+[
+  {
+    "id": "FA_78NT_1",
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini",
+    "reference": {
+      "stats": "FA_78_1",
+      "handling": "RX_78NT_1",
+      "unshielded": true
+    },
+    "multiShieldCount": 0,
+    "weapons": {
+      "EF_FA_78_1_BR": {
+        "reference": [
+          "FA_78_1",
+          "EF_FA_78_1_BR"
+        ],
+        "payload": {
+          "DpDamage": 200.0,
+          "BeamDamage": 500.0,
+          "ProjectileSpeed": 10.0,
+          "ProjectileLife": 50.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Beam/EF_FA_78_1_BR.gw",
+          "barrel": "EF_FA_78_1_BR",
+          "entry": "action_Weapon0",
+          "cooldown": 0,
+          "duration": 0.2,
+          "firstShot": 0.0,
+          "lastShot": 0.0,
+          "firingEvents": 1,
+          "projectiles": 2,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon0",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_FA_78_1_BR_SetWeaponIndex",
+            "hiddenAction_EF_FA_78_1_BR_B1_Step_1",
+            "hiddenAction_EF_FA_78_1_BR_Fire_Step_1",
+            "hiddenAction_EF_FA_78_1_BR_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "EF_BeamSaber_Lv2": {
+        "reference": [
+          "RX_78_3",
+          "EF_BeamSaber_AF_Fast_A"
+        ],
+        "payload": {
+          "DpDamage": 825.0,
+          "CqbDamage": 750.0,
+          "CqbBeamDamage": 375.0,
+          "ProjectileSpeed": 5.0,
+          "ProjectileLife": 10.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Lv2.gw",
+          "barrel": "EF_BeamSaber",
+          "entry": "action_Weapon1",
+          "cooldown": 0,
+          "duration": 0.7,
+          "firstShot": 0.35,
+          "lastShot": 0.35,
+          "firingEvents": 1,
+          "projectiles": 1,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon1",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetCqbOn",
+            "hiddenAction_EF_BeamSaber_SetWeaponIndex",
+            "hiddenAction_EF_BeamSaber_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_1",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_2",
+            "hiddenAction_EF_BeamSaber_Fire_F_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetCqbOff"
+          ]
+        }
+      },
+      "EF_RX_78_NT_1_ArmMG": {
+        "reference": [
+          "RX_78NT_1",
+          "Common_ArmMG_L"
+        ],
+        "payload": {
+          "DpDamage": 20.0,
+          "ShellDamage": 80.0,
+          "ProjectileSpeed": 14.0,
+          "ProjectileLife": 100.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/Weapon/Shell/EF_RX_78_NT_1_ArmMG.gw",
+          "barrel": "EF_RX_78_NT_1_ArmMG_L",
+          "entry": "action_Weapon2",
+          "cooldown": 0,
+          "duration": 0.8999999999999999,
+          "firstShot": 0.0,
+          "lastShot": 0.7,
+          "firingEvents": 8,
+          "projectiles": 16,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon2",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_EF_RX_78_NT_1_ArmMG_SetWeaponIndex",
+            "hiddenAction_EF_RX_78_NT_1_ArmMG_B8_L_Step_1",
+            "hiddenAction_EF_RX_78_NT_1_ArmMG_Fire_L_Step_1",
+            "hiddenAction_EF_RX_78_NT_1_ArmMG_Fire_L_Step_2",
+            "hiddenAction_EF_RX_78_NT_1_ArmMG_Fire_L_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      },
+      "FullArmamentSalvo": {
+        "reference": [
+          "FA_78_1",
+          "Common_Cannon"
+        ],
+        "payload": {
+          "DpDamage": 400.0,
+          "ShellDamage": 1100.0,
+          "ProjectileSpeed": 6.0,
+          "ProjectileLife": 500.0
+        },
+        "timing": {
+          "source": "Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini",
+          "barrel": "Common_ShellCannon_A",
+          "entry": "action_Weapon3",
+          "cooldown": 0,
+          "duration": 2.05,
+          "firstShot": 0.4,
+          "lastShot": 1.3,
+          "firingEvents": 18,
+          "projectiles": 21,
+          "secondaryProjectiles": 0,
+          "declaredEnergy": 0.0,
+          "energyMode": "perVolley",
+          "energyPerEmission": 0,
+          "energy": 0,
+          "actions": [
+            "action_Weapon3",
+            "hiddenAction_SetAttackingOn",
+            "hiddenAction_SetAttackingOn_ActiveSkills",
+            "hiddenAction_SetShootOn",
+            "hiddenAction_Common_ShellCannon_A_SetWeaponIndex",
+            "hiddenAction_Common_ShellCannon_A_SP_Step_1",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_0",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_Sp1",
+            "hiddenAction_EF_FA_78_1_BR_Fire_Step_Sp1",
+            "hiddenAction_EF_FA_78_1_BodyMS_Fire_Step_2",
+            "hiddenAction_EF_FA_78_1_BodyMS_Fire_Sub_1",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_Sp2",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_Sp3",
+            "hiddenAction_Common_ShellCannon_A_Fire_Step_Final",
+            "hiddenAction_SetAttackingOff",
+            "hiddenAction_SetShootOff"
+          ]
+        }
+      }
+    },
+    "skills": [],
+    "review": [
+      "实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。"
+    ]
+  }
+]

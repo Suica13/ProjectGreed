@@ -30,6 +30,7 @@
 - [舰队与搭载编组](rules/formation.md)
 - [基地仓储](rules/storage.md)
 - [联络与商人](rules/contact.md)
+- [成就与进度奖励](rules/achievements.md)
 - [联邦0079T1／T2委托与特殊关卡](design/efsf-missions.md)
 - [0079T2联邦任务难度评估](design/efsf-t2-difficulty-review.md)
 - [吉翁联络人任务链与策划JSON](design/zeon-contact.md)
@@ -122,3 +123,7 @@
 - [WebGL 战场渲染与验证](maintenance/webgl-renderer.md)
 
 - [雇佣兵战争：ProjectWar新都市](maps/projectwar-newcity.md)
+- [0079 缺失机体、全装甲艾历克斯与水中型 GP01](imports/0079-missing-hulls.md)
+- [Duel 指定变体与待机、开火演出补齐](imports/duel-selected-variants.md)
+- [Duel 追加八台单位与勇士译名统一](imports/duel-additional-eight.md)
+- [近期单位战斗行动2武装核对](imports/recent-gbo2-armaments.md)

@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 2,
+  "id": "WorkLoader",
+  "code": "WorkLoader",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/WorkLoader/WorkLoader.ini",
+  "materials": {
+    "textures": {
+      "WorkLoader_2.png": "textures/WorkLoader_2.png",
+      "MS.png": "textures/MS.png",
+      "GBO2_Boost_1.png": "textures/GBO2_Boost_1.png",
+      "GBO2_BoostReversing_1.png": "textures/GBO2_BoostReversing_1.png",
+      "BoostReversing_1.png": "textures/GBO2_BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "Boost",
+      "texture": "GBO2_Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "WorkLoader_2.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    }
+  ],
+  "animations": {
+    "Common_Idle": "../../animations/WorkLoader__Common_Idle.json",
+    "OnMovingWalk": "../../animations/WorkLoader__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/WorkLoader__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/WorkLoader__OnMovingBoostReversing.json",
+    "Common_Daze": "../../animations/WorkLoader__Common_Daze.json",
+    "Common_Stagger": "../../animations/WorkLoader__Common_Stagger.json",
+    "Common_Stun": "../../animations/WorkLoader__Common_Stun.json",
+    "Guard": "../../animations/WorkLoader__Guard.json",
+    "Common_StandShoot_A": "../../animations/WorkLoader__Common_StandShoot_A.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 7500,
+    "en": 1000,
+    "move": 5,
+    "mobility": 75,
+    "cost": 50,
+    "counterLimit": 1,
+    "accuracy": 115,
+    "partStructuralStrength": 100,
+    "partsBreakable": true,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 50,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 7,
+      "radar": 9,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 75
+  },
+  "attackBonuses": {
+    "melee": 0,
+    "shooting": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 45
+    },
+    "melee": {
+      "percent": 5,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 5,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "enBeforeReduction": 450,
+    "enCapacityMultiplier": 1,
+    "hp": 5000,
+    "walkSpeed": 0.55,
+    "boostSpeed": 1.05,
+    "turnSpeed": 1.25,
+    "reaction": 75,
+    "shooting": 115,
+    "melee": 100,
+    "nativeTags": [
+      "Type61",
+      "Unit",
+      "Tank",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "CustomUnit"
+    ],
+    "balanceStatus": "native-level",
+    "accuracy": 115,
+    "unitLevel": 200,
+    "tacticalMoveBeforeBonus": 4,
+    "adaptability": {
+      "ground": 100,
+      "space": 10,
+      "water": 50,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 18,
+      "radar": 324,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 5000,
+    "technologyEra": "AD_2307_T1",
+    "actionTurnSpeed": 1.25,
+    "mobilityMoveTarget": 5,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.5,
+      "boostSpeed": 0.75,
+      "turnSpeed": 1,
+      "reaction": 0,
+      "shooting": 100,
+      "melee": 100,
+      "initialization": "unitCategory=3, unitLevel=1,  baseHpMax=1500, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.5, baseTurnSpeed=1.0, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=0.75, boostTurnSpeed=0.75, boostOverHeatMax=0, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=100, baseCqbLevel=100,  baseShellDef=0, baseBeamDef=0, baseCqbDef=0, baseDpDef=0, baseMoraleDef=0, baseSpDef=0,  shieldMax=0, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=100, cliftAdaptability=80, waterAdaptability=120, skyAdaptability=80, spaceAdaptability=80, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=7.5, slgAttackRange=150"
+    },
+    "referenceUnits": {
+      "stats": "Type61",
+      "handling": "Type61",
+      "unshielded": true
+    },
+    "technologyWeight": 1,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 0,
+    "nativeFaction": "HRL",
+    "balanceAdaptation": "Light work machine: Type61 durability/cost reference; native 1000 energy; weapon references listed individually."
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "机动叉车",
+  "localization": {
+    "zh": {
+      "name": "机动叉车"
+    },
+    "en": {
+      "name": "Work Loader"
+    },
+    "ja": {
+      "name": "ワークローダー"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "HRL",
+    "AD_2307_T1"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto"
+    ]
+  },
+  "weapons": {
+    "Common_Vulcan_Single": {
+      "ref": "GBO2_Common_Vulcan_Single__lv1",
+      "overrides": {
+        "name": "火神炮",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_Vulcan_Single.gw",
+          "barrels": [
+            {
+              "id": "Common_Vulcan_Single",
+              "x": -6,
+              "y": 3
+            }
+          ],
+          "entry": "action_Weapon0",
+          "package": "GundamWars_BattleOperation2_V5"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -6,
+                "y": 3
+              }
+            }
+          ]
+        },
+        "muzzleEffects": [
+          "GBO2_WorkLoader_MG_Fire_1_S"
+        ],
+        "localization": {
+          "zh": {
+            "name": "火神炮"
+          },
+          "en": {
+            "name": "Vulcan Gun"
+          },
+          "ja": {
+            "name": "バルカン砲"
+          }
+        },
+        "weaponClass": "machine_gun"
+      }
+    },
+    "UK_WorkLoader_MS": {
+      "ref": "GBO2_UK_WorkLoader_MS__lv1",
+      "overrides": {
+        "name": "导弹发射器",
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/UK_WorkLoader_MS.gw",
+          "barrels": [
+            {
+              "id": "UK_WorkLoader_MS",
+              "x": 6,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon2",
+          "package": "GundamWars_BattleOperation2_V5"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 6,
+                "y": 0
+              }
+            }
+          ]
+        },
+        "muzzleEffects": [
+          "GBO2_WorkLoader_BZ_Fire_1_S"
+        ],
+        "localization": {
+          "zh": {
+            "name": "导弹发射器"
+          },
+          "en": {
+            "name": "Missile Launcher"
+          },
+          "ja": {
+            "name": "ミサイル・ランチャー"
+          }
+        },
+        "category": "missile",
+        "weaponClass": "missile"
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "Challenger",
+      "status": "review",
+      "source": "Template/Unit/Skills/Challenger.gw",
+      "name": "Challenger"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 0,
+      "weapons": [
+        "Common_Vulcan_Single",
+        "UK_WorkLoader_MS"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      },
+      "primary": "Common_Vulcan_Single"
+    }
+  ],
+  "armamentSource": "GundamWars_BattleOperation2_V5/Units/BattleUnits/WorkLoader/WorkLoader.ini",
+  "iconReference": {
+    "unitId": "Type61",
+    "icon": "Type61.png",
+    "badge": "WL",
+    "placement": "bottom-left"
+  }
+}

@@ -22,7 +22,7 @@ def parts(path, color, root=MAIN):
         image = item.get('image', '')
         if not image.startswith('ROOT:') or not item.get('total_frames'):
             continue
-        if any(c in image for c in ('Pink', 'Yellow', 'Blue', 'Green', 'Red')) and color not in image:
+        if any(c in image for c in ('Pink', 'Yellow', 'Blue', 'Green', 'Red', 'Orange')) and color not in image:
             continue
         from native_combat import numeric, globals_for
         item['total_frames'] = numeric(item['total_frames'], data, globals_for(path))

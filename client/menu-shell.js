@@ -16,6 +16,7 @@ window.MenuShell = (() => {
       contactTasks: "contact",
       contactMerchants: "contact",
       contactSupply: "contact",
+      contactAchievements: "contact",
     })[view];
   let navigating = false;
   function leaveEditor() {
@@ -41,7 +42,7 @@ window.MenuShell = (() => {
         else if (view === "production") byId("openProduction").click();
         else if (view === "development") byId("openDevelopment").click();
         else if (view === "encyclopedia") Encyclopedia.open();
-        else if (["contactTasks", "contactMerchants", "contactSupply"].includes(view)) ContactUI.open(view);
+        else if (["contactTasks", "contactMerchants", "contactSupply", "contactAchievements"].includes(view)) ContactUI.open(view);
         else {
           setPageView(view);
           if (view === "room" && Net.snapshot) RoomPanel.render(Net.snapshot);
@@ -61,7 +62,8 @@ window.MenuShell = (() => {
     return button;
   }
   function refresh() {
-    const missionUnlocked = Object.values(Rules.catalog.maps).some(map => MissionMode.commissions.unlocked(map, Economy.snapshot().contactTasks));
+    const contactTasks = Economy.snapshot().contactTasks;
+    const missionUnlocked = Object.values(Rules.catalog.maps).some(map => MissionMode.commissions.unlocked(map, contactTasks));
     for (const id of ["newRoomMode", "roomBattleMode"]) {
       const select = byId(id), option = select?.querySelector('option[value="mission"]');
       if (!option) continue;
@@ -126,6 +128,8 @@ window.MenuShell = (() => {
       tabs.at(-1).id = "shellContactMerchants";
       tabs.push(tab("补给", () => go("contactSupply"), pageView === "contactSupply"));
       tabs.at(-1).id = "shellContactSupply";
+      tabs.push(tab("成就", () => go("contactAchievements"), pageView === "contactAchievements"));
+      tabs.at(-1).id = "shellContactAchievements";
     } else if (section === "catalog") {
       tabs.push(tab("开发", () => go("development"), pageView === "development"));
       tabs.at(-1).id = "shellDevelopment";

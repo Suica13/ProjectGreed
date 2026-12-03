@@ -1012,7 +1012,8 @@ const WeaponEffects = (() => {
     if (!weapon.projectile) return;
     const viewport = ctx.canvas && ctx.getTransform?.();
     for (const shot of plan.shots) {
-      const projectile = shot.isFragment ? weapon.projectile.cluster : weapon.projectile;
+      const variant = weapon.projectile.muzzleVariants?.[weapon.attack.muzzleIndices[shot.index] ?? 0];
+      const projectile = shot.isFragment ? weapon.projectile.cluster : variant ? {...weapon.projectile, ...variant} : weapon.projectile;
       if (projectile.sequence) {
         if (time <= shot.visibleUntil)
           drawBeamSequence(ctx, projectile.sequence, shot, time - shot.at, source, size);
@@ -1038,7 +1039,7 @@ const WeaponEffects = (() => {
         scale = (projectile.container ? containerScale(weapon, source) : source.scale) * projectile.scale * size,
         offset = ["bomb", "mortar"].includes(weapon.projectile.motion)
           ? 0
-          : (source.projectileForwardOffset ?? weapon.projectile.forwardOffset) * source.scale;
+          : (source.projectileForwardOffset ?? projectile.forwardOffset ?? 0) * source.scale;
       if (shot.control && travel > 1) continue;
       const x = (shot.control
         ? (1-travel)**2*shot.origin.x+2*(1-travel)*travel*shot.control.x+travel**2*shot.destination.x
@@ -1057,7 +1058,7 @@ const WeaponEffects = (() => {
       }
       ctx.save();
       ctx.translate(x,y);
-      ctx.rotate(angle + Math.PI / 2 + ((weapon.projectile.rotation || 0) * Math.PI) / 180);
+      ctx.rotate(angle + Math.PI / 2 + ((projectile.rotation || 0) * Math.PI) / 180);
       ctx.scale(scale, scale);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(image, -image.width / 2, -image.height / 2);

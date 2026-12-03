@@ -63,7 +63,7 @@ function setPageView(view) {
   if (byId("warehouseScreen")) byId("warehouseScreen").hidden = view !== "warehouse";
   if (byId("itemStorageScreen")) byId("itemStorageScreen").hidden = view !== "itemStorage";
   if (byId("baseFacilitiesScreen")) byId("baseFacilitiesScreen").hidden = view !== "facilities";
-  if (byId("contactScreen")) byId("contactScreen").hidden = !["contactTasks", "contactMerchants", "contactSupply"].includes(view);
+  if (byId("contactScreen")) byId("contactScreen").hidden = !["contactTasks", "contactMerchants", "contactSupply", "contactAchievements"].includes(view);
   byId("roomSettings").hidden = !Net.active;
   window.MenuShell?.refresh();
   window.WarehouseUI?.render();

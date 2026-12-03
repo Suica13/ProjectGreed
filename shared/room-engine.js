@@ -12,6 +12,9 @@ function roomBattleEconomy() {
 function roomWarehouse() {
   return typeof Warehouse !== "undefined" ? Warehouse : require("./warehouse.js");
 }
+function roomAchievements() {
+  return typeof Achievements !== "undefined" ? Achievements : require("./achievements.js");
+}
 function createRoomEngine({
   rules: G,
   createPasswordVerifier = (password) => (candidate) => candidate === password,
@@ -2280,6 +2283,7 @@ function createRoomEngine({
         memberId: player.id,
         kind: "result",
         ...(stockLost ? { stockLost } : {}),
+        achievementProgress:roomAchievements().settlement(room,G,player),
         stockStates: survivingStockStates(room, player),
           unitExperience:(room.unitExperience || []).filter(r=>r.memberId===player.id),
         settledStockIds: Object.values(room.battleRoster || {}).filter(record => record.memberId === player.id && record.stockId).map(record => record.stockId),
@@ -3138,6 +3142,7 @@ function createRoomEngine({
         },
       ]),
     );
+    roomAchievements().capture(room,G);
     reserveBattleStock(room);
     room.phase = room.game.deployment.every(Boolean) ? "idle" : "deployment";
     planner.reset(room);

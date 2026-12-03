@@ -34,6 +34,131 @@
       "stats": "RX_78_3",
       "handling": "RX_78_3",
       "shield": "RX_78_3"
+    },
+    "FA_78NT_1": {
+      "stats": "FA_78_1",
+      "handling": "RX_78NT_1",
+      "unshielded": true
+    },
+    "RX_78HMT": {
+      "stats": "RX_78_2",
+      "handling": "RX_78_2",
+      "shield": "RX_78_2"
+    },
+    "RX_78XX_CortesCustom": {
+      "stats": "RX_78XX",
+      "handling": "RX_78XX",
+      "unshielded": true
+    },
+    "RX_78XX_SW": {
+      "stats": "RX_78XX",
+      "handling": "RX_78XX",
+      "unshielded": true
+    },
+    "RGM_79_G_SW": {
+      "stats": "RGM_79_G",
+      "handling": "RGM_79_G",
+      "shield": "RGM_79_G"
+    },
+    "RX_79_G_SW": {
+      "stats": "RX_79_G",
+      "handling": "RX_79_G",
+      "shield": "RX_79_G"
+    },
+    "RX_77_3D_SW": {
+      "stats": "RX_77_3D",
+      "handling": "RX_77_3D",
+      "shield": "RX_77_3D"
+    },
+    "MS_07B_VD": {
+      "stats": "MS_07B",
+      "handling": "MS_07B",
+      "shield": "MS_07B"
+    },
+    "MS_14G_VD": {
+      "stats": "MS_14B",
+      "handling": "MS_14B",
+      "shield": "MS_14B"
+    },
+    "RX_77D_WD": {
+      "stats": "RX_77D",
+      "handling": "RX_77D",
+      "unshielded": true
+    },
+    "RGM_79_WD": {
+      "stats": "RGM_79",
+      "handling": "RGM_79",
+      "shield": "RGM_79"
+    },
+    "RGC_80_WD": {
+      "stats": "RGC_80",
+      "handling": "RGC_80",
+      "shield": "RGC_80"
+    },
+    "RGM_79SP2_WD": {
+      "stats": "RGM_79SP2",
+      "handling": "RGM_79SP2",
+      "shield": "RGM_79SP2"
+    },
+    "RMS_179_SemiStriker": {
+      "stats": "RMS_179_AEUG",
+      "handling": "RMS_179_AEUG",
+      "shield": "RMS_179_AEUG"
+    },
+    "RX_77_G": {
+      "stats": "RX_77_2",
+      "handling": "RX_77_2",
+      "unshielded": true
+    },
+    "RGM_79N_SilverHazeKai": {
+      "stats": "RGM_79N",
+      "handling": "RGM_79N",
+      "shield": "RGM_79N"
+    },
+    "RAG_79_0096ver": {
+      "stats": "RAG_79",
+      "handling": "RAG_79",
+      "unshielded": true
+    },
+    "FA_78_1B": {
+      "stats": "FA_78_1",
+      "handling": "FA_78_1",
+      "unshielded": true
+    },
+    "MS_09F_BR": {
+      "stats": "MS_09F",
+      "handling": "MS_09F",
+      "unshielded": true
+    },
+    "MS_09R_TB": {
+      "stats": "MS_09R",
+      "handling": "MS_09R",
+      "unshielded": true
+    },
+    "MS_14A_TB": {
+      "stats": "MS_14A",
+      "handling": "MS_14A",
+      "shield": "MS_14A"
+    },
+    "RGC_80_TB": {
+      "stats": "RGC_80",
+      "handling": "RGC_80",
+      "shield": "RGC_80"
+    },
+    "RGM_79C_G__TB": {
+      "stats": "RGM_79C",
+      "handling": "RGM_79C",
+      "shield": "RGM_79C"
+    },
+    "RX_79_GS__TB": {
+      "stats": "RX_79_G",
+      "handling": "RX_79_G",
+      "shield": "RX_79_G"
+    },
+    "WorkLoader": {
+      "stats": "Type61",
+      "handling": "Type61",
+      "unshielded": true
     }
   },
   "weapons": {

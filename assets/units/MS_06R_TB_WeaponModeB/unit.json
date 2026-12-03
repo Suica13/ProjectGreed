@@ -456,7 +456,8 @@
     "Common_Melee_B_L": "../../animations/MS_06R_TB_WeaponModeB__Common_Melee_B_L.json",
     "Common_Melee_F": "../../animations/MS_06R_TB_WeaponModeB__Common_Melee_F.json",
     "Common_Melee_F_L": "../../animations/MS_06R_TB_WeaponModeB__Common_Melee_F_L.json",
-    "ImportedIdle": "../../animations/ImportedIdle.json"
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/MS_06R_TB_WeaponModeB__ProjectIdle.json"
   },
   "stats": {
     "hp": 50000,
@@ -617,7 +618,7 @@
     "shield": false,
     "mapScale": 1,
     "battleScale": 1,
-    "idle": "ImportedIdle",
+    "idle": "ProjectIdle",
     "move": "OnMovingBoost",
     "stagger": "Common_Stagger_A",
     "dodge": "ImportedIdle",
@@ -741,7 +742,8 @@
           "nativeSpeed": 5.5,
           "rotation": 0.0,
           "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Bazooka_1.png",
-          "presentationSha256": "be27b54724d435fac42e67ca9a3d8def2586fe3c1304ded9fe5230878e222cc6"
+          "presentationSha256": "be27b54724d435fac42e67ca9a3d8def2586fe3c1304ded9fe5230878e222cc6",
+          "forwardOffset": 0
         },
         "sound": {
           "file": "../../sounds/TB_Bazooka_1.ogg",
@@ -754,8 +756,8 @@
           "space": 1
         },
         "muzzleEffects": [
-          "BZ_Fire_1",
-          "BZ_Fire_1"
+          "Duel_MS_06R_TB_WeaponModeB_Fire_BZ_1",
+          "Duel_MS_06R_TB_WeaponModeB_Fire_BZ_1"
         ],
         "nativePayload": {
           "DpDamage": 150.0,
@@ -1132,7 +1134,8 @@
           "nativeSpeed": 10.0,
           "rotation": 0.0,
           "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/MG_1.png",
-          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c"
+          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c",
+          "forwardOffset": 0
         },
         "sound": {
           "file": "../../sounds/TB_MachineGun_1.ogg",
@@ -1145,8 +1148,8 @@
           "space": 1
         },
         "muzzleEffects": [
-          "MG_Fire_1",
-          "MG_Fire_1"
+          "Duel_MS_06R_TB_WeaponModeB_Fire_MG",
+          "Duel_MS_06R_TB_WeaponModeB_Fire_MG"
         ],
         "nativePayload": {
           "DpDamage": 32.0,

@@ -303,6 +303,13 @@ const UnitPlugins = (() => {
     return model;
   }
   const baseOf = (value) => (value && originals.get(value)) || value;
-  return { catalog, byId, allowed, normalize, apply, baseOf };
+  // Match the elemental channels used by combat, including piercing and melee.
+  function damageTotal(components, model) {
+    return Object.entries(components || {}).reduce((sum, [channel, value]) => {
+      const element = channel.replace(/AP$/, "").replace(/^meleeBeam$/, "beam").replace(/^meleeShell$/, "shell");
+      return sum + value * (1 + (["shell", "beam"].includes(element) ? model?.attackBonuses?.[element] || 0 : 0) / 100);
+    }, 0);
+  }
+  return { catalog, byId, allowed, normalize, apply, baseOf, damageTotal };
 })();
 if (typeof module !== "undefined") module.exports = UnitPlugins;

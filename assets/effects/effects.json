@@ -2305,5 +2305,1545 @@
     "drift": 0,
     "sounds": [],
     "source": "GundamWars_BattleOperation2_V5/Resource/Image/Fx/Weapon/Sp/Image/GN_Field_1.png"
+  },
+  "Duel_RX_78HMT_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_FA_78_1_BR_RGM_79DO.gw: Fire_BR"
+  },
+  "Duel_RX_78HMT_Fire_MG_S": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.25,
+    "scaleTo": 0.25,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 3.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_HeadVulcan_Lv2.gw: Fire_MG_S"
+  },
+  "Duel_RX_78XX_CortesCustom_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_75mmMG_D_Lv2.gw: Fire_MG"
+  },
+  "Duel_RX_78XX_SW_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_90mmMG_Lv2.gw: Fire_MG"
+  },
+  "Duel_RX_78XX_SW_Fire_MG_S": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.25,
+    "scaleTo": 0.25,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 3.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_HeadVulcan_Lv2.gw: Fire_MG_S"
+  },
+  "Duel_RGM_79_G_SW_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_GroundTypeMissileLauncher.gw: Fire_BZ_1"
+  },
+  "Duel_RX_79_G_SW_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_GroundTypeBeamRifle_PR.gw: Fire_BR"
+  },
+  "Duel_RX_79_G_SW_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_RX_79G_ChestMG.gw: Fire_MG"
+  },
+  "Duel_RX_79_G_SW_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_RX_79G_ChestMG.gw: Fire_BZ_1"
+  },
+  "Duel_RX_77_3D_SW_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\Common_ShellCannon_A_D_Lv2.gw: Fire_BZ_1"
+  },
+  "Duel_MS_07B_VD_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_360mmBazooka_Lv2.gw: Fire_BZ_1"
+  },
+  "Duel_MS_07B_VD_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_MS_07B_ArmMG.gw: Fire_MG"
+  },
+  "Duel_MS_14G_VD_Fire_BR_Yellow": {
+    "texture": "textures/Duel_Fire_Beam_1_Yellow.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\ZN_MS_14_A_BR.gw: Fire_BR_Yellow"
+  },
+  "Duel_MS_14G_VD_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_MS_14A_ArmMG.gw: Fire_MG"
+  },
+  "Duel_MS_14G_VD_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_MS_14_A_ArmGL_Lv2.gw: Fire_BZ_1"
+  },
+  "Duel_RX_77D_WD_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_100mmMG_Lv2.gw: Fire_MG"
+  },
+  "Duel_RX_77D_WD_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\Common_ShellCannon_A_D_Lv2.gw: Fire_BZ_1"
+  },
+  "Duel_RGM_79_WD_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_100mmMG.gw: Fire_MG"
+  },
+  "Duel_RGM_79_WD_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_GroundTypeBazooka.gw: Fire_BZ_1"
+  },
+  "Duel_RGC_80_WD_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_100mmMG.gw: Fire_MG"
+  },
+  "Duel_RGC_80_WD_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\Common_ShellCannon_A.gw: Fire_BZ_1"
+  },
+  "Duel_RGM_79SP2_WD_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_LongRangeBeamSniperRifle_WD.gw: Fire_BR"
+  },
+  "Duel_RGM_79SP2_WD_Fire_MG_S": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.25,
+    "scaleTo": 0.25,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 3.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_VulcanPod.gw: Fire_MG_S"
+  },
+  "Duel_RMS_179_SemiStriker_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_RGM_179_BR.gw: Fire_BR"
+  },
+  "Duel_RMS_179_SemiStriker_Fire_MG_S": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.25,
+    "scaleTo": 0.25,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 3.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_HeadVulcan.gw: Fire_MG_S"
+  },
+  "Duel_RX_77_G_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_100mmMG.gw: Fire_MG"
+  },
+  "Duel_RX_77_G_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\Common_ShellCannon_A_D.gw: Fire_BZ_1"
+  },
+  "Duel_RGM_79N_SilverHazeKai_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_HypeBazookaKai.gw: Fire_BZ_1"
+  },
+  "Duel_RGM_79N_SilverHazeKai_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_ArmMG.gw: Fire_MG"
+  },
+  "Duel_RAG_79_0096ver_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_RAG_79_ShoulderMS.gw: Fire_BZ_1"
+  },
+  "Duel_FA_78_1_TB_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_FA_78_1_BR_TB.gw: Fire_BR"
+  },
+  "Duel_FA_78_1_TB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_GroundTypeMissileLauncher_FA_78_1_TB.gw: Fire_BZ_1"
+  },
+  "Duel_FA_78_1_TB_WeaponModeB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_FA_78_1_TB_BackpackMS.gw: Fire_BZ_1"
+  },
+  "Duel_FA_78_1_TB_WeaponModeB_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_FA_78_1_TB_BeamCannon.gw: Fire_BR"
+  },
+  "Duel_FA_78_1_TB_NA_Fire_MG_S": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.25,
+    "scaleTo": 0.25,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 3.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_HeadVulcan_Lv2.gw: Fire_MG_S"
+  },
+  "Duel_MS_06R_TB_Fire_BR_Yellow": {
+    "texture": "textures/Duel_Fire_Beam_1_Yellow.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\ZN_BeamBazooka_Lv2.gw: Fire_BR_Yellow"
+  },
+  "Duel_MS_06R_TB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_Panzerfaust.gw: Fire_BZ_1"
+  },
+  "Duel_MS_06R_TB_WeaponModeB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_360mmBazooka_D_TB_Lv2.gw: Fire_BZ_1"
+  },
+  "Duel_MS_06R_TB_WeaponModeB_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_120mmMG_D_TB_Lv2.gw: Fire_MG"
+  },
+  "Duel_MS_06F_TB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_270mmBazooka.gw: Fire_BZ_1"
+  },
+  "Duel_MS_06F_TB_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_120mmMG_D_TB.gw: Fire_MG"
+  },
+  "Duel_RGM_79_TB_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_FA_78_1_BR_TB_GM.gw: Fire_BR"
+  },
+  "Duel_FA_78NT_1_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\FA-78NT-1\\FA-78NT-1.ini: Fire_BR"
+  },
+  "Duel_FA_78NT_1_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_RX_78_NT_1_ArmMG.gw: Fire_MG"
+  },
+  "Duel_FA_78NT_1_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\FA-78NT-1\\FA-78NT-1.ini: Fire_BZ_1"
+  },
+  "Duel_FA_78_1B_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_FA_78_1B_BR.gw: Fire_BR"
+  },
+  "Duel_FA_78_1B_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 3.0,
+    "scaleTo": 3.0,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 50.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_FA_78_1B_MS.gw: Fire_BZ_1"
+  },
+  "Duel_MS_09F_BR_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_Minigun.gw: Fire_MG"
+  },
+  "Duel_MS_09F_BR_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_MS_09F_BR_BodyMS.gw: Fire_BZ_1"
+  },
+  "Duel_MS_09F_BR_Fire_BR_S_Yellow": {
+    "texture": "textures/Duel_Fire_Beam_1_Yellow.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.3,
+    "scaleTo": 0.3,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\ZN_ChestBeamGun.gw: Fire_BR_S_Yellow"
+  },
+  "Duel_MS_09R_TB_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\ZN_MMP80MG_D_TB.gw: Fire_MG"
+  },
+  "Duel_MS_09R_TB_Fire_Chest_Beam_1": {
+    "texture": "textures/Duel_ChestBeam_1.png",
+    "frames": 4,
+    "startFrame": 0,
+    "endFrame": 3,
+    "fps": 6.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 12.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\ZN_MS_09_ChestBeam_Lv2.gw: Fire_Chest_Beam_1",
+    "nativeEndFrame": 4
+  },
+  "Duel_MS_14A_TB_Fire_BR_Yellow": {
+    "texture": "textures/Duel_Fire_Beam_1_Yellow.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\ZN_MS_14_A_BR.gw: Fire_BR_Yellow"
+  },
+  "Duel_RGC_80_TB_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_BeamSprayGunB2.gw: Fire_BR"
+  },
+  "Duel_RGC_80_TB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\Common_ShellCannon_A.gw: Fire_BZ_1"
+  },
+  "Duel_RGM_79C_G__TB_Fire_MG": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.5,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 1.0,
+      "y": 7.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_90mmMG_TB.gw: Fire_MG"
+  },
+  "Duel_RGM_79C_G__TB_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\EF_GroundTypeMissileLauncher.gw: Fire_BZ_1"
+  },
+  "Duel_RX_79_GS__TB_Fire_BR": {
+    "texture": "textures/Duel_Fire_Beam_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Beam\\EF_GroundTypeBeamRifle_TB.gw: Fire_BR"
+  },
+  "Duel_WorkLoader_Fire_MG_S": {
+    "texture": "textures/Duel_Fire_MG_1.png",
+    "frames": 3,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 24.0,
+    "scaleFrom": 0.25,
+    "scaleTo": 0.25,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 3.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\HRL_WorkLoader_MG.gw: Fire_MG_S"
+  },
+  "Duel_WorkLoader_Fire_BZ_1": {
+    "texture": "textures/Duel_Fire_BZ_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "Units\\BattleUnits\\Weapon\\Shell\\HRL_WorkLoader_MS.gw: Fire_BZ_1"
+  },
+  "GBO2_FA_78_1B_Beam_Fire_1_Pink": {
+    "texture": "textures/GBO2_Beam_Fire_1_Pink.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1B/FA_78_1B.ini: Beam_Fire_1_Pink"
+  },
+  "GBO2_FA_78_1B_BZ_Fire_1": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1B/FA_78_1B.ini: BZ_Fire_1"
+  },
+  "GBO2_FA_78_1B_BZ_Fire_1_S": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 15.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1B/FA_78_1B.ini: BZ_Fire_1_S"
+  },
+  "GBO2_FA_78_1_TB_Beam_Fire_1_Pink": {
+    "texture": "textures/GBO2_Beam_Fire_1_Pink.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1_TB/FA_78_1_TB.ini: Beam_Fire_1_Pink"
+  },
+  "GBO2_FA_78_1_TB_BZ_Fire_1_S": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 15.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1_TB/FA_78_1_TB.ini: BZ_Fire_1_S"
+  },
+  "GBO2_FA_78_1_TB_WeaponModeB_BZ_Fire_1": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1_TB/FA_78_1_TB_StyleB.ini: BZ_Fire_1"
+  },
+  "GBO2_MS_07B_VD_BZ_Fire_1": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-07B_VD/MS-07B_VD.ini: BZ_Fire_1"
+  },
+  "GBO2_MS_07B_VD_MG_Fire_1": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-07B_VD/MS-07B_VD.ini: MG_Fire_1"
+  },
+  "GBO2_MS_14G_VD_Beam_Fire_1_Yellow": {
+    "texture": "textures/GBO2_Beam_Fire_1_Yellow.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini: Beam_Fire_1_Yellow"
+  },
+  "GBO2_MS_14G_VD_MG_Fire_1": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini: MG_Fire_1"
+  },
+  "GBO2_MS_14G_VD_BZ_Fire_1": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini: BZ_Fire_1"
+  },
+  "GBO2_RGC_80_WD_MG_Fire_1": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGC-80_WD/RGC-80_WD.ini: MG_Fire_1"
+  },
+  "GBO2_RGC_80_WD_BZ_Fire_1": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGC-80_WD/RGC-80_WD.ini: BZ_Fire_1"
+  },
+  "GBO2_RGM_79SP2_WD_Beam_Fire_1_Pink": {
+    "texture": "textures/GBO2_Beam_Fire_1_Pink.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 12.0,
+    "scaleFrom": 0.6,
+    "scaleTo": 0.6,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 25.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGM-79SP2_WD/RGM-79SP2_WD.ini: Beam_Fire_1_Pink"
+  },
+  "GBO2_RGM_79SP2_WD_MG_Fire_1": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGM-79SP2_WD/RGM-79SP2_WD.ini: MG_Fire_1"
+  },
+  "GBO2_RGM_79_WD_MG_Fire_1": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGM-79_WD/RGM-79_WD.ini: MG_Fire_1"
+  },
+  "GBO2_RGM_79_WD_BZ_Fire_1": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 1.25,
+    "scaleTo": 1.25,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGM-79_WD/RGM-79_WD.ini: BZ_Fire_1"
+  },
+  "GBO2_RX_77D_WD_MG_Fire_1": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.0,
+      "y": 20.0
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini: MG_Fire_1"
+  },
+  "GBO2_WorkLoader_MG_Fire_1_S": {
+    "texture": "textures/GBO2_MG_Fire_1.png",
+    "frames": 2,
+    "startFrame": 0,
+    "endFrame": 1,
+    "fps": 18.0,
+    "scaleFrom": 0.35,
+    "scaleTo": 0.35,
+    "alpha": 1.0,
+    "rotation": -90.0,
+    "offset": {
+      "x": 0.5,
+      "y": 7.5
+    },
+    "drift": 0.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/WorkLoader/WorkLoader.ini: MG_Fire_1_S"
+  },
+  "GBO2_WorkLoader_BZ_Fire_1_S": {
+    "texture": "textures/GBO2_BZ_Fire_1.png",
+    "frames": 5,
+    "startFrame": 0,
+    "endFrame": 4,
+    "fps": 6.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.75,
+    "alpha": 0.85,
+    "rotation": -90.0,
+    "offset": {
+      "x": -2.5,
+      "y": 15.0
+    },
+    "drift": 0.0,
+    "attached": false,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/WorkLoader/WorkLoader.ini: BZ_Fire_1_S"
+  },
+  "Cqb_Fire_1_White_R_S": {
+    "texture": "textures/GBO2_Cqb_Fire_1_White_R.png",
+    "frames": 9,
+    "startFrame": 0,
+    "endFrame": 8,
+    "fps": 18.0,
+    "scaleFrom": 0.75,
+    "scaleTo": 0.5,
+    "alpha": 1.0,
+    "rotation": 90.0,
+    "offset": {
+      "x": 7.5,
+      "y": 6.0
+    },
+    "drift": 21.0,
+    "attached": true,
+    "sounds": [],
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/Weapon/Cqb/Common_Cqb_A_Lv2.gw: Cqb_Fire_1_White_R_S"
   }
 }

@@ -34,7 +34,7 @@ const ContractMode = (() => {
     costLimit: costLimit * playerCostMultiplier,
     fleetLimit: 5,
     initialEnemyCount: [9, 12, 18, 24, 30, 30, 30, 30, 30, 30][index],
-    patrolLimit: Math.floor([9, 12, 18, 24, 30, 30, 30, 30, 30, 30][index] * 1.5),
+    patrolLimit: Math.floor([9, 12, 18, 24, 30, 30, 30, 30, 30, 30][index] * 1.5 * .75),
     events: index >= 7 ? 8 : Math.min(5, index + 1),
     width: 60 + Math.floor(Math.min(4,index) * 8.5),
     height: 38 + Math.floor(Math.min(4,index) * 10.75),
@@ -132,7 +132,7 @@ const ContractMode = (() => {
     const relativePressure = forces.eraPressure(era, result.id);
     const initialEnemyCount = Math.round(result.initialEnemyCount * relativePressure * 1.25);
     return { ...result, baseEnemyCount:result.initialEnemyCount, relativePressure, initialEnemyCount,
-      patrolLimit: Math.floor(initialEnemyCount * 1.5),
+      patrolLimit: Math.floor(initialEnemyCount * 1.5 * .75),
       costLimit: Math.round(costs[result.id - 1] * scale / 500) * 500 * playerCostMultiplier };
   }
   function scenarioConfig(settings, generation = false) {
@@ -713,10 +713,11 @@ const ContractMode = (() => {
     const state = room.game.contract;
     const available = reinforcementSlots(room, objectiveId);
     if (!available) return 0;
-    const before = state.reinforcementBaseCount || 0;
-    state.reinforcementBaseCount = before + count;
+    const key = objectiveId ? "eventReinforcementBaseCount" : "reinforcementBaseCount";
+    const before = state[key] || 0;
+    state[key] = before + count;
     const multiplier = 1.25 * forces.eraPressure(room.settings.sweepEra, room.settings.sweepDifficulty) * 0.75 * 0.75 * forces.countScale(room.settings.sweepDifficulty) * forces.difficultyScale(room.settings.sweepDifficulty) * 1.1 * ordinaryForceScale[config(room.settings.sweepDifficulty).id - 1] *
-      (1 + 0.25 * Math.max(0, state.players - 1));
+      (1 + 0.25 * Math.max(0, state.players - 1)) * (objectiveId ? .5 : .75);
     return Math.min(available, Math.round((before + count) * multiplier) - Math.round(before * multiplier));
   }
   function initialEnemyTarget(room) {
@@ -732,7 +733,7 @@ const ContractMode = (() => {
     const game = room.game;
     const alive = game.units.filter(unit => unit.team > 0 && unit.hp > 0 &&
       !unit.contractExtracted && !unit.facility && !unit.contractObjectiveId).length;
-    return Math.max(0, Math.floor(initialEnemyTarget(room) * 1.5) - alive);
+    return Math.max(0, Math.floor(initialEnemyTarget(room) * 1.5 * .75) - alive);
   }
   function normalizeInitialEnemies(room, G) {
     const game = room.game, state = game.contract, b = brain(game);
@@ -1032,7 +1033,8 @@ const ContractMode = (() => {
       return ids;
     }
     const budget = brain(room.game).fillSlots != null ? Infinity : forces.budget(room,amount,reinforcement);
-    const formations = forces.selectCount(room, forces.draw(room.settings,G,rng,budget,slots), reinforcement), ids = [];
+    const formations = forces.selectCount(room, forces.draw(room.settings,G,rng,budget,slots), reinforcement, 0,
+      reinforcement && role === "patrol" ? "patrol" : "event"), ids = [];
     if(airborne){queueAirborne(room,objectiveId,formations.map(formation=>({formation})));return [];}
     for (const formation of formations) {
       const spawned = [];
@@ -1203,8 +1205,11 @@ const ContractMode = (() => {
       const point = edge(room), hangars = model.hangars || [];
       const capacity = hangars.reduce((sum,h)=>sum+h.capacity,0);
       const allows = m => !!m.transport?.loadTags?.length && hangars.some(h=>G.hangarAllowsModel(h,m));
-      const formations = forces.selectCount(room, forces.draw(room.settings,G,rng,forces.budget(room,amount,true),slots-1,allows,capacity), true, 1);
+      // Keep a carrier and its cargo together; halve complete transport groups
+      // instead of shrinking cargo and then forcing at least one group back in.
+      const formations = forces.selectCount(room, forces.draw(room.settings,G,rng,forces.budget(room,amount,true),slots-1,allows,capacity), true, 1, "transportCargo");
       if (!formations.length) continue;
+      if (!forces.selectCount(room, [{models:[model,...formations.flatMap(f=>f.models)]}], false, 0, "transport").length) continue;
       const carrier = spawn(room,G,model,point,false,true);
       if (!carrier) continue;
       const ids = [carrier.id];
@@ -1336,7 +1341,8 @@ const ContractMode = (() => {
     for(let attempt=0;state.containers.length<count&&attempt<3000;attempt++){
       const x=2+Math.floor(rng()*(mapWidth(game)-4)),y=2+Math.floor(rng()*(mapHeight(game)-4)),key=x+","+y;
       if(occupied.has(key)||["mountain","water"].includes(game.tiles[y][x])||deploymentZones(state).some(zone=>inside({x,y},zone)))continue;
-      const roll=rng(),itemId=roll<redChance?"cargo-red":roll<redChance+yellowChance?"cargo-yellow":"cargo-white";
+      const roll=rng(),color=roll<redChance?"cargo-red":roll<redChance+yellowChance?"cargo-yellow":"cargo-white";
+      const itemId=(typeof TechnologyEras!=="undefined"?TechnologyEras:require("./technology-eras.js")).cargoId(color,room.settings.sweepEra);
       state.containers.push({id:"container-"+state.containers.length,itemId,x,y});occupied.add(key);
     }
   }
@@ -1603,6 +1609,14 @@ const ContractMode = (() => {
     }
     for (let i = 0; i < 1 + Math.floor((Math.min(5,d.id) - 1) / 3); i++) patrol(room, G, edge(room, true), 4);
     normalizeInitialEnemies(room, G);
+    // Apply the patrol reduction after quota filling, otherwise filling would
+    // silently replace removed patrols. Objective garrisons are untouched.
+    const patrols = brain(game).groups.filter(group => group.role === "patrol" && !group.objectiveId);
+    const retained = new Set(forces.selectCount(room, patrols.map(group => ({models:group.ids, group})), false, 0, "patrol").map(row => row.group));
+    const removed = new Set(patrols.filter(group => !retained.has(group)).flatMap(group => group.ids));
+    game.units = game.units.filter(unit => !removed.has(unit.id));
+    brain(game).groups = brain(game).groups.filter(group => !patrols.includes(group) || retained.has(group));
+    for (const id of removed) brain(game).health.delete(id);
     scatterCargo(room,G,rng);
     // Other initial patrols/garrisons must not accidentally spawn in a friendly
     // defense area either. Keep their units and relocate only overlapping ones.
@@ -1668,6 +1682,7 @@ const ContractMode = (() => {
     return result;
   }
   function recordDefeat(room,G,from,to,model,weapon = null) {
+    (typeof Achievements!=="undefined"?Achievements:require("./achievements.js")).recordKill(room,G,from,to,model,weapon);
     const state=room.game.contract;
     if(to.contactKillRecorded)return;
     to.contactKillRecorded=true;
@@ -1984,6 +1999,7 @@ const ContractMode = (() => {
       }
       for (const u of game.units.filter((u) => leaving.has(u.id))) {
         u.contractAllEventsAtExtraction = state.objectives.length > 0 && state.objectives.every(o=>o.status === "completed");
+        u.achievementExtractionTurn = state.turn;
         u.contractExtracted = true;
         u.deploymentStaged = true;
         u.acted = true;

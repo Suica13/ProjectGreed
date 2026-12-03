@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 2,
+  "id": "RX_78GP01_Aqua",
+  "code": "RX-78GP01-Aqua",
+  "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78GP01_Aqua/RX-78GP01_Aqua.ini",
+  "materials": {
+    "textures": {
+      "RX-78GP01_Aqua_Crotch_1.png": "textures/RX-78GP01_Aqua_Crotch_1.png",
+      "RX-78GP01_Aqua_Body_1.png": "textures/RX-78GP01_Aqua_Body_1.png",
+      "RX-78GP01_Aqua_ArmL_1.png": "textures/RX-78GP01_Aqua_ArmL_1.png",
+      "RX-78GP01_Aqua_ArmR_1.png": "textures/RX-78GP01_Aqua_ArmR_1.png",
+      "RX-78GP01_Aqua_ShoulderL_1.png": "textures/RX-78GP01_Aqua_ShoulderL_1.png",
+      "RX-78GP01_Aqua_ShoulderR_1.png": "textures/RX-78GP01_Aqua_ShoulderR_1.png",
+      "RX-78GP01_Aqua_Head_1.png": "textures/RX-78GP01_Aqua_Head_1.png",
+      "RX-78GP01_Aqua_Foot_1.png": "textures/RX-78GP01_Aqua_Foot_1.png",
+      "RX-78GP01_Aqua_LegL_1.png": "textures/RX-78GP01_Aqua_LegL_1.png",
+      "RX-78GP01_Aqua_LegR_1.png": "textures/RX-78GP01_Aqua_LegR_1.png",
+      "EF_AquaMissileLauncher_0096ver.png": "textures/EF_AquaMissileLauncher_0096ver.png",
+      "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+      "EF_RX_78GP01_BR.png": "textures/EF_RX_78GP01_BR.png",
+      "RX-78GP01_Aqua_Body_BeamSaberL_1.png": "textures/RX-78GP01_Aqua_Body_BeamSaberL_1.png",
+      "RX-78GP01_Aqua_Body_BeamSaberR_1.png": "textures/RX-78GP01_Aqua_Body_BeamSaberR_1.png",
+      "EF_GP01Shield_B_Half.png": "textures/EF_GP01Shield_B_Half.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RX-78GP01_Aqua_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RX-78GP01_Aqua_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RX-78GP01_Aqua_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RX-78GP01_Aqua_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Crotch",
+      "texture": "RX-78GP01_Aqua_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmL",
+      "texture": "RX-78GP01_Aqua_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ArmR",
+      "texture": "RX-78GP01_Aqua_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "thrustActive": true
+      },
+      "independentClock": true
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "sustainedThrust": true
+      },
+      "scaleX": 1,
+      "independentClock": true
+    },
+    {
+      "name": "Body",
+      "texture": "RX-78GP01_Aqua_Body_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Body_BeamSaberL",
+      "texture": "RX-78GP01_Aqua_Body_BeamSaberL_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": {
+          "not": 1
+        }
+      }
+    },
+    {
+      "name": "Body_BeamSaberR",
+      "texture": "RX-78GP01_Aqua_Body_BeamSaberR_1.png",
+      "bone": "Body",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "EF_AquaMissileLauncher",
+      "texture": "EF_AquaMissileLauncher_0096ver.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 1,
+        "y": 8
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "EF_BeamSaber_E",
+      "texture": "EF_BeamSaber.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": -16,
+      "frames": 5,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 22
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "EF_RX_78GP01_BR",
+      "texture": "EF_RX_78GP01_BR.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 10
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 2
+      }
+    },
+    {
+      "name": "Shield_L",
+      "texture": "EF_GP01Shield_B_Half.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 1,
+      "scaleX": -1.15,
+      "rotation": -5,
+      "offset": {
+        "x": 8,
+        "y": 4
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RX-78GP01_Aqua_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RX-78GP01_Aqua_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {}
+    },
+    {
+      "name": "Shield",
+      "texture": "EF_GP01Shield_B_Half.png",
+      "bone": "LeftArm",
+      "order": 6.5,
+      "scale": 1,
+      "scaleX": 1.15,
+      "rotation": 5,
+      "offset": {
+        "x": -8,
+        "y": 4
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "RX-78GP01_Aqua_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "Common_Idle": "../../animations/RX_78GP01_Aqua__Common_Idle.json",
+    "OnMovingWalk": "../../animations/RX_78GP01_Aqua__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RX_78GP01_Aqua__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RX_78GP01_Aqua__OnMovingBoostReversing.json",
+    "Common_Daze": "../../animations/RX_78GP01_Aqua__Common_Daze.json",
+    "Common_Stagger": "../../animations/RX_78GP01_Aqua__Common_Stagger.json",
+    "Common_Stun": "../../animations/RX_78GP01_Aqua__Common_Stun.json",
+    "Guard": "../../animations/RX_78GP01_Aqua__Guard.json",
+    "Common_Shoot_A": "../../animations/RX_78GP01_Aqua__Common_Shoot_A.json",
+    "Common_Melee_E": "../../animations/RX_78GP01_Aqua__Common_Melee_E.json",
+    "Common_StandShoot_A": "../../animations/RX_78GP01_Aqua__Common_StandShoot_A.json",
+    "Common_Reload_B": "../../animations/RX_78GP01_Aqua__Common_Reload_B.json",
+    "Common_Cannon_Shoot_A": "../../animations/RX_78GP01_Aqua__Common_Cannon_Shoot_A.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json"
+  },
+  "stats": {
+    "hp": 25000,
+    "en": 1000,
+    "move": 6,
+    "mobility": 100,
+    "cost": 1250,
+    "counterLimit": 1,
+    "accuracy": 100,
+    "actionPoints": 10,
+    "speed": 100,
+    "partStructuralStrength": 100,
+    "vision": 4,
+    "movementType": "amphibious",
+    "adaptability": {
+      "ground": 100,
+      "water": 100,
+      "air": 85,
+      "space": 85
+    },
+    "stealth": {
+      "waterOnly": true
+    }
+  },
+  "attackBonuses": {
+    "melee": 25,
+    "shooting": 20,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 20,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 20,
+      "flat": 0
+    },
+    "melee": {
+      "percent": 20,
+      "flat": 0
+    },
+    "dp": {
+      "percent": 25,
+      "flat": 0
+    },
+    "sp": {
+      "percent": 25,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 7500,
+    "blockChance": 0.5,
+    "coverage": 1,
+    "defenses": {
+      "beam": {
+        "percent": 0,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 0,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 0,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 0,
+        "flat": 0
+      }
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "sourceStats": {
+    "hp": 25000,
+    "walkSpeed": 0.55,
+    "boostSpeed": 1.35,
+    "turnSpeed": 2,
+    "reaction": 0,
+    "shooting": 120,
+    "melee": 125,
+    "nativeLevel": 5,
+    "en": 1000,
+    "technologyEra": "UC_0079_T2",
+    "technologyWeight": 2,
+    "costPolicy": "GBO2 tier x 250",
+    "adaptability": {
+      "ground": 100,
+      "water": 100,
+      "air": 85,
+      "space": 85
+    }
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "Common_Idle",
+    "move": "ImportedIdle",
+    "stagger": "Common_Stagger",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "moveSoundKey": "moveSound"
+  },
+  "name": "高达试作1号机[水中型]",
+  "localization": {
+    "zh": {
+      "name": "高达试作1号机[水中型]"
+    },
+    "en": {
+      "name": "Gundam GP01 [Aqua]"
+    },
+    "ja": {
+      "name": "ガンダム試作1号機［アクア］"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0079_T2"
+  ],
+  "unitTags": [
+    "MS",
+    "Amphibious"
+  ],
+  "weapons": {
+    "EF_AquaMissileLauncher": {
+      "ref": "GBO2_EF_AquaMissileLauncher__lv2",
+      "overrides": {
+        "requiredParts": [
+          "leftArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_AquaMissileLauncher_Lv2.gw",
+          "barrels": [
+            {
+              "id": "EF_AquaMissileLauncher",
+              "x": 10,
+              "y": 20
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_AquaMissileLauncher",
+              "point": {
+                "x": 7.347880794884119e-16,
+                "y": -12
+              }
+            }
+          ]
+        },
+        "actionCost": 1
+      },
+      "remove": [
+        "localization"
+      ]
+    },
+    "EF_BeamSaber_E": {
+      "ref": "GBO2_EF_BeamSaber_E__lv2",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_E_Lv2.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamSaber_E",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "actionCost": 1,
+        "muzzle": {
+          "bone": "Body",
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "EF_RX_78GP01_BR": {
+      "ref": "GBO2_EF_RX_78GP01_BR__lv1",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/EF_RX_78GP01_BR.gw",
+          "barrels": [
+            {
+              "id": "EF_RX_78GP01_BR",
+              "x": 8,
+              "y": 25
+            }
+          ],
+          "entry": "action_Weapon2"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_RX_78GP01_BR",
+              "point": {
+                "x": -1.176470588235293,
+                "y": -17.647058823529413
+              }
+            }
+          ]
+        },
+        "actionCost": 1
+      }
+    },
+    "EF_RAG_79_ShoulderMS": {
+      "ref": "GBO2_EF_RAG_79_ShoulderMS__lv2",
+      "overrides": {
+        "requiredParts": [
+          "backpack"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_RAG_79_ShoulderMS_Lv2.gw",
+          "barrels": [
+            {
+              "id": "EF_RAG_79_ShoulderMS",
+              "x": 12,
+              "y": -6
+            },
+            {
+              "id": "EF_RAG_79_ShoulderMS_L",
+              "x": -13,
+              "y": -6
+            }
+          ],
+          "entry": "action_Weapon3"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 12,
+                "y": -6
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -13,
+                "y": -6
+              }
+            }
+          ]
+        },
+        "actionCost": 1
+      }
+    }
+  },
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "weapons": [
+        "EF_AquaMissileLauncher",
+        "EF_BeamSaber_E",
+        "EF_RX_78GP01_BR",
+        "EF_RAG_79_ShoulderMS"
+      ],
+      "primary": "EF_AquaMissileLauncher",
+      "cost": 0,
+      "conversionBaseCost": 0
+    }
+  ],
+  "skills": [],
+  "mechanics": [
+    {
+      "id": "Auto_Vulcan_Lv2",
+      "source": "Template/Unit/Skills/Auto_Vulcan_Lv2.gw",
+      "status": "review",
+      "name": "Auto_Vulcan_Lv2"
+    },
+    {
+      "id": "Stealth_Aqua",
+      "source": "Template/Unit/Skills/Stealth_Aqua.gw",
+      "status": "adapted",
+      "name": "Stealth_Aqua"
+    },
+    {
+      "id": "AutoDefense",
+      "source": "Template/Unit/Skills/AutoDefense.gw",
+      "status": "review",
+      "name": "AutoDefense"
+    },
+    {
+      "id": "AquaMaster",
+      "source": "Template/Unit/Skills/AquaMaster.gw",
+      "status": "review",
+      "name": "AquaMaster"
+    },
+    {
+      "id": "AquaMaster_Lv2",
+      "source": "Template/Unit/Skills/AquaMaster_Lv2.gw",
+      "status": "review",
+      "name": "AquaMaster_Lv2"
+    },
+    {
+      "id": "FrontlineSupportSystem",
+      "source": "Template/Unit/Skills/FrontlineSupportSystem.gw",
+      "status": "review",
+      "name": "FrontlineSupportSystem"
+    }
+  ],
+  "transport": {
+    "slotCost": 1,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "hangars": [],
+  "iconReference": {
+    "unitId": "RX_78GP01",
+    "icon": "RX_78GP01.png",
+    "badge": "AQUA",
+    "placement": "bottom-left"
+  },
+  "faction": "EFSF"
+}

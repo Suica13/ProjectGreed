@@ -1,6 +1,7 @@
 /* Permanent permits and counted chassis; equipment selection is free. */
 "use strict";
 const Economy = (() => {
+  const achievements=typeof Achievements!=="undefined"?Achievements:require("./achievements.js");
   const growth=typeof UnitGrowth!=="undefined"?UnitGrowth:require("./unit-growth.js");
 
   const contacts = typeof ContactTasks !== "undefined" ? ContactTasks : require("./contact-tasks.js");
@@ -18,7 +19,10 @@ const Economy = (() => {
     {id:"cargo-white",name:"白色货柜",color:"#eeeeee"},
     {id:"cargo-yellow",name:"黄色货柜",color:"#ffd34d"},
     {id:"cargo-red",name:"红色货柜",color:"#f06464"},
-  ];
+  ].flatMap(item => ["UC0079", "UC0087", "UC0093", "CE71", "AD2307"].map(era => ({
+    ...item, id: item.id + (era === "UC0079" ? "" : "-" + era.toLowerCase()),
+    name: item.name + "[" + era + "]", era,
+  })));
   function normalizeItems(value = {}) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("道具库存无效");
     const result = {};
@@ -45,6 +49,33 @@ const Economy = (() => {
   }
   function modelsForUnits() {
     return (kitModels ||= catalogForUnits().models);
+  }
+  let specialBases;
+  function specialBase(unitId) {
+    if (!specialBases) {
+      specialBases = new Map();
+      for (const model of Object.values(modelsForUnits()))
+        for (const form of model.pilotForms || [])
+          if (!specialBases.has(form.unitId)) specialBases.set(form.unitId, model.prefabId);
+    }
+    return specialBases.get(unitId);
+  }
+  function unlockSpecialForms(next, profiles = []) {
+    const known = new Map(profiles.map(p => [p.id, p]));
+    for (const item of [...next.storage.units, ...next.storage.ships, ...next.storage.deliveries]) {
+      if (item.contactLoan || item.rentalUses) continue;
+      if (specialBase(item.unitId)) next.licenses[item.unitId] = true;
+      const pilot = known.get(item.pilotId);
+      if (!pilot || pilot.needsRecruitment || pilot.inDormStorage || item.destroyed) continue;
+      const model = modelsForUnits()[item.unitId + "__" + item.kitId];
+      for (const form of model?.pilotForms || [])
+        if (form.pilotId === pilot.aceId) next.licenses[form.unitId] = true;
+    }
+    return next;
+  }
+  function syncSpecialLicenses(profiles) {
+    const next = unlockSpecialForms(snapshot(), profiles);
+    return Object.keys(next.licenses).some(id => !state.licenses[id]) ? commit(next) : false;
   }
   const starter =
     typeof STARTER_PROFILE !== "undefined" ? STARTER_PROFILE : require("./starter-profile.json");
@@ -80,6 +111,7 @@ const Economy = (() => {
       pluginInventory: {},
       itemInventory: {},
       contactTasks: [],
+      achievements: {},
       contactIntro: false,
       merchantIntros: {},
       contactAffinity: 0,
@@ -215,6 +247,7 @@ const Economy = (() => {
       pluginInventory,
       itemInventory,
       contactTasks,
+      achievements: achievements.normalize(value.achievements),
       contactIntro: value.contactIntro === true,
       merchantIntros: Object.fromEntries(merchants.filter(m=>m.id!=="efsf").map(m=>[m.id,value.merchantIntros?.[m.id]===true])),
       contactAffinity: value.contactAffinity === undefined
@@ -305,6 +338,8 @@ const Economy = (() => {
   function commit(next, extraWrites = []) {
     if (storageError) throw storageError;
     next = validate(next);
+    unlockSpecialForms(next);
+    const unlocked = Object.keys(next.licenses).filter(id => !state.licenses[id] && specialBase(id));
     if (typeof localStorage !== "undefined") {
       const writes = [[key, saveCodec.stringify(next)], ...extraWrites];
       const previous = writes.map(([k]) => [k, localStorage.getItem(k)]);
@@ -320,12 +355,38 @@ const Economy = (() => {
         throw error;
       }
     }
+    const newlyReady = next.contactTasks.some(task => task.status === "ready" &&
+      !state.contactTasks.some(old => old.id === task.id && old.status === "ready"));
+    const beforeCounts = achievements.collection(state, modelsForUnits(), defaultKit),
+      afterCounts = achievements.collection(next, modelsForUnits(), defaultKit);
+    const achievementReady = achievements.status(next.achievements, afterCounts).some(row =>
+      !row.claimed && row.progress >= row.target &&
+      (row.kind === "collection" ? (beforeCounts[row.id] || 0) : (state.achievements[row.id]?.progress || 0)) < row.target);
     state = next;
     if (typeof window !== "undefined") window.dispatchEvent(new Event("economy-changed"));
+    if ((newlyReady || achievementReady) && typeof window !== "undefined")
+      window.dispatchEvent(new Event("objectives-ready"));
+    if (unlocked.length && typeof window !== "undefined")
+      window.dispatchEvent(new CustomEvent("special-unit-unlocked", {detail:unlocked}));
     return true;
   }
   function creditAward(award) {
     return creditAwards([award]).length > 0;
+  }
+  function achievementStatus(profiles=[]) {
+    return achievements.status(state.achievements,achievements.collection(state,modelsForUnits(),defaultKit,profiles,pilots.maxLevel));
+  }
+  function claimAchievement(id,profiles=[]) {
+    const row=achievementStatus(profiles).find(a=>a.id===id);
+    if(!row||row.claimed||row.progress<row.target)return false;
+    const next=snapshot();
+    next.achievements[id]={progress:row.target,claimed:true};
+    applyActivityRewards(next,{itemInventory:row.reward.items,pluginInventory:row.reward.plugins});
+    if(row.reward.slots){
+      next.baseFacilities.bonusSlots||={units:0,ships:0};
+      for(const [kind,n] of Object.entries(row.reward.slots))next.baseFacilities.bonusSlots[kind]=(next.baseFacilities.bonusSlots[kind]||0)+n;
+    }
+    return commit(next);
   }
   function creditAwards(awards) {
     let next;
@@ -341,6 +402,7 @@ const Economy = (() => {
     return credited;
   }
   function applyAward(next, award) {
+    if(award.kind === "result")next.achievements=achievements.apply(next.achievements,award.achievementProgress);
     if (![award.money, award.supplies].every((n) => Number.isSafeInteger(n) && n >= 0))
       throw Error("战斗资源奖励无效");
     next.money += award.money;
@@ -647,6 +709,11 @@ const Economy = (() => {
     return false;
   }
   function unitOffer(unitId, production = catalog) {
+    const original = specialBase(unitId);
+    if (original) {
+      const base = unitOffer(original, production);
+      return base ? {...base, unitId, money:Math.round(base.money * 1.5), supplies:Math.round(base.supplies * 1.5)} : null;
+    }
     const permit = production.licenseOffers[unitId];
     if (!permit) return null;
     // Retain the original single-chassis production basis independently of permit pricing.
@@ -881,7 +948,7 @@ const Economy = (() => {
     item.slot = slot;
     return commit(next);
   }
-  function setStoredPilot(id, pilotId) {
+  function setStoredPilot(id, pilotId, profile = null) {
     const next = snapshot(),
       item = [...next.storage.units, ...next.storage.ships].find((item) => item.id === id);
     if (!item || item.destroyed) return false;
@@ -890,6 +957,7 @@ const Economy = (() => {
       for (const other of [...next.storage.units, ...next.storage.ships])
         if (other.id !== id && other.pilotId === pilotId) other.pilotId = null;
     item.pilotId = pilotId;
+    if (profile?.id === pilotId) unlockSpecialForms(next, [profile]);
     return commit(next);
   }
   function dismissPilot(pilotId, extraWrites = []) {
@@ -1237,7 +1305,9 @@ const Economy = (() => {
     return catalog.defaultKits?.[unitId] || baseModel(unitId)?.slice(unitId.length + 2) || null;
   }
   function licenseOffer(unitId) {
-    const base = catalog.licenseOffers[unitId];
+    const model = modelsForUnits()[unitId + "__" + defaultKit(unitId)];
+    const base = catalog.licenseOffers[unitId] || (specialBase(unitId) && model &&
+      {unitId, faction:model.faction, availableFactions:model.availableFactions, sourceType:"special-unlock"});
     const production = productionOffer(unitId, defaultKit(unitId));
     return base && production
       ? { ...base, money: production.money, supplies: production.supplies * 3 }
@@ -1326,6 +1396,8 @@ const Economy = (() => {
   }
   return {
     supplyPools,
+    achievementStatus,
+    claimAchievement,
     cargoItems,
     supplyStorageStatus,
     supplyProducts,
@@ -1370,6 +1442,7 @@ const Economy = (() => {
     connectionProfile,
     storageSnapshot,
     setStoredPilot,
+    syncSpecialLicenses,
     dismissPilot,
     reorderStoredUnits,
     transformStock,

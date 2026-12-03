@@ -92,7 +92,12 @@ function unit(prefab, registry, refs = {}) {
       ),
     );
   }
-  return apply(prefab, registry.units[prefab.id]);
+  // Keep historical deltas archived when an explicit armament replacement retires
+  // a weapon. Never recreate an incomplete weapon from an old numeric pointer.
+  const offsets = registry.units[prefab.id] || {};
+  return apply(prefab, prefab.armamentSource ? Object.fromEntries(Object.entries(offsets).filter(([pointer]) => {
+    const parts=keys(pointer);return parts[0]!=="weapons" || Object.hasOwn(prefab.weapons,parts[1]);
+  })) : offsets);
 }
 function production(catalog, registry = read()) {
   const result = structuredClone(catalog);

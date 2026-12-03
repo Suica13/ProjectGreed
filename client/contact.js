@@ -7,16 +7,19 @@ window.ContactUI = (() => {
     tasks = element("div", "contact-tasks"),
     merchants = element("div", "contact-merchants"),
     supply = element("div", "contact-supply"),
+    achievements = element("div", "contact-achievements"),
     terminal = element("dialog", "contact-terminal");
   screen.id = "contactScreen";
   screen.hidden = true;
   tasks.id = "contactTasks";
   merchants.id = "contactMerchants";
   supply.id = "contactSupply";
+  achievements.id = "contactAchievements";
+  achievements.hidden = true;
   terminal.id = "merchantTerminal";
   terminal.setAttribute("aria-labelledby", "merchantTerminalName");
   header.append(element("span", "muted", "联络终端"));
-  content.append(tasks, merchants, supply);
+  content.append(tasks, merchants, supply, achievements);
   main.append(header, content);
   screen.append(main);
   document.body.append(screen, terminal);
@@ -35,6 +38,36 @@ window.ContactUI = (() => {
     node.onclick = action;
     return node;
   };
+  function achievementPilots() {
+    return Object.values(Formation.exportPilotStores()).flatMap(store=>store.pilots);
+  }
+  function renderAchievements() {
+    if(achievements.hidden)return;
+    const rows=Economy.achievementStatus(achievementPilots()), list=element("div","achievement-list");
+    achievements.replaceChildren(element("h2","","成就"),
+      element("p","muted",`已领取 ${rows.filter(r=>r.claimed).length}/${rows.length} · 可领取 ${rows.filter(r=>!r.claimed&&r.progress>=r.target).length}`),
+      element("p","muted","战绩在合约结算后记录；出击条件按本人开局编组判定，包含舰内载员。持有条件按当前库存统计。每项奖励仅可领取一次。"),list);
+    for(const row of rows){
+      const card=element("article","achievement-card"+(row.claimed?" is-claimed":"")), progress=document.createElement("progress"), footer=element("div","achievement-footer");
+      card.dataset.achievement=row.id;
+      progress.max=row.target;progress.value=row.progress;
+      progress.setAttribute("aria-label",row.name+" "+row.progress+"/"+row.target);
+      const labels=[];
+      for(const [id,n] of Object.entries(row.reward.items||{}))labels.push((id==="0079t1-token"?"0079年代补给币":"雷霆宙域补给币")+" ×"+n);
+      for(const n of Object.values(row.reward.plugins||{}))labels.push("认知滤镜装置 ×"+n);
+      for(const [kind,n] of Object.entries(row.reward.slots||{}))labels.push((kind==="ships"?"舰船格纳库":"单位格纳库")+" +"+n);
+      const claim=button(row.claimed?"已领取":row.progress>=row.target?"领取奖励":"未完成",()=>{
+        if(Net.started)return;
+        try {if(Economy.claimAchievement(row.id,achievementPilots())){GameAudio.play("claimRewardSound");note("成就奖励已领取");}}
+        catch(error){note(Economy.errorMessage(error));}
+      },"primary");
+      claim.disabled=row.claimed||row.progress<row.target||Net.started;
+      footer.append(element("span","",`${row.progress}/${row.target}`),claim);
+      card.append(element("h3","",row.name),element("p","achievement-condition",row.description),element("p","achievement-reward","奖励："+labels.join("、")),progress,footer);
+      list.append(card);
+    }
+    if(Net.started)achievements.prepend(element("p","muted","对局进行中不能领取奖励"));
+  }
   function renderMerchants() {
     merchants.replaceChildren();
     const groups = new Map();
@@ -353,6 +386,7 @@ window.ContactUI = (() => {
               task.ending.split("\n").map((text) => [ContactTasks.contactName(task.contactId || "efsf"), text]),
               () => {
                 Economy.completeContactTask(task.id);
+                GameAudio.play("claimRewardSound");
                 note(
                   ContactTasks.planIds(task).length
                     ? "任务已交付，获得奖励及对应单位许可"
@@ -396,7 +430,9 @@ window.ContactUI = (() => {
     if (purchasing || Net.started) return;
     purchasing = true;
     try {
-      note(action() ? "购买成功，已放入库存" : "资金或物资不足");
+      const purchased = action();
+      if (purchased) GameAudio.play("productionSound");
+      note(purchased ? "购买成功，已放入库存" : "资金或物资不足");
     } catch (error) {
       note(Economy.errorMessage(error));
     } finally {
@@ -611,30 +647,37 @@ window.ContactUI = (() => {
       );
   }
   window.addEventListener("economy-changed", () => {
-    renderTasks();
-    renderMerchants();
+    if (!screen.hidden) {
+      if (!achievements.hidden) renderAchievements();
+      if (!tasks.hidden) renderTasks();
+      if (!merchants.hidden) renderMerchants();
+    }
     if (terminal.open) renderTerminal();
   });
   window.addEventListener("language-change", () => {
-    renderMerchants();
-    renderTasks();
+    if (!screen.hidden) {
+      if (!achievements.hidden) renderAchievements();
+      if (!tasks.hidden) renderTasks();
+      if (!merchants.hidden) renderMerchants();
+    }
     if (terminal.open) renderTerminal();
   });
   window.addEventListener("page-changing", () => terminal.close());
   for (const type of ["keydown", "keyup"])
     terminal.addEventListener(type, (event) => event.stopPropagation());
-  renderMerchants();
-  renderTasks();
   return {
     taskSummary,
     open(view) {
+      achievements.hidden = view !== "contactAchievements";
       tasks.hidden = view !== "contactTasks";
       merchants.hidden = view !== "contactMerchants";
       supply.hidden = view !== "contactSupply";
       content.classList.toggle("is-supply", !supply.hidden);
       content.classList.toggle("is-merchants", !merchants.hidden);
       if (!supply.hidden) SupplyUI.open(supply);
-      renderTasks();
+      if (!tasks.hidden) renderTasks();
+      if (!merchants.hidden) renderMerchants();
+      if (!achievements.hidden) renderAchievements();
       setPageView(view);
     },
   };

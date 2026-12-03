@@ -39,11 +39,21 @@ const BaseFacilities = (() => {
       result.levels.giantFactory = Math.min(5, Math.max(1, Math.ceil(shipSlots / 4)));
       result.levels.hq = Math.max(result.levels.factory, result.levels.giantFactory);
     }
+    if(value?.bonusSlots!==undefined){
+      if(!value.bonusSlots||typeof value.bonusSlots!=="object"||Array.isArray(value.bonusSlots))throw Error("格纳库扩展无效");
+      result.bonusSlots={};
+      for(const kind of ["units","ships"]){
+        const n=value.bonusSlots[kind]??0;
+        const limit=(typeof Achievements!=="undefined"?Achievements:require("./achievements.js")).bonusSlots[kind];
+        if(!Number.isSafeInteger(n)||n<0||n>limit)throw Error("格纳库扩展无效");
+        result.bonusSlots[kind]=n;
+      }
+    }
     return result;
   }
   const capacity = (state) => ({
-    units: 10 + state.levels.factory * 20,
-    ships: 4 + state.levels.giantFactory * 8,
+    units: 10 + state.levels.factory * 20 + (state.bonusSlots?.units||0),
+    ships: 4 + state.levels.giantFactory * 8 + (state.bonusSlots?.ships||0),
   });
   const pilotLimit = (state) => 10 + state.levels.academy * 20;
   const crewLevel = (grade) =>

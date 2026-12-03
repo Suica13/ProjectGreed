@@ -5,6 +5,10 @@ const Warehouse = (() => {
   const growth=typeof UnitGrowth!=="undefined"?UnitGrowth:require("./unit-growth.js");
   const deliveryLimit = 200;
   const defaults = { pages: 1, unitsPerPage: 10, shipsPerPage: 10, maxLevel: 5 };
+  function capacityLimits() {
+    const bonus=(typeof Achievements!=="undefined"?Achievements:require("./achievements.js")).bonusSlots;
+    return {units:110+bonus.units,ships:44+bonus.ships};
+  }
   function category(model) {
     return model.ship || /^(Medea|FatUncle)/.test(model.prefabId||model.id||"") ||
       ((model.movementType === "air" || model.tags?.includes("Aircraft")) &&
@@ -105,7 +109,8 @@ const Warehouse = (() => {
   // Profile import only. Match actions never accept replacement combat resources.
   function profile(items, models) {
     if (items === undefined) return undefined;
-    if (!Array.isArray(items) || items.length > 154) throw Error("库存单位状态无效");
+    const limits=capacityLimits();
+    if (!Array.isArray(items) || items.length > limits.units+limits.ships) throw Error("库存单位状态无效");
     const ids = new Set();
     return items.map((item) => {
       const model = models[item.unitId + "__" + item.kitId];
@@ -126,12 +131,12 @@ const Warehouse = (() => {
     for (const kind of ["units", "ships"]) {
       if (
         !Number.isInteger(storage.pages?.[kind]) ||
-        storage.pages[kind] < 1 || storage.pages[kind] > (kind === "units" ? 11 : 5) ||
+        storage.pages[kind] < 1 || storage.pages[kind] > Math.ceil(capacityLimits()[kind]/10) ||
         !Array.isArray(storage[kind])
       )
         throw Error("仓储页数或格子无效");
       if(storage.slots && (!Number.isInteger(storage.slots[kind]) || storage.slots[kind]<1 ||
-        storage.slots[kind]>(kind==="ships"?44:110)))throw Error("仓储格子上限无效");
+        storage.slots[kind]>capacityLimits()[kind]))throw Error("仓储格子上限无效");
       const slots = new Set();
       for (const item of storage[kind]) {
         const model = models[item.unitId + "__" + item.kitId];

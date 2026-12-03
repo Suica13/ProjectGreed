@@ -2,15 +2,26 @@
 window.BattleAssets = (() => {
   let generation = 0,
     loading = false,
+    preparing = false,
     sceneKey = null,
     backgroundTimer = null,
     backgroundKey = null;
+  function beginPreparation() {
+    preparing = true;
+    StartupLoading.begin("正在准备战场…", { indeterminate: true });
+  }
+  function cancelPreparation() {
+    if (!preparing) return;
+    preparing = false;
+    if (!loading) StartupLoading.finish();
+  }
   function cancel() {
     generation++;
     clearTimeout(backgroundTimer);
     backgroundTimer = null;
     backgroundKey = null;
-    if (loading) {
+    if (loading || preparing) {
+      preparing = false;
       loading = false;
       StartupLoading.finish();
     }
@@ -84,6 +95,8 @@ window.BattleAssets = (() => {
     return true;
   }
   return {
+    beginPreparation,
+    cancelPreparation,
     guard,
     cancel,
     release,

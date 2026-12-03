@@ -1,0 +1,198 @@
+[
+  {
+    "id": "MS_06F_TB",
+    "status": "generated",
+    "reference": "MS_06F2",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGM_79_TB",
+    "status": "generated",
+    "reference": "RGM_79",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "FA_78NT_1",
+    "status": "generated",
+    "reference": "FA_78_1",
+    "badge": "FA-NT",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "FA_78_1B",
+    "status": "generated",
+    "reference": "FA_78_1",
+    "badge": "B",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "MS_07B_VD",
+    "status": "generated",
+    "reference": "MS_07B",
+    "badge": "VD",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "MS_09F_BR",
+    "status": "generated",
+    "reference": "MS_09F",
+    "badge": "BR",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "MS_09R_TB",
+    "status": "generated",
+    "reference": "MS_09R",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "MS_14A_TB",
+    "status": "generated",
+    "reference": "MS_14A",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "MS_14G_VD",
+    "status": "generated",
+    "reference": "MS_14B",
+    "badge": "VD",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RAG_79_0096ver",
+    "status": "generated",
+    "reference": "RAG_79",
+    "badge": "0096",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGC_80_TB",
+    "status": "generated",
+    "reference": "RGC_80",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGC_80_WD",
+    "status": "generated",
+    "reference": "RGC_80",
+    "badge": "WD",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGM_79C_G__TB",
+    "status": "generated",
+    "reference": "RGM_79C",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGM_79N_SilverHazeKai",
+    "status": "generated",
+    "reference": "RGM_79N",
+    "badge": "SH",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGM_79SP2_WD",
+    "status": "generated",
+    "reference": "RGM_79SP2",
+    "badge": "WD",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGM_79_G_SW",
+    "status": "generated",
+    "reference": "RGM_79_G",
+    "badge": "SW",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RGM_79_WD",
+    "status": "generated",
+    "reference": "RGM_79",
+    "badge": "WD",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RMS_179_SemiStriker",
+    "status": "generated",
+    "reference": "RMS_179_AEUG",
+    "badge": "SS",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_77D_WD",
+    "status": "generated",
+    "reference": "RX_77D",
+    "badge": "WD",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_77_3D_SW",
+    "status": "generated",
+    "reference": "RX_77_3D",
+    "badge": "SW",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_77_G",
+    "status": "generated",
+    "reference": "RX_77_2",
+    "badge": "G",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_78GP01_Aqua",
+    "status": "generated",
+    "reference": "RX_78GP01",
+    "badge": "AQUA",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_78HMT",
+    "status": "generated",
+    "reference": "RX_78_2",
+    "badge": "HMT",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_78XX_CortesCustom",
+    "status": "generated",
+    "reference": "RX_78XX",
+    "badge": "CC",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_78XX_SW",
+    "status": "generated",
+    "reference": "RX_78XX",
+    "badge": "SW",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_79_GS__TB",
+    "status": "generated",
+    "reference": "RX_79_G",
+    "badge": "TB",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "RX_79_G_SW",
+    "status": "generated",
+    "reference": "RX_79_G",
+    "badge": "SW",
+    "icon": "ReferenceIcon.svg"
+  },
+  {
+    "id": "WorkLoader",
+    "status": "generated",
+    "reference": "Type61",
+    "badge": "WL",
+    "icon": "ReferenceIcon.svg"
+  }
+]

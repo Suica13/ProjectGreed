@@ -91,7 +91,7 @@ def rename_assets(value):
  if isinstance(value,str) and '/' in value:
   head,tail=value.rsplit('/',1);return head+'/'+aliases.get(tail,tail)
  return value
-def main():
+def main(report_name="thunderbolt-duel.json", customize=None, weapon_reference=None):
  global current
  sys.stdout.reconfigure(encoding='utf8');effects=loads((ASSETS/'effects/effects.json').read_text(encoding='utf8'));prefabs=[];report=[]
  for ident,names in NAMES.items():
@@ -101,7 +101,7 @@ def main():
   handling=loads((ASSETS/'units'/profile['handling']/'unit.json').read_text(encoding='utf8'))
   data['graphics']['icon_build']=data['graphics']['icon_zoomed_out']
   p=bulk.visual({'id':ident,'source':path.relative_to(ROOT).as_posix()},data)
-  provided=Path(r'C:/Users/jpex1/OneDrive/桌面/素材/111/4')/('FA_78_1_TB.png' if ident.startswith('FA') else 'MS_06R_TB.png' if ident.startswith('MS_06R') else '')
+  provided=Path(r'C:/Users/jpex1/OneDrive/桌面/素材/111/4')/('FA_78_1_TB.png' if ident.startswith('FA_78_1_TB') else 'MS_06R_TB.png' if ident.startswith('MS_06R') else '')
   if provided.is_file():
    icon=asset(provided,ASSETS/'units'/ident/'textures'/provided.name);p['materials']['icon']=icon;p['materials']['textures'][icon]='textures/'+icon
   native_stats=copy.deepcopy(p['sourceStats'])
@@ -122,10 +122,10 @@ def main():
   # Keep each form's complete equipped action; weapons from other forms stay absent.
   for action in ['action_Weapon'+str(i) for i in range(6)]:
    parent=data.get(action,{}).get('@copyFromSection','')
-   if not parent.startswith('template_') or parent in ('template_NonWeapon',):continue
+   if not parent.startswith('template_') or parent in ('template_NonWeapon',) or parent.startswith('template_Skill_'):continue
    candidates=[f for f in bulk.graph(path) if '/Weapon/' in f.as_posix() and parent in load(f)]
    if not candidates:raise ValueError('Missing weapon source '+ident+'/'+parent)
-   source=candidates[-1];reference=POLICY['weapons'].get(source.stem) or POLICY['weapons'].get(re.sub(r'_Lv\d+$','',source.stem))
+   source=candidates[-1];reference=weapon_reference(ident,source.stem) if weapon_reference else POLICY['weapons'].get(source.stem) or POLICY['weapons'].get(re.sub(r'_Lv\d+$','',source.stem))
    if not reference:raise ValueError('Missing UC balance reference '+source.stem)
    ref_unit=loads((ASSETS/'units'/reference[0]/'unit.json').read_text(encoding='utf8'));canonical=copy.deepcopy(ref_unit['weapons'][reference[1]])
    weapon_data=adapted_load(source);barrels=[key[7:] for key in weapon_data if key.startswith('turret_') and section(weapon_data,key).get('projectile') not in (None,'IGNORE')]
@@ -174,9 +174,11 @@ def main():
     if image.startswith('ROOT:'):
      original_image=resolve(image)
      image=next((GBO/'Resource/Image/Bullet').rglob(original_image.name),None)
+     if image is None and weapon_reference:image=original_image
      if image is None:raise ValueError('Missing Battle Operation projectile artwork '+original_image.name)
+     image_root=GBO if image.is_relative_to(GBO) else ROOT
      filename=asset(image,ASSETS/'projectiles'/image.name)
-     weapon['projectile']={'texture':'../../projectiles/'+filename,'scale':float(leaf.get('imageScale',1)),'speed':weapon['nativePayload']['ProjectileSpeed'],'nativeSpeed':weapon['nativePayload']['ProjectileSpeed'],'rotation':float(leaf.get('dirOffset',0)),'presentationSource':GBO.name+'/'+image.relative_to(GBO).as_posix(),'presentationSha256':hashlib.sha256(image.read_bytes()).hexdigest()}
+     weapon['projectile']={'texture':'../../projectiles/'+filename,'scale':float(leaf.get('imageScale',1)),'speed':weapon['nativePayload']['ProjectileSpeed'],'nativeSpeed':weapon['nativePayload']['ProjectileSpeed'],'forwardOffset':float(leaf.get('yOffsetRelative',0)),'rotation':float(leaf.get('dirOffset',0)),'presentationSource':image_root.name+'/'+image.relative_to(image_root).as_posix(),'presentationSha256':hashlib.sha256(image.read_bytes()).hexdigest()}
    # Both arms and backpack weapons retain their own break dependencies.
    parts=[]
    for step in weapon['attack']['steps']:
@@ -212,7 +214,7 @@ def main():
   p['sourceStats']['multiShieldCount']=len(shield_layers) if profile.get('shield') else 0
   if profile.get('shield') and len(shield_layers)==1:
    p['shield']['requiredParts']=['leftArm' if shield_layers[0]['bone'].startswith('Left') else 'rightArm']
-  rendered=ASSETS/'units'/ident/'textures'/'TB_RenderedIcon.png'
+  rendered=ASSETS/'units'/ident/'textures'/'ReferenceIcon.svg'
   if not provided.is_file() and rendered.exists():
    p['materials']['icon']=rendered.name;p['materials']['textures'][rendered.name]='textures/'+rendered.name
   for key,value in data.items():
@@ -223,6 +225,7 @@ def main():
    p['skills'].append({'id':'ArmorPurge' if purge else 'WeaponChange','name':'装甲排除' if purge else '武装切换','type':'armor_purge' if purge else 'transform','range':0,'maxUses':99,'consumeAction':True,'effect':'Light_75_NotAttached','sound':{'file':'../../sounds/Transform_4.ogg','volume':.5},'nativeAction':key,'source':{'mode':'transform','unitId':target_id,'kitId':'default','kitMap':{'default':'default'},'inheritResources':True,'hpRecoveryPercent':0,'enRecoveryPercent':0,'shieldRecoveryPercent':0,'repairAllParts':False}})
   for source in bulk.graph(path):
    if '/Skills/' in source.as_posix():p['mechanics'].append({'id':source.stem,'status':'adapted' if source.stem in ('WeaponChange','ComeOutSystem','LargeShield','ShieldBreakController') else 'review','source':source.relative_to(ROOT).as_posix(),'name':source.stem})
+  if customize:customize(p,data)
   p=rename_assets(p);prefabs.append(p)
   report.append({'id':ident,'source':p['source'],'reference':profile,'multiShieldCount':p['sourceStats']['multiShieldCount'],'weapons':{key:{'reference':w['thunderboltReference'],'payload':w['nativePayload'],'timing':w['nativeTiming']} for key,w in p['weapons'].items()},'skills':p['skills'],'review':['实时DP、弹匣装填、冲刺防御、外置燃料箱与姿态控制未冒充回合制主动技能。']})
   print('Imported',ident,'weapons',len(p['weapons']),'shields',p['sourceStats']['multiShieldCount'],flush=True)
@@ -238,5 +241,5 @@ def main():
   production['repairPriceReferences'][p['id']]=POLICY['units'][p['id']]['stats']
   production.setdefault('defaultKits',{})[p['id']]='default'
   production.setdefault('baseModels',{})[p['id']]=p['id']+'__default'
- for file,value in [(ASSETS/'unit-catalog.json',catalog),(PROJECT/'shared/unit-roles.json',roles),(PROJECT/'shared/production-catalog.json',production),(PROJECT/'docs/imports/reports/thunderbolt-duel.json',report)]:file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+ for file,value in [(ASSETS/'unit-catalog.json',catalog),(PROJECT/'shared/unit-roles.json',roles),(PROJECT/'shared/production-catalog.json',production),(PROJECT/'docs/imports/reports'/report_name,report)]:file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 if __name__=='__main__':main()

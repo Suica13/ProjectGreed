@@ -39,7 +39,16 @@ const GameDialog = (() => {
     const message = node("p", "game-dialog-message", options.message || "");
     message.id = "gameDialogMessage";
     const form = node("form", "game-dialog-form");
-    form.append(header, message);
+    form.append(header);
+    if (options.portrait) {
+      const image = node("img", "game-dialog-portrait");
+      image.src = options.portrait;
+      image.alt = options.portraitAlt || "";
+      image.width = image.height = 128;
+      image.style.cssText = "display:block;object-fit:contain;margin:8px auto";
+      form.append(image);
+    }
+    form.append(message);
     if (options.items?.length) {
       const list = node("ul", "game-dialog-list");
       for (const item of options.items) list.append(node("li", "", item));

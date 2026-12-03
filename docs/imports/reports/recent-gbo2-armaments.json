@@ -1,0 +1,236 @@
+[
+  {
+    "id": "AGX_04",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/AGX_04/AGX_04.ini"
+  },
+  {
+    "id": "FA_78NT_1",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "FA_78_1B",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1B/FA_78_1B.ini",
+    "weapons": [
+      "EF_FA_78_1B_BR",
+      "EF_BeamSaber_F_FA_78_1B",
+      "Common_Cannon_FA_78_1B",
+      "EF_FA_78_1B_MS",
+      "EF_FA_78_1B_LMS",
+      "EF_FA_78_1B_MoveShoot"
+    ]
+  },
+  {
+    "id": "FA_78_1_TB",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1_TB/FA_78_1_TB.ini",
+    "weapons": [
+      "EF_FA_78_1_BR_TB",
+      "EF_BeamSaber_Lv2",
+      "EF_FA_78_1_TB_MSL",
+      "EF_FA_78_1_BodyMS"
+    ]
+  },
+  {
+    "id": "FA_78_1_TB_NA",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "FA_78_1_TB_WeaponModeB",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/FA_78_1_TB/FA_78_1_TB_StyleB.ini",
+    "weapons": [
+      "EF_FA_78_1_TB_BeamCannon",
+      "EF_FA_78_1_TB_AMS"
+    ]
+  },
+  {
+    "id": "FF_X_II_GP00",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/FF_X_II_GP00/FF_X_II_GP00.ini"
+  },
+  {
+    "id": "MS_06F2_EFSF",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/MS_06F2_EFSF/MS_06F2_EFSF.ini"
+  },
+  {
+    "id": "MS_06F_TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "MS_06R_TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "MS_06R_TB_WeaponModeB",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "MS_07B_VD",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-07B_VD/MS-07B_VD.ini",
+    "weapons": [
+      "ZN_360mmBazooka",
+      "ZN_HeatSword_AF",
+      "ZN_HeatRod",
+      "ZN_MS_07B_HandMG"
+    ]
+  },
+  {
+    "id": "MS_09F_BR",
+    "status": "textures-only"
+  },
+  {
+    "id": "MS_09R_TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "MS_14A_TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "MS_14G_VD",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini",
+    "weapons": [
+      "ZN_MS_14_BR",
+      "ZN_TwinBeamSword_AF",
+      "Common_ArmMG",
+      "Common_ArmGrenadeLauncher",
+      "ZN_TwinBeamSword_C"
+    ]
+  },
+  {
+    "id": "RAG_79_0096ver",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "RGC_80_TB",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "RGC_80_WD",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGC-80_WD/RGC-80_WD.ini",
+    "weapons": [
+      "EF_100mmMG",
+      "EF_BeamSaber_A",
+      "Common_Cannon"
+    ]
+  },
+  {
+    "id": "RGM_79C_G__TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "RGM_79N_SilverHazeKai",
+    "status": "textures-only"
+  },
+  {
+    "id": "RGM_79Powered",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79Powered/RGM_79Powered.ini"
+  },
+  {
+    "id": "RGM_79SP2_WD",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGM-79SP2_WD/RGM-79SP2_WD.ini",
+    "weapons": [
+      "EF_LongRangeBeamSniperRifle_WD",
+      "EF_BeamSaber_Double_BBLDF",
+      "EF_90mmMG_Sub",
+      "EF_Grenade_A"
+    ]
+  },
+  {
+    "id": "RGM_79_G_SW",
+    "status": "textures-only"
+  },
+  {
+    "id": "RGM_79_TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "RGM_79_WD",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RGM-79_WD/RGM-79_WD.ini",
+    "weapons": [
+      "EF_100mmMG",
+      "EF_BeamSaber_BF",
+      "EF_GroundTypeBazooka"
+    ]
+  },
+  {
+    "id": "RMS_179_SemiStriker",
+    "status": "textures-only"
+  },
+  {
+    "id": "RX_77D_WD",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini",
+    "weapons": [
+      "EF_100mmMG_Double",
+      "Common_Cqb_A",
+      "Common_Push_A"
+    ]
+  },
+  {
+    "id": "RX_77_3D_SW",
+    "status": "textures-only"
+  },
+  {
+    "id": "RX_77_G",
+    "status": "textures-only"
+  },
+  {
+    "id": "RX_78GP00",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78GP00/RX_78GP00.ini"
+  },
+  {
+    "id": "RX_78GP01_Aqua",
+    "status": "already-gbo2",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78GP01_Aqua/RX-78GP01_Aqua.ini"
+  },
+  {
+    "id": "RX_78GP04G",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RX_78GP04G/RX_78GP04G.ini"
+  },
+  {
+    "id": "RX_78HMT",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "RX_78XX_CortesCustom",
+    "status": "textures-only"
+  },
+  {
+    "id": "RX_78XX_SW",
+    "status": "textures-only"
+  },
+  {
+    "id": "RX_79_GS__TB",
+    "status": "textures-only"
+  },
+  {
+    "id": "RX_79_G_SW",
+    "status": "no-matching-hull"
+  },
+  {
+    "id": "Type61A5_TroopCarrier",
+    "status": "preserved-battle-universe",
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/Type61/Type61A5_TroopCarrier.ini"
+  },
+  {
+    "id": "WorkLoader",
+    "status": "replaced",
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/WorkLoader/WorkLoader.ini",
+    "weapons": [
+      "Common_Vulcan_Single",
+      "UK_WorkLoader_MS"
+    ]
+  }
+]

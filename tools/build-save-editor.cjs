@@ -60,6 +60,7 @@ function buildSaveEditor(root = path.resolve(__dirname, "..")) {
     "shared/pilots.js",
     "shared/unit-growth.js",
     "shared/unit-plugins.js",
+    "shared/achievements.js",
     "shared/warehouse.js",
     "shared/base-facilities.js",
     "shared/contact-zeon.js",

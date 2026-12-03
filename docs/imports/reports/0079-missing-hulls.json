@@ -1,0 +1,51 @@
+[
+  {
+    "id": "AGX_04",
+    "source": "Units/BattleUnits/AGX_04/AGX_04.ini",
+    "name": "大丁草-4",
+    "faction": "ZEON",
+    "tags": "AGX_04,Unit,MS,ZEON,0083,UC,ManualControlCapable"
+  },
+  {
+    "id": "FF_X_II_GP00",
+    "source": "Units/BattleUnits/FF_X_II_GP00/FF_X_II_GP00.ini",
+    "name": "核心战斗机II[GP00]",
+    "faction": "EFSF",
+    "tags": "FF_X_II_GP00,Unit,Aircraft,EFSF,0083,UC,ManualControlCapable"
+  },
+  {
+    "id": "MS_06F2_EFSF",
+    "source": "Units/BattleUnits/MS_06F2_EFSF/MS_06F2_EFSF.ini",
+    "name": "扎古II后期型[EFSF]",
+    "faction": "EFSF",
+    "tags": "MS_06F2_EFSF,Unit,MS,EFSF,0083,UC,ManualControlCapable"
+  },
+  {
+    "id": "RGM_79Powered",
+    "source": "Units/BattleUnits/RGM_79Powered/RGM_79Powered.ini",
+    "name": "吉姆大功率型",
+    "faction": "EFSF",
+    "tags": "RGM_79Powered,Unit,MS,EFSF,0083,UC,ManualControlCapable"
+  },
+  {
+    "id": "RX_78GP00",
+    "source": "Units/BattleUnits/RX_78GP00/RX_78GP00.ini",
+    "name": "高达试作0号机",
+    "faction": "EFSF",
+    "tags": "RX_78GP00,Unit,MS,EFSF,0083,UC,ManualControlCapable"
+  },
+  {
+    "id": "RX_78GP04G",
+    "source": "Units/BattleUnits/RX_78GP04G/RX_78GP04G.ini",
+    "name": "高达试作4号机",
+    "faction": "EFSF",
+    "tags": "RX_78GP04G,Unit,MS,EFSF,0083,UC,ManualControlCapable"
+  },
+  {
+    "id": "Type61A5_TroopCarrier",
+    "source": "Units/BattleUnits/Type61/Type61A5_TroopCarrier.ini",
+    "name": "61式主战坦克A5型[运兵舱]",
+    "faction": "EFSF",
+    "tags": "Type61A5,Unit,Tank,EFSF,0079,UC,ManualControlCapable"
+  }
+]

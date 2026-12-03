@@ -2421,6 +2421,9 @@ body #gameScene .weapon-summary-compact.weapon-layout .weapon-type-icon { width:
 /* Compact, equal-size list cards. Optional metadata shares lanes instead of reserving blank rows. */
 #encyclopediaList > .encyclopedia-unit { height:152px; box-sizing:border-box; padding:8px; }
 #productionList > .production-unit { height:128px; min-height:128px; box-sizing:border-box; padding:8px; gap:8px; align-items:start; }
+.formation-catalog-pager { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; flex:none; }
+.formation-catalog-pager[hidden] { display:none; }
+.formation-catalog-pager button { min-height:36px; }
 #formationCatalog > .catalog-unit-row { height:152px; min-height:152px; box-sizing:border-box; }
 #formationCatalog .catalog-unit { width:100%; min-width:0; height:100%; padding:8px; box-sizing:border-box; }
 body.menu-shell-active #formationScreen #formationUnits > .formation-row {

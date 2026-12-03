@@ -2423,5 +2423,170 @@
     "quantity": 1,
     "source": "GW_BattleUniverse_DLC_0087/Units/Buildings/Factory/UnitList/TITANS_0087/Units/Land/ORX_013.gw",
     "action": "action_Produce_ORX_013_StandardSquad"
+  },
+  "AGX_04": {
+    "quantity": 1,
+    "source": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/ZEON_0079/Units/Land/AGX_04.gw",
+    "action": "action_Produce_AGX_04_StandardSquad"
+  },
+  "FF_X_II_GP00": {
+    "quantity": 3,
+    "source": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Air/FF_X_II_GP00.gw",
+    "action": "action_Produce_FF_X_II_GP00_StandardSquad"
+  },
+  "MS_06F2_EFSF": {
+    "quantity": 3,
+    "source": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/MS_06F2_EFSF.gw",
+    "action": "action_Produce_MS_06F2_EFSF_StandardSquad"
+  },
+  "RGM_79Powered": {
+    "quantity": 3,
+    "source": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79Powered/RGM_79Powered.ini",
+    "action": "project-adaptation"
+  },
+  "RX_78GP00": {
+    "quantity": 1,
+    "source": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RX_78GP00.gw",
+    "action": "action_Produce_RX_78GP00_StandardSquad"
+  },
+  "RX_78GP04G": {
+    "quantity": 1,
+    "source": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RX_78GP04G.gw",
+    "action": "action_Produce_RX_78GP04G_StandardSquad"
+  },
+  "Type61A5_TroopCarrier": {
+    "quantity": 3,
+    "source": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/Type61A5_TroopCarrier.gw",
+    "action": "action_Produce_Type61A5_TroopCarrier_StandardSquad"
+  },
+  "RX_78GP01_Aqua": {
+    "quantity": 1,
+    "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78GP01_Aqua/RX-78GP01_Aqua.ini",
+    "action": "project-adaptation"
+  },
+  "FA_78NT_1": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini",
+    "action": "project-adaptation"
+  },
+  "RX_78HMT": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78HMT/RX-78HMT.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_78XX_CortesCustom": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78XX_CortesCustom/RX-78XX_CortesCustom.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_78XX_SW": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78XX_SW/RX-78XX_SW.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGM_79_G_SW": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79[G]SW/RGM-79[G]SW.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_79_G_SW": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[G]SW/RX-79[G]SW.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_77_3D_SW": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77-3D_SW/RX-77-3D_SW.ini",
+    "action": "project-reference-adaptation"
+  },
+  "MS_07B_VD": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-07B_VD/MS-07B_VD.ini",
+    "action": "project-reference-adaptation"
+  },
+  "MS_14G_VD": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_77D_WD": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGM_79_WD": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79_WD/RGM-79_WD.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGC_80_WD": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGC-80_WD/RGC-80_WD.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGM_79SP2_WD": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79SP2_WD/RGM-79SP2_WD.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RMS_179_SemiStriker": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RMS-179_SemiStriker/RMS-179_SemiStriker.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_77_G": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77[G]/RX-77[G].ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGM_79N_SilverHazeKai": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79N_SilverHazeKai/RGM-79N_SilverHazeKai.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RAG_79_0096ver": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RAG-79/RAG-79.ini",
+    "action": "project-reference-adaptation"
+  },
+  "FA_78_1B": {
+    "quantity": 1,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/FA-78-1B/FA-78-1B.ini",
+    "action": "project-reference-adaptation"
+  },
+  "MS_09F_BR": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-09F_BR/MS-09F_BR.ini",
+    "action": "project-reference-adaptation"
+  },
+  "MS_09R_TB": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-09R_TB/MS-09R_TB.ini",
+    "action": "project-reference-adaptation"
+  },
+  "MS_14A_TB": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-14A_TB/MS-14A_TB.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGC_80_TB": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGC-80_TB/RGC-80_TB.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RGM_79C_G__TB": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79C[G]_TB/RGM-79C[G]_TB.ini",
+    "action": "project-reference-adaptation"
+  },
+  "RX_79_GS__TB": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[GS]_TB/RX-79[GS]_TB.ini",
+    "action": "project-reference-adaptation"
+  },
+  "WorkLoader": {
+    "quantity": 3,
+    "source": "GundamWars_Duel_A0/Units/BattleUnits/WorkLoader/WorkLoader.ini",
+    "action": "project-reference-adaptation"
   }
 }

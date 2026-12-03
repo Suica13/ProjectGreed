@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 2,
+  "id": "RAG_79_0096ver",
+  "code": "RAG-79",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/RAG-79/RAG-79.ini",
+  "materials": {
+    "textures": {
+      "RAG-79_0096ver_Crotch_1.png": "textures/RAG-79_0096ver_Crotch_1.png",
+      "RAG-79_0096ver_Body_1.png": "textures/RAG-79_0096ver_Body_1.png",
+      "RAG-79_0096ver_ArmL_1.png": "textures/RAG-79_0096ver_ArmL_1.png",
+      "RAG-79_0096ver_ArmR_1.png": "textures/RAG-79_0096ver_ArmR_1.png",
+      "RAG-79_0096ver_ShoulderL_1.png": "textures/RAG-79_0096ver_ShoulderL_1.png",
+      "RAG-79_0096ver_ShoulderR_1.png": "textures/RAG-79_0096ver_ShoulderR_1.png",
+      "RAG-79_0096ver_Head_1.png": "textures/RAG-79_0096ver_Head_1.png",
+      "RAG-79_0096ver_Foot_1.png": "textures/RAG-79_0096ver_Foot_1.png",
+      "RAG-79_0096ver_LegL_1.png": "textures/RAG-79_0096ver_LegL_1.png",
+      "RAG-79_0096ver_LegR_1.png": "textures/RAG-79_0096ver_LegR_1.png",
+      "EF_AquaMissileLauncher.png": "textures/EF_AquaMissileLauncher_0096ver.png",
+      "EF_BeamPickaxe.png": "textures/EF_BeamPickaxe_0096ver.png",
+      "RAG-79_0096ver_AnchorL_1.png": "textures/RAG-79_0096ver_AnchorL_1.png",
+      "RAG-79_0096ver_AnchorL_2.png": "textures/RAG-79_0096ver_AnchorL_2.png",
+      "RAG-79_0096ver_AnchorR_1.png": "textures/RAG-79_0096ver_AnchorR_1.png",
+      "RAG-79_0096ver_AnchorR_2.png": "textures/RAG-79_0096ver_AnchorR_2.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RAG-79_0096ver_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RAG-79_0096ver_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RAG-79_0096ver_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RAG-79_0096ver_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "EF_BeamPickaxeR",
+      "texture": "EF_BeamPickaxe.png",
+      "bone": "RightArm",
+      "order": 4.5,
+      "scale": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 26
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "RAG-79_0096ver_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "RAG-79_0096ver_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "RAG-79_0096ver_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "AnchorL_1",
+      "texture": "RAG-79_0096ver_AnchorL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "AnchorL_2",
+      "texture": "RAG-79_0096ver_AnchorL_2.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "AnchorR_1",
+      "texture": "RAG-79_0096ver_AnchorR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "AnchorR_2",
+      "texture": "RAG-79_0096ver_AnchorR_2.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_AquaMissileLauncherR",
+      "texture": "EF_AquaMissileLauncher.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 2,
+        "y": 8
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "RAG-79_0096ver_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RAG-79_0096ver_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RAG-79_0096ver_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "RAG-79_0096ver_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": -0.5,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/RAG_79_0096ver__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RAG_79_0096ver__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RAG_79_0096ver__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/RAG_79_0096ver__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/RAG_79_0096ver__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/RAG_79_0096ver__Common_Stun_A.json",
+    "Common_Guard": "../../animations/RAG_79_0096ver__Common_Guard.json",
+    "Common_FullAuto_Shoot_A": "../../animations/RAG_79_0096ver__Common_FullAuto_Shoot_A.json",
+    "Common_FullAuto_Shoot_A_L": "../../animations/RAG_79_0096ver__Common_FullAuto_Shoot_A_L.json",
+    "Common_FullAuto_Shoot_DoubleShoot_A": "../../animations/RAG_79_0096ver__Common_FullAuto_Shoot_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/RAG_79_0096ver__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/RAG_79_0096ver__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/RAG_79_0096ver__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/RAG_79_0096ver__Common_Melee_B_L.json",
+    "Common_Melee_F": "../../animations/RAG_79_0096ver__Common_Melee_F.json",
+    "Common_Melee_F_L": "../../animations/RAG_79_0096ver__Common_Melee_F_L.json",
+    "Common_Melee_TwoHanded_A": "../../animations/RAG_79_0096ver__Common_Melee_TwoHanded_A.json",
+    "Common_Melee_TwoHanded_A_L": "../../animations/RAG_79_0096ver__Common_Melee_TwoHanded_A_L.json",
+    "Common_SemiAuto_Sub_Cannon_Shoot_A": "../../animations/RAG_79_0096ver__Common_SemiAuto_Sub_Cannon_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A": "../../animations/RAG_79_0096ver__Common_SemiAuto_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A_L": "../../animations/RAG_79_0096ver__Common_SemiAuto_Shoot_A_L.json",
+    "Common_Single_DoubleShoot_A": "../../animations/RAG_79_0096ver__Common_Single_DoubleShoot_A.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/RAG_79_0096ver__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 25000,
+    "en": 750,
+    "move": 6,
+    "mobility": 120,
+    "cost": 325,
+    "counterLimit": 1,
+    "accuracy": 120,
+    "partStructuralStrength": 120,
+    "partsBreakable": true,
+    "movementType": "amphibious",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 105,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 10,
+    "speed": 105
+  },
+  "attackBonuses": {
+    "melee": 15,
+    "shooting": 20,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 75
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 100
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 15
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "hp": 20000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.45,
+    "turnSpeed": 1.75,
+    "reaction": 120,
+    "shooting": 120,
+    "melee": 115,
+    "nativeTags": [
+      "RAG_79",
+      "Unit",
+      "MS",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "Sonar"
+    ],
+    "accuracy": 120,
+    "partStructuralStrength": 120,
+    "enBeforeReduction": 750,
+    "enCapacityMultiplier": 1,
+    "adaptability": {
+      "ground": 100,
+      "space": 25,
+      "water": 105,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "balanceStatus": "native-level",
+    "unitLevel": 1250,
+    "tacticalMoveBeforeBonus": 5,
+    "v17BaseHp": 20000,
+    "technologyEra": "UC_0093_T1",
+    "importedTechPage": 1,
+    "actionTurnSpeed": 1.75,
+    "mobilityMoveTarget": 6,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.45,
+      "boostSpeed": 1,
+      "turnSpeed": 1.25,
+      "reaction": 0,
+      "shooting": 100,
+      "melee": 100,
+      "initialization": "unitCategory=1, unitLevel=3,  baseHpMax=5250, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.45, baseTurnSpeed=1.25, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.0, boostTurnSpeed=1, boostOverHeatMax=50, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=100, baseCqbLevel=100,  baseShellDef=10, baseBeamDef=10, baseCqbDef=10, baseDpDef=10, baseMoraleDef=10, baseSpDef=10,  shieldMax=0, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=100, cliftAdaptability=80, waterAdaptability=120, skyAdaptability=80, spaceAdaptability=80, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=7.5, slgAttackRange=150"
+    },
+    "referenceUnits": {
+      "stats": "RAG_79",
+      "handling": "RAG_79",
+      "unshielded": true
+    },
+    "technologyWeight": 5,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 0,
+    "appearanceSource": "GundamWars_Duel_A0/Units/BattleUnits/RAG-79_0096ver/Image",
+    "appearanceAdaptation": "Source has textures only; use RAG-79 native rig and firing actions."
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "水中型吉姆［0096］",
+  "localization": {
+    "zh": {
+      "name": "水中型吉姆［0096］"
+    },
+    "en": {
+      "name": "Aqua GM [0096]"
+    },
+    "ja": {
+      "name": "アクア・ジム［0096］"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0093_T1"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_AquaMissileLauncher": {
+      "ref": "Duel_RAG_79_0096ver_EF_AquaMissileLauncher__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/Missile_9.png",
+          "scale": 1,
+          "speed": 1.5,
+          "nativeSpeed": 1.5,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Missile_9.png",
+          "presentationSha256": "8ce245a507c7ad0be7721718f94deb4299a1659f78ad083ea248d0e3b17c07b6"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_AquaMissileLauncher.gw",
+          "barrels": [
+            {
+              "id": "EF_AquaMissileLauncher",
+              "x": 10,
+              "y": 13
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_AquaMissileLauncherR",
+              "point": {
+                "x": -1.1764705882352937,
+                "y": -5.882352941176471
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_BeamPickaxe": {
+      "ref": "Duel_RAG_79_0096ver_EF_BeamPickaxe__lv1",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamPickaxe.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamPickaxe",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_BeamPickaxeR",
+              "point": {
+                "x": -9.000000000000002,
+                "y": 26
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_RAG_79_ShoulderMS": {
+      "ref": "Duel_RAG_79_0096ver_EF_RAG_79_ShoulderMS__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/TB_Missile_1.png",
+          "scale": 1,
+          "speed": 1,
+          "nativeSpeed": 1,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/TB_Missile_1.png",
+          "presentationSha256": "040547220c85bf3c297cafc2f4fd3425129e2a904a8c3126939aa32377d4f0a1"
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_RAG_79_ShoulderMS.gw",
+          "barrels": [
+            {
+              "id": "EF_RAG_79_ShoulderMS",
+              "x": 8,
+              "y": 2
+            },
+            {
+              "id": "EF_RAG_79_ShoulderMS_L",
+              "x": -10,
+              "y": 2
+            }
+          ],
+          "entry": "action_Weapon2"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": -1,
+                "y": 2
+              }
+            },
+            {
+              "bone": "LeftArm",
+              "offset": {
+                "x": -1,
+                "y": 2
+              }
+            }
+          ]
+        },
+        "anyParts": [
+          "rightArm",
+          "leftArm"
+        ]
+      }
+    },
+    "EF_RAG_79_Anchor": {
+      "ref": "Duel_RAG_79_0096ver_EF_RAG_79_Anchor__lv1",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_RAG_79_Anchor.gw",
+          "barrels": [
+            {
+              "id": "EF_RAG_79_Anchor",
+              "x": -14,
+              "y": 5
+            }
+          ],
+          "entry": "action_Weapon3"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": -23,
+                "y": 5
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "WaterShooting",
+      "status": "review",
+      "source": "Template/Unit/Skills/WaterShooting.gw",
+      "name": "WaterShooting"
+    },
+    {
+      "id": "WaterCqb",
+      "status": "review",
+      "source": "Template/Unit/Skills/WaterCqb.gw",
+      "name": "WaterCqb"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 50,
+      "weapons": [
+        "EF_AquaMissileLauncher",
+        "EF_BeamPickaxe",
+        "EF_RAG_79_ShoulderMS",
+        "EF_RAG_79_Anchor"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      }
+    }
+  ],
+  "pairedWeapons": [
+    {
+      "id": "EF_RAG_79_ShoulderMS",
+      "channels": [
+        {
+          "id": "EF_RAG_79_ShoulderMS",
+          "weaponId": "EF_RAG_79_ShoulderMS",
+          "muzzleIndex": 0,
+          "requiredParts": [
+            "rightArm"
+          ],
+          "limb": "rightArm"
+        },
+        {
+          "id": "EF_RAG_79_ShoulderMS_L",
+          "weaponId": "EF_RAG_79_ShoulderMS",
+          "muzzleIndex": 1,
+          "requiredParts": [
+            "leftArm"
+          ],
+          "limb": "leftArm"
+        }
+      ],
+      "fireMode": "simultaneous"
+    }
+  ],
+  "iconReference": {
+    "unitId": "RAG_79",
+    "icon": "RAG_79.png",
+    "badge": "0096",
+    "placement": "bottom-left"
+  }
+}

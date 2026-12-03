@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 2,
+  "id": "RGM_79_G_SW",
+  "code": "RGM-79[G]SW",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79[G]SW/RGM-79[G]SW.ini",
+  "materials": {
+    "textures": {
+      "RGM-79[G]SW_Crotch_1.png": "textures/RGM-79[G]SW_Crotch_1.png",
+      "RGM-79[G]SW_Body_1.png": "textures/RGM-79[G]SW_Body_1.png",
+      "RGM-79[G]SW_ArmL_1.png": "textures/RGM-79[G]SW_ArmL_1.png",
+      "RGM-79[G]SW_ArmR_1.png": "textures/RGM-79[G]SW_ArmR_1.png",
+      "RGM-79[G]SW_ShoulderL_1.png": "textures/RGM-79[G]SW_ShoulderL_1.png",
+      "RGM-79[G]SW_ShoulderR_1.png": "textures/RGM-79[G]SW_ShoulderR_1.png",
+      "RGM-79[G]SW_Head_1.png": "textures/RGM-79[G]SW_Head_1.png",
+      "RGM-79[G]SW_Foot_1.png": "textures/RGM-79[G]SW_Foot_1.png",
+      "RGM-79[G]SW_LegL_1.png": "textures/RGM-79[G]SW_LegL_1.png",
+      "RGM-79[G]SW_LegR_1.png": "textures/RGM-79[G]SW_LegR_1.png",
+      "EF_100mmMG.png": "textures/EF_100mmMG.png",
+      "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+      "EF_GroundTypeBazooka.png": "textures/EF_GroundTypeBazooka.png",
+      "EF_GroundTypeMissileLauncher.png": "textures/EF_GroundTypeMissileLauncher.png",
+      "RGM-79[G]SW_Backpack_1.png": "textures/RGM-79[G]SW_Backpack_1.png",
+      "EF_GroundTypeShield_SW_B.png": "textures/EF_GroundTypeShield_SW_B.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RGM-79[G]SW_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RGM-79[G]SW_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RGM-79[G]SW_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RGM-79[G]SW_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "RGM-79[G]SW_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "RGM-79[G]SW_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "RGM-79[G]SW_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_100mmMGR",
+      "texture": "EF_100mmMG.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 2,
+        "y": 12
+      },
+      "hidden": true
+    },
+    {
+      "name": "EF_100mmMGL",
+      "texture": "EF_100mmMG.png",
+      "bone": "LeftArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": -2,
+        "y": 12
+      },
+      "hidden": true
+    },
+    {
+      "name": "EF_BeamSaberR",
+      "texture": "EF_BeamSaber.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": -16,
+      "frames": 5,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 22
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "EF_BeamSaber_DR",
+      "texture": "EF_BeamSaber.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": -16,
+      "frames": 5,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 22
+      },
+      "hidden": true
+    },
+    {
+      "name": "EF_BeamSaber_DL",
+      "texture": "EF_BeamSaber.png",
+      "bone": "LeftWeapon",
+      "order": 5.5,
+      "scale": 0.85,
+      "scaleX": -1,
+      "rotation": 16,
+      "frames": 5,
+      "frame": 1,
+      "offset": {
+        "x": -6,
+        "y": 22
+      },
+      "hidden": true
+    },
+    {
+      "name": "Shield",
+      "texture": "EF_GroundTypeShield_SW_B.png",
+      "bone": "LeftShoulder",
+      "order": 5.5,
+      "scale": 1,
+      "rotation": 25,
+      "offset": {
+        "x": -4,
+        "y": 6
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "RGM-79[G]SW_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RGM-79[G]SW_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RGM-79[G]SW_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_GroundTypeBazookaR",
+      "texture": "EF_GroundTypeBazooka.png",
+      "bone": "RightArm",
+      "order": 6,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 1,
+        "y": 5
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "EF_GroundTypeMissileLauncherR",
+      "texture": "EF_GroundTypeMissileLauncher.png",
+      "bone": "RightArm",
+      "order": 6,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 2,
+        "y": 8
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 2
+      }
+    },
+    {
+      "name": "Backpack",
+      "texture": "RGM-79[G]SW_Backpack_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "RGM-79[G]SW_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/RGM_79_G_SW__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RGM_79_G_SW__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RGM_79_G_SW__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/RGM_79_G_SW__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/RGM_79_G_SW__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/RGM_79_G_SW__Common_Stun_A.json",
+    "Common_Guard": "../../animations/RGM_79_G_SW__Common_Guard.json",
+    "Common_FullAuto_Shoot_A": "../../animations/RGM_79_G_SW__Common_FullAuto_Shoot_A.json",
+    "Common_FullAuto_Shoot_A_L": "../../animations/RGM_79_G_SW__Common_FullAuto_Shoot_A_L.json",
+    "Common_FullAuto_Shoot_DoubleShoot_A": "../../animations/RGM_79_G_SW__Common_FullAuto_Shoot_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/RGM_79_G_SW__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/RGM_79_G_SW__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/RGM_79_G_SW__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/RGM_79_G_SW__Common_Melee_B_L.json",
+    "Common_Melee_F": "../../animations/RGM_79_G_SW__Common_Melee_F.json",
+    "Common_Melee_F_L": "../../animations/RGM_79_G_SW__Common_Melee_F_L.json",
+    "Common_Melee_TwoHanded_A": "../../animations/RGM_79_G_SW__Common_Melee_TwoHanded_A.json",
+    "Common_Melee_TwoHanded_A_L": "../../animations/RGM_79_G_SW__Common_Melee_TwoHanded_A_L.json",
+    "Common_Melee_A_D": "../../animations/RGM_79_G_SW__Common_Melee_A_D.json",
+    "Common_Melee_F_D": "../../animations/RGM_79_G_SW__Common_Melee_F_D.json",
+    "Common_SemiAuto_Shoot_A": "../../animations/RGM_79_G_SW__Common_SemiAuto_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A_L": "../../animations/RGM_79_G_SW__Common_SemiAuto_Shoot_A_L.json",
+    "Common_Single_DoubleShoot_A": "../../animations/RGM_79_G_SW__Common_Single_DoubleShoot_A.json",
+    "Common_Throw_A": "../../animations/RGM_79_G_SW__Common_Throw_A.json",
+    "Common_Throw_A_L": "../../animations/RGM_79_G_SW__Common_Throw_A_L.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/RGM_79_G_SW__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 31500,
+    "en": 750,
+    "move": 6,
+    "mobility": 115,
+    "cost": 325,
+    "counterLimit": 1,
+    "partStructuralStrength": 120,
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 50,
+      "air": 50,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "accuracy": 115,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 90
+  },
+  "attackBonuses": {
+    "melee": 15,
+    "shooting": 20,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 15,
+      "flat": 150
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 125
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 15
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 2500,
+    "blockChance": 0.4,
+    "coverage": 0.5,
+    "defenses": {
+      "beam": {
+        "percent": 0,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 25
+      }
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "sourceStats": {
+    "enBeforeReduction": 750,
+    "enCapacityMultiplier": 1,
+    "hp": 25000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.25,
+    "turnSpeed": 1.55,
+    "reaction": 115,
+    "shooting": 120,
+    "melee": 115,
+    "partStructuralStrength": 120,
+    "accuracy": 115,
+    "unitLevel": 1250,
+    "balanceStatus": "native-level",
+    "tacticalMoveBeforeBonus": 5,
+    "adaptability": {
+      "ground": 100,
+      "space": 25,
+      "water": 50,
+      "air": 50,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 25000,
+    "technologyEra": "UC_0079_T1",
+    "actionTurnSpeed": 1.55,
+    "mobilityMoveTarget": 6,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.4,
+      "boostSpeed": 0.8,
+      "turnSpeed": 1,
+      "reaction": 0,
+      "shooting": 110,
+      "melee": 100,
+      "initialization": "unitCategory=3, unitLevel=4,  baseHpMax=6000, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.4, baseTurnSpeed=1.0, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=0.8, boostTurnSpeed=0.85, boostOverHeatMax=50, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=110, baseCqbLevel=100,  baseShellDef=25, baseBeamDef=15, baseCqbDef=15, baseDpDef=15, baseMoraleDef=15, baseSpDef=15,  shieldMax=1000, shieldShellDef=60, shieldBeamDef=60, shieldCqbDef=60, shieldDpDef=75,  groundAdaptability=120, cliftAdaptability=100, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=80, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=7.5, slgAttackRange=175"
+    },
+    "referenceUnits": {
+      "stats": "RGM_79_G",
+      "handling": "RGM_79_G",
+      "shield": "RGM_79_G"
+    },
+    "technologyWeight": 1,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 1
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "陆战型吉姆［SW］",
+  "localization": {
+    "zh": {
+      "name": "陆战型吉姆［SW］"
+    },
+    "en": {
+      "name": "GM Ground Type [SW]"
+    },
+    "ja": {
+      "name": "陸戦型ジム［SW］"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0079_T1"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_GroundTypeBazooka": {
+      "ref": "Duel_RGM_79_G_SW_EF_GroundTypeBazooka__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/Bazooka_1.png",
+          "scale": 1,
+          "speed": 7.5,
+          "nativeSpeed": 7.5,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Bazooka_1.png",
+          "presentationSha256": "be27b54724d435fac42e67ca9a3d8def2586fe3c1304ded9fe5230878e222cc6"
+        },
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeBazooka.gw",
+          "barrels": [
+            {
+              "id": "EF_GroundTypeBazooka",
+              "x": 9,
+              "y": 20
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_GroundTypeBazookaR",
+              "point": {
+                "x": -1.176470588235293,
+                "y": -17.647058823529413
+              }
+            }
+          ]
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "EF_BeamSaber_Lv2": {
+      "ref": "Duel_RGM_79_G_SW_EF_BeamSaber_Lv2__lv1",
+      "overrides": {
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Lv2.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamSaber",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_BeamSaberR",
+              "point": {
+                "x": -13.919520004239876,
+                "y": 22.934039030283554
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_GroundTypeMissileLauncher": {
+      "ref": "Duel_RGM_79_G_SW_EF_GroundTypeMissileLauncher__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/TB_Missile_2.png",
+          "scale": 1,
+          "speed": 1.5,
+          "nativeSpeed": 1.5,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/TB_Missile_2.png",
+          "presentationSha256": "0af49dbcf9b937f6857a13523ee628e82d389cb0448ff83cf0ac7dab4bf5f874"
+        },
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_GroundTypeMissileLauncher.gw",
+          "barrels": [
+            {
+              "id": "EF_GroundTypeMissileLauncher",
+              "x": 11,
+              "y": 9
+            }
+          ],
+          "entry": "action_Weapon2"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_GroundTypeMissileLauncherR",
+              "point": {
+                "x": 7.203804700866784e-17,
+                "y": -1.1764705882352942
+              }
+            }
+          ]
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "Camouflage",
+      "status": "review",
+      "source": "Template/Unit/Skills/Camouflage.gw",
+      "name": "Camouflage"
+    },
+    {
+      "id": "FullArmor",
+      "status": "review",
+      "source": "Template/Unit/Skills/FullArmor.gw",
+      "name": "FullArmor"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 0,
+      "weapons": [
+        "EF_GroundTypeBazooka",
+        "EF_BeamSaber_Lv2",
+        "EF_GroundTypeMissileLauncher"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      }
+    }
+  ],
+  "iconReference": {
+    "unitId": "RGM_79_G",
+    "icon": "RGM_79_G.png",
+    "badge": "SW",
+    "placement": "bottom-left"
+  }
+}

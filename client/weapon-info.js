@@ -174,7 +174,7 @@ const WeaponInfo = (() => {
       const components = strike.damageComponents || weapon.damageComponents;
       const damage = Rules.roundDamage(
         (components
-          ? Object.values(components).reduce((sum, value) => sum + value, 0)
+          ? UnitPlugins.damageTotal(components, pilotModel)
           : weapon.damagePerShot || 0) * (strike.damageMultiplier ?? 1) * pilotDamage,
       );
       const key = Number(damage.toFixed(6));

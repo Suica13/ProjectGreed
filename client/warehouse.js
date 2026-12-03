@@ -192,7 +192,7 @@ window.WarehouseUI = (() => {
         if (profile?.needsRecruitment) text.append(element("small", "pilot-recovery-pending", "等待复归"));
         else if (card.disabled) text.append(element("small", "", "驾驶员库存不足"));
         card.onclick = () => {
-          try { if (Economy.setStoredPilot(item.id, id)) showUnit(currentItem(item)); }
+          try { if (Economy.setStoredPilot(item.id, id, profile)) showUnit(currentItem(item)); }
           catch (error) { note(error.message); }
         };
         card.append(image, text);

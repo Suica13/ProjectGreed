@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 2,
+  "id": "RX_77_G",
+  "code": "RX-77[G]",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77[G]/RX-77[G].ini",
+  "materials": {
+    "textures": {
+      "RX-77[G]_Crotch_1.png": "textures/RX-77[G]_Crotch_1.png",
+      "RX-77[G]_Body_1.png": "textures/RX-77[G]_Body_1.png",
+      "RX-77[G]_ArmL_1.png": "textures/RX-77[G]_ArmL_1.png",
+      "RX-77[G]_ArmR_1.png": "textures/RX-77[G]_ArmR_1.png",
+      "RX-77[G]_ShoulderL_1.png": "textures/RX-77[G]_ShoulderL_1.png",
+      "RX-77[G]_ShoulderR_1.png": "textures/RX-77[G]_ShoulderR_1.png",
+      "RX-77[G]_Head_1.png": "textures/RX-77[G]_Head_1.png",
+      "RX-77[G]_Foot_1.png": "textures/RX-77[G]_Foot_1.png",
+      "RX-77[G]_LegL_1.png": "textures/RX-77[G]_LegL_1.png",
+      "RX-77[G]_LegR_1.png": "textures/RX-77[G]_LegR_1.png",
+      "EF_100mmMG.png": "textures/EF_100mmMG.png",
+      "EF_HeatDagger.png": "textures/EF_HeatDagger.png",
+      "RX-77[G]_Cannon_1.png": "textures/RX-77[G]_Cannon_1.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RX-77[G]_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RX-77[G]_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RX-77[G]_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RX-77[G]_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "RX-77[G]_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "RX-77[G]_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "RX-77[G]_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_100mmMGR",
+      "texture": "EF_100mmMG.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 2,
+        "y": 12
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "EF_100mmMGL",
+      "texture": "EF_100mmMG.png",
+      "bone": "LeftArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": -2,
+        "y": 12
+      },
+      "hidden": true
+    },
+    {
+      "name": "EF_HeatDaggerR",
+      "texture": "EF_HeatDagger.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 1,
+      "rotation": -65,
+      "offset": {
+        "x": -5.5,
+        "y": 21
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "RX-77[G]_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RX-77[G]_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RX-77[G]_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RX-77_G__Cannon",
+      "texture": "RX-77[G]_Cannon_1.png",
+      "bone": "Body",
+      "order": 6,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": -2
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "RX-77[G]_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": -0.5,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/RX_77_G__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RX_77_G__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RX_77_G__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/RX_77_G__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/RX_77_G__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/RX_77_G__Common_Stun_A.json",
+    "Common_Guard": "../../animations/RX_77_G__Common_Guard.json",
+    "Common_FullAuto_Shoot_A": "../../animations/RX_77_G__Common_FullAuto_Shoot_A.json",
+    "Common_FullAuto_Shoot_A_L": "../../animations/RX_77_G__Common_FullAuto_Shoot_A_L.json",
+    "Common_FullAuto_Shoot_DoubleShoot_A": "../../animations/RX_77_G__Common_FullAuto_Shoot_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/RX_77_G__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/RX_77_G__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/RX_77_G__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/RX_77_G__Common_Melee_B_L.json",
+    "Common_SemiAuto_Sub_Cannon_Shoot_A": "../../animations/RX_77_G__Common_SemiAuto_Sub_Cannon_Shoot_A.json",
+    "Common_Throw_A": "../../animations/RX_77_G__Common_Throw_A.json",
+    "Common_Throw_A_L": "../../animations/RX_77_G__Common_Throw_A_L.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/RX_77_G__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 44000,
+    "en": 750,
+    "move": 6,
+    "mobility": 125,
+    "cost": 500,
+    "counterLimit": 1,
+    "accuracy": 125,
+    "partStructuralStrength": 120,
+    "partsBreakable": true,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 50,
+      "air": 50,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "pilotExperienceMultiplier": 1.25,
+    "speed": 95
+  },
+  "attackBonuses": {
+    "melee": 20,
+    "shooting": 35,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 20,
+      "flat": 300
+    },
+    "melee": {
+      "percent": 15,
+      "flat": 150
+    },
+    "dp": {
+      "percent": 15,
+      "flat": 25
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 1,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 1,
+        "flat": 0
+      },
+      "melee": {
+        "percent": 1,
+        "flat": 0
+      },
+      "dp": {
+        "percent": 1,
+        "flat": 0
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "enBeforeReduction": 750,
+    "enCapacityMultiplier": 1,
+    "hp": 35000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.35,
+    "turnSpeed": 1.65,
+    "reaction": 125,
+    "shooting": 135,
+    "melee": 120,
+    "nativeTags": [
+      "RX_77_2",
+      "Unit",
+      "MS",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "ExitUnit_NewUnit",
+      "LPC"
+    ],
+    "accuracy": 125,
+    "partStructuralStrength": 120,
+    "balanceStatus": "native-level",
+    "unitLevel": 2000,
+    "tacticalMoveBeforeBonus": 5,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 50,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 35000,
+    "technologyEra": "UC_0079_T1",
+    "learningComputerNativeMultiplier": 1.1,
+    "actionTurnSpeed": 1.65,
+    "mobilityMoveTarget": 6,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.45,
+      "boostSpeed": 1.1,
+      "turnSpeed": 1.25,
+      "reaction": 0,
+      "shooting": 105,
+      "melee": 100,
+      "initialization": "unitCategory=3, unitLevel=4,  baseHpMax=7000, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.45, baseTurnSpeed=1.25, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.1, boostTurnSpeed=1, boostOverHeatMax=50, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=105, baseCqbLevel=100,  baseShellDef=20, baseBeamDef=5, baseCqbDef=0, baseDpDef=15, baseMoraleDef=15, baseSpDef=15,  shieldMax=0, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=100, cliftAdaptability=100, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=80, canEnteringAtmosphere=false,  baseActionPoint=2, baseMovePoint=7.5, slgAttackRange=175"
+    },
+    "referenceUnits": {
+      "stats": "RX_77_2",
+      "handling": "RX_77_2",
+      "unshielded": true
+    },
+    "technologyWeight": 1,
+    "nativeProductionQuantity": 1,
+    "multiShieldCount": 0
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "陆战型钢加农",
+  "localization": {
+    "zh": {
+      "name": "陆战型钢加农"
+    },
+    "en": {
+      "name": "Guncannon Ground Type"
+    },
+    "ja": {
+      "name": "陸戦型ガンキャノン"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0079_T1"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_100mmMG": {
+      "ref": "Duel_RX_77_G_EF_100mmMG__lv2",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/MG_1.png",
+          "scale": 1,
+          "speed": 12,
+          "nativeSpeed": 12,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/MG_1.png",
+          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c"
+        },
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_100mmMG.gw",
+          "barrels": [
+            {
+              "id": "EF_100mmMG",
+              "x": 10,
+              "y": 30
+            },
+            {
+              "id": "EF_100mmMG_L",
+              "x": -10,
+              "y": 30
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_100mmMGR",
+              "point": {
+                "x": -1.1764705882352928,
+                "y": -21.176470588235293
+              }
+            },
+            {
+              "layer": "EF_100mmMGL",
+              "point": {
+                "x": 1.1764705882352955,
+                "y": -21.176470588235293
+              }
+            }
+          ]
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "EF_HeatDagger": {
+      "ref": "Duel_RX_77_G_EF_HeatDagger__lv1",
+      "overrides": {
+        "name": "热能匕首",
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_HeatDagger.gw",
+          "barrels": [
+            {
+              "id": "EF_HeatDagger",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "localization": {
+          "zh": {
+            "name": "热能匕首"
+          },
+          "en": {
+            "name": "Heat Dagger"
+          },
+          "ja": {
+            "name": "ヒート・ダガー"
+          }
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_HeatDaggerR",
+              "point": {
+                "x": -20.5116274438621,
+                "y": 5.702906241926413
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Common_ShellCannon_A_D": {
+      "ref": "Duel_RX_77_G_Common_ShellCannon_A_D__lv2",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/Cannon_1.png",
+          "scale": 1,
+          "speed": 5,
+          "nativeSpeed": 5,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Cannon_1.png",
+          "presentationSha256": "28f3704ae0d5bf6cd70c0a51595ca39611897bd53865f94567d3a8a3b16b2e73"
+        },
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/Common_ShellCannon_A_D.gw",
+          "barrels": [
+            {
+              "id": "Common_ShellCannon_A_D",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "Common_ShellCannon_A_D_L",
+              "x": -5,
+              "y": 5
+            },
+            {
+              "id": "Common_ShellCannon_A_D_SLG",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "Common_ShellCannon_A_D_SLG_L",
+              "x": -5,
+              "y": 5
+            }
+          ],
+          "entry": "action_Weapon2"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": -4,
+                "y": 5
+              }
+            },
+            {
+              "bone": "LeftArm",
+              "offset": {
+                "x": 4,
+                "y": 5
+              }
+            },
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": -4,
+                "y": 5
+              }
+            },
+            {
+              "bone": "LeftArm",
+              "offset": {
+                "x": 4,
+                "y": 5
+              }
+            }
+          ]
+        },
+        "anyParts": [
+          "rightArm",
+          "leftArm"
+        ]
+      }
+    },
+    "EF_GrenadeKai": {
+      "ref": "Duel_RX_77_G_EF_GrenadeKai__lv2",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/Grenade_2.png",
+          "scale": 1,
+          "speed": 6,
+          "nativeSpeed": 6,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Grenade_2.png",
+          "presentationSha256": "1ab23d49f43d675d35f51502f9429cf78125c8e2aae921dfade1b8085cfb4082"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_GrenadeKai.gw",
+          "barrels": [
+            {
+              "id": "EF_GrenadeKai",
+              "x": -12,
+              "y": 10
+            }
+          ],
+          "entry": "action_Weapon3"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": -21,
+                "y": 10
+              }
+            }
+          ]
+        }
+      },
+      "remove": [
+        "muzzleEffects"
+      ]
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "DefensiveUp",
+      "status": "review",
+      "source": "Template/Unit/Skills/DefensiveUp.gw",
+      "name": "DefensiveUp"
+    },
+    {
+      "id": "MandatoryFixationDevice",
+      "status": "review",
+      "source": "Template/Unit/Skills/MandatoryFixationDevice.gw",
+      "name": "MandatoryFixationDevice"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 75,
+      "weapons": [
+        "EF_100mmMG",
+        "EF_HeatDagger",
+        "Common_ShellCannon_A_D",
+        "EF_GrenadeKai"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      }
+    }
+  ],
+  "pairedWeapons": [
+    {
+      "id": "Common_ShellCannon_A_D",
+      "channels": [
+        {
+          "id": "Common_ShellCannon_A_D",
+          "weaponId": "Common_ShellCannon_A_D",
+          "muzzleIndex": 0,
+          "requiredParts": [
+            "rightArm"
+          ],
+          "limb": "rightArm"
+        },
+        {
+          "id": "Common_ShellCannon_A_D_L",
+          "weaponId": "Common_ShellCannon_A_D",
+          "muzzleIndex": 1,
+          "requiredParts": [
+            "leftArm"
+          ],
+          "limb": "leftArm"
+        }
+      ],
+      "fireMode": "simultaneous"
+    }
+  ],
+  "iconReference": {
+    "unitId": "RX_77_2",
+    "icon": "RX_77_2.png",
+    "badge": "G",
+    "placement": "bottom-left"
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 2,
+  "id": "RGM_79N_SilverHazeKai",
+  "code": "RGM-79N_SilverHazeKai",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79N_SilverHazeKai/RGM-79N_SilverHazeKai.ini",
+  "materials": {
+    "textures": {
+      "RGM-79N_SilverHazeKai_Crotch_1.png": "textures/RGM-79N_SilverHazeKai_Crotch_1.png",
+      "RGM-79N_SilverHazeKai_Body_1.png": "textures/RGM-79N_SilverHazeKai_Body_1.png",
+      "RGM-79N_SilverHazeKai_ArmL_1.png": "textures/RGM-79N_SilverHazeKai_ArmL_1.png",
+      "RGM-79N_SilverHazeKai_ArmR_1.png": "textures/RGM-79N_SilverHazeKai_ArmR_1.png",
+      "RGM-79N_SilverHazeKai_ShoulderL_1.png": "textures/RGM-79N_SilverHazeKai_ShoulderL_1.png",
+      "RGM-79N_SilverHazeKai_ShoulderR_1.png": "textures/RGM-79N_SilverHazeKai_ShoulderR_1.png",
+      "RGM-79N_SilverHazeKai_Head_1.png": "textures/RGM-79N_SilverHazeKai_Head_1.png",
+      "RGM-79N_SilverHazeKai_Foot_1.png": "textures/RGM-79N_SilverHazeKai_Foot_1.png",
+      "RGM-79N_SilverHazeKai_LegL_1.png": "textures/RGM-79N_SilverHazeKai_LegL_1.png",
+      "RGM-79N_SilverHazeKai_LegR_1.png": "textures/RGM-79N_SilverHazeKai_LegR_1.png",
+      "EF_HypeBazookaKai.png": "textures/EF_HypeBazookaKai.png",
+      "EF_BeamJavelin_SilverHazeKai.png": "textures/EF_BeamJavelin_SilverHazeKai.png",
+      "EF_RGM-79N_SilverHazeKai_Shield.png": "textures/EF_RGM-79N_SilverHazeKai_Shield.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RGM-79N_SilverHazeKai_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RGM-79N_SilverHazeKai_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RGM-79N_SilverHazeKai_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RGM-79N_SilverHazeKai_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "RGM-79N_SilverHazeKai_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "RGM-79N_SilverHazeKai_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "RGM-79N_SilverHazeKai_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_BeamJavelinR",
+      "texture": "EF_BeamJavelin_SilverHazeKai.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.9,
+      "rotation": -15,
+      "frames": 2,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 20
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "Shield",
+      "texture": "EF_RGM-79N_SilverHazeKai_Shield.png",
+      "bone": "LeftArm",
+      "order": 5.6,
+      "scale": 1,
+      "rotation": 25,
+      "offset": {
+        "x": -4,
+        "y": 8
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "RGM-79N_SilverHazeKai_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RGM-79N_SilverHazeKai_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RGM-79N_SilverHazeKai_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_HypeBazookaKaiR",
+      "texture": "EF_HypeBazookaKai.png",
+      "bone": "RightArm",
+      "order": 6,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 1,
+        "y": 8
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "RGM-79N_SilverHazeKai_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "scale": 1.1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/RGM_79N_SilverHazeKai__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RGM_79N_SilverHazeKai__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RGM_79N_SilverHazeKai__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/RGM_79N_SilverHazeKai__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/RGM_79N_SilverHazeKai__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/RGM_79N_SilverHazeKai__Common_Stun_A.json",
+    "Common_Guard": "../../animations/RGM_79N_SilverHazeKai__Common_Guard.json",
+    "Common_SemiAuto_Shoot_A": "../../animations/RGM_79N_SilverHazeKai__Common_SemiAuto_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A_L": "../../animations/RGM_79N_SilverHazeKai__Common_SemiAuto_Shoot_A_L.json",
+    "Common_Single_DoubleShoot_A": "../../animations/RGM_79N_SilverHazeKai__Common_Single_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_B_L.json",
+    "Common_Melee_F": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_F.json",
+    "Common_Melee_F_L": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_F_L.json",
+    "Common_Melee_TwoHanded_A": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_TwoHanded_A.json",
+    "Common_Melee_TwoHanded_A_L": "../../animations/RGM_79N_SilverHazeKai__Common_Melee_TwoHanded_A_L.json",
+    "Common_FullAuto_Shoot_A": "../../animations/RGM_79N_SilverHazeKai__Common_FullAuto_Shoot_A.json",
+    "Common_FullAuto_Shoot_A_L": "../../animations/RGM_79N_SilverHazeKai__Common_FullAuto_Shoot_A_L.json",
+    "Common_FullAuto_Shoot_DoubleShoot_A": "../../animations/RGM_79N_SilverHazeKai__Common_FullAuto_Shoot_DoubleShoot_A.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/RGM_79N_SilverHazeKai__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 35500,
+    "en": 900,
+    "move": 8,
+    "mobility": 140,
+    "cost": 625,
+    "counterLimit": 1,
+    "accuracy": 140,
+    "partStructuralStrength": 125,
+    "partsBreakable": true,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "sensors": {
+      "sight": 10,
+      "radar": 12,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "actionPoints": 11,
+    "speed": 130
+  },
+  "attackBonuses": {
+    "melee": 40,
+    "shooting": 40,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 10,
+      "flat": 150
+    },
+    "shell": {
+      "percent": 15,
+      "flat": 150
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 250
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 15
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 6000,
+    "blockChance": 0.55,
+    "coverage": 0.75,
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 35
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 35
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 175
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 25
+      }
+    },
+    "requiredParts": [
+      "leftArm"
+    ]
+  },
+  "sourceStats": {
+    "hp": 28500,
+    "walkSpeed": 0.75,
+    "boostSpeed": 1.85,
+    "turnSpeed": 2.5,
+    "reaction": 140,
+    "shooting": 140,
+    "melee": 140,
+    "nativeTags": [
+      "RGM_79N",
+      "Unit",
+      "MS",
+      "EFSF",
+      "0083",
+      "UC"
+    ],
+    "nativeSkills": [],
+    "accuracy": 140,
+    "partStructuralStrength": 125,
+    "enBeforeReduction": 900,
+    "enCapacityMultiplier": 1,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 24,
+      "radar": 432,
+      "antiDetection": 0
+    },
+    "balanceStatus": "native-level",
+    "unitLevel": 2500,
+    "tacticalMoveBeforeBonus": 7,
+    "v17BaseHp": 28500,
+    "technologyEra": "UC_0087_T1",
+    "importedTechPage": 1,
+    "actionTurnSpeed": 2.5,
+    "mobilityMoveTarget": 8,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.55,
+      "boostSpeed": 1.45,
+      "turnSpeed": 2.2,
+      "reaction": 0,
+      "shooting": 100,
+      "melee": 100,
+      "initialization": "unitCategory=2, unitLevel=5,  baseHpMax=7250, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.55, baseTurnSpeed=2.2, baseHeight=1, baseMass=1500, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.45, boostTurnSpeed=2.0, boostOverHeatMax=75, boostCoolDownSpeed=1.5,   baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=100, baseCqbLevel=100,    baseShellDef=20, baseBeamDef=20, baseCqbDef=20, baseDpDef=25, baseMoraleDef=25, baseSpDef=25,  shieldMax=2000, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=100, cliftAdaptability=80, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=100, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=10, slgAttackRange=150"
+    },
+    "referenceUnits": {
+      "stats": "RGM_79N",
+      "handling": "RGM_79N",
+      "shield": "RGM_79N"
+    },
+    "technologyWeight": 3,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 1
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "吉姆特装型［银色霞改］",
+  "localization": {
+    "zh": {
+      "name": "吉姆特装型［银色霞改］"
+    },
+    "en": {
+      "name": "GM Custom [Silver Haze Kai]"
+    },
+    "ja": {
+      "name": "ジム・カスタム［シルバーヘイズ改］"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0087_T1"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_HypeBazookaKai": {
+      "ref": "Duel_RGM_79N_SilverHazeKai_EF_HypeBazookaKai__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/Bazooka_1.png",
+          "scale": 1,
+          "speed": 8.5,
+          "nativeSpeed": 8.5,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Bazooka_1.png",
+          "presentationSha256": "be27b54724d435fac42e67ca9a3d8def2586fe3c1304ded9fe5230878e222cc6"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_HypeBazookaKai.gw",
+          "barrels": [
+            {
+              "id": "EF_HypeBazookaKai",
+              "x": 9,
+              "y": 17
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_HypeBazookaKaiR",
+              "point": {
+                "x": -1.1764705882352935,
+                "y": -10.588235294117647
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_BeamJavelin_SilverHazeKai": {
+      "ref": "Duel_RGM_79N_SilverHazeKai_EF_BeamJavelin_SilverHazeKai__lv2",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamJavelin_SilverHazeKai.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamJavelin",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_BeamJavelinR",
+              "point": {
+                "x": -12.19103984420536,
+                "y": 19.739558061295824
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_ArmMG": {
+      "ref": "Duel_RGM_79N_SilverHazeKai_EF_ArmMG__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/MG_1.png",
+          "scale": 1,
+          "speed": 14,
+          "nativeSpeed": 14,
+          "forwardOffset": 0,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/MG_1.png",
+          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c"
+        },
+        "requiredParts": [
+          "leftArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_ArmMG.gw",
+          "barrels": [
+            {
+              "id": "EF_ArmMG",
+              "x": 10,
+              "y": 12
+            },
+            {
+              "id": "EF_ArmMG_L",
+              "x": -11,
+              "y": 12
+            }
+          ],
+          "entry": "action_Weapon2"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": 1,
+                "y": 12
+              }
+            },
+            {
+              "bone": "LeftArm",
+              "offset": {
+                "x": -2,
+                "y": 12
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "PursueAttackUp",
+      "status": "review",
+      "source": "Template/Unit/Skills/PursueAttackUp.gw",
+      "name": "PursueAttackUp"
+    },
+    {
+      "id": "Annihilator",
+      "status": "review",
+      "source": "Template/Unit/Skills/Annihilator.gw",
+      "name": "Annihilator"
+    },
+    {
+      "id": "MobilityUp",
+      "status": "review",
+      "source": "Template/Unit/Skills/MobilityUp.gw",
+      "name": "MobilityUp"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 0,
+      "weapons": [
+        "EF_HypeBazookaKai",
+        "EF_BeamJavelin_SilverHazeKai",
+        "EF_ArmMG"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      }
+    }
+  ],
+  "iconReference": {
+    "unitId": "RGM_79N",
+    "icon": "RGM_79N.png",
+    "badge": "SH",
+    "placement": "bottom-left"
+  }
+}

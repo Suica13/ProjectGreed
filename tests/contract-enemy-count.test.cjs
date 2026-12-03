@@ -13,7 +13,7 @@ test('initial quota normalization receives all configured formations',()=>{
 test('reinforcement count quotas remain private and reset per game',()=>{
  const room={settings:{sweepDifficulty:6},game:{}},formation={models:[{},{},{}]};
  const selected=Array.from({length:64},()=>F.selectCount(room,[formation],true).length);
- assert.equal(selected.reduce((a,b)=>a+b,0),36);
+ assert.equal(selected.reduce((a,b)=>a+b,0),18);
  const other={settings:room.settings,game:{}};assert.equal(F.selectCount(other,[formation],true).length,selected[0]);
  assert.deepEqual(Object.keys(room.game),[]);
 });
@@ -28,9 +28,9 @@ test('N6-N10 lower event budgets across eras while pressure still grows',()=>{
   }
  }
 });
-test('all reinforcement tiers retain 75 percent of their previous quota over whole squads',()=>{
+test('all event reinforcement tiers halve the previous quota over whole squads',()=>{
  for(let n=1;n<=10;n++){
   const room={settings:{sweepDifficulty:n},game:{}},formations=Array.from({length:64},()=>({models:Array(4).fill({})}));
-  assert.equal(F.selectCount(room,formations,true).length,64*F.countScale(n)*.75);
+  assert.equal(F.selectCount(room,formations,true).length,64*F.countScale(n)*.75*.5);
  }
 });

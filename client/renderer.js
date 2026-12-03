@@ -1280,6 +1280,7 @@ const SpriteRenderer = (() => {
           ...[...ids].flatMap((id) =>
             ART.models[id].weapons.flatMap((weapon) => [
               weapon.projectile?.asset,
+              ...(weapon.projectile?.muzzleVariants || []).map(variant => variant.asset),
               ...(weapon.projectile?.sequence?.segments || []).map(segment => segment.asset),
               weapon.projectile?.container?.closedAsset,
               weapon.projectile?.container?.openAsset,

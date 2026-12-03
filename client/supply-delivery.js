@@ -24,7 +24,7 @@ window.ContainerTexture = (() => {
   });
   atlas.src="__CONTAINER_ATLAS__";
   ready.catch(error=>console.error(error));
-  return {get:(color="cargo-yellow")=>cache.get(color),ready};
+  return {get:(color="cargo-yellow")=>cache.get(color.split("-").slice(0,2).join("-")),ready};
 })();
 window.SupplyDelivery = (() => {
   function sprite(modelId, { angle = 210, shooting = false, flying = false, pixelRatio = 1 } = {}) {
@@ -135,7 +135,7 @@ window.SupplyDelivery = (() => {
         stage.hidden = status.hidden = true;
         rewardPanel.hidden = false;
         close.textContent = I18n.text("关闭");
-        if (!revealOnly) sound("researchSound");
+        if (!revealOnly) sound(premium ? "supplyRareRewardSound" : "supplyRewardSound");
         done.focus({ preventScroll: true });
         dialog.scrollTop = 0;
       };
@@ -170,7 +170,7 @@ window.SupplyDelivery = (() => {
         if (!active) return;
         setPhase("flying");
         dialog.classList.add("is-delivering");
-        sound("moveSound");
+        sound("supplyDrawSound");
         const dropAt = window.matchMedia("(max-width:720px)").matches ? 1320 : 1480;
         later(() => {
           setPhase("dropping");

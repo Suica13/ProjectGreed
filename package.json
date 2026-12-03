@@ -1,8 +1,8 @@
 {
   "name": "projectgreed",
-  "version": "0.175.0",
+  "version": "0.176.0",
   "private": true,
-  "description": "ProjectGreed V175 turn-based tactical game",
+  "description": "ProjectGreed V176 turn-based tactical game",
   "engines": {
     "node": ">=22"
   },

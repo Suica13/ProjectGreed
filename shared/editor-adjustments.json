@@ -778,7 +778,7 @@
       "/shield/defenses/melee/flat": 165,
       "/shield/defenses/dp/percent": 11,
       "/shield/defenses/dp/flat": 28,
-      "/stats/cost": 1000,
+      "/stats/cost": 250,
       "/stats/sensors/sight": 2,
       "/stats/sensors/radar": 2,
       "/defenses/sp/flat": 500,
@@ -834,6 +834,129 @@
     },
     "RGM_89": {
       "/weapons/EF_RGM_89_ShieldMS/damageComponents/shell": 1687.5
+    },
+    "FA_78_1B": {
+      "/stats/move": 1,
+      "/stats/mobility": 35,
+      "/stats/accuracy": 20,
+      "/stats/speed": 25,
+      "/attackBonuses/melee": 20,
+      "/attackBonuses/shooting": 20,
+      "/weapons/Common_Cannon_FA_78_1B/damagePerShot": 1812.5,
+      "/weapons/Common_Cannon_FA_78_1B/damageComponents/shell": 1812.5,
+      "/weapons/EF_FA_78_1B_MS/damagePerShot": 50,
+      "/weapons/EF_FA_78_1B_MS/damageComponents/shell": 50,
+      "/weapons/EF_FA_78_1B_LMS/damagePerShot": 375,
+      "/weapons/EF_FA_78_1B_LMS/damageComponents/shell": 375,
+      "/weapons/EF_FA_78_1B_MoveShoot/damagePerShot": 350,
+      "/weapons/EF_FA_78_1B_MoveShoot/damageComponents/shell": 350,
+      "/weapons/EF_FA_78_1B_MoveShoot/attackRounds": 1
+    },
+    "FA_78NT_1": {
+      "/stats/hp": 6500,
+      "/stats/mobility": -20,
+      "/stats/cost": 250,
+      "/stats/accuracy": -5,
+      "/stats/speed": 15,
+      "/stats/shellFinalResistance": 25,
+      "/attackBonuses/melee": 25,
+      "/attackBonuses/shooting": 10,
+      "/weapons/EF_FA_78_1_BR/damagePerShot": 1875,
+      "/weapons/EF_FA_78_1_BR/damageComponents/beam": 1875,
+      "/weapons/EF_BeamSaber_Lv2/damagePerShot": 2812.5,
+      "/weapons/EF_BeamSaber_Lv2/damageComponents/melee": 1875,
+      "/weapons/EF_BeamSaber_Lv2/damageComponents/meleeBeam": 937.5,
+      "/weapons/EF_RX_78_NT_1_ArmMG/damageComponents/shell": -187.5,
+      "/weapons/EF_RX_78_NT_1_ArmMG/damageComponents/shellAP": 187.5,
+      "/weapons/FullArmamentSalvo/en": 400,
+      "/weapons/FullArmamentSalvo/damagePerShot": 8408.6538461538,
+      "/weapons/FullArmamentSalvo/damageComponents/shell": 8408.6538461538,
+      "/weapons/FullArmamentSalvo/attack/steps/2/damageComponents/beam": 3822.1153846154,
+      "/weapons/FullArmamentSalvo/attack/steps/3/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/4/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/5/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/6/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/8/damageComponents/beam": 3822.1153846154,
+      "/weapons/FullArmamentSalvo/attack/steps/9/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/10/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/11/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/12/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/14/damageComponents/beam": 3822.1153846154,
+      "/weapons/FullArmamentSalvo/attack/steps/15/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/16/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/17/damageComponents/shell": 955.52884615385,
+      "/weapons/FullArmamentSalvo/attack/steps/18/damageComponents/shell": 955.52884615385
+    },
+    "FA_78_2": {
+      "/stats/hp": 5000,
+      "/weapons/EF_FA_78_2_BeamCannon/damagePerShot": 2950,
+      "/weapons/EF_FA_78_2_BeamCannon/damageComponents/beam": 1806.1224489796,
+      "/weapons/EF_FA_78_2_BeamCannon/damageComponents/beamAP": 1143.8775510204,
+      "/weapons/EF_FA_78_2_FrameLauncher_MG/damagePerShot": 100,
+      "/weapons/EF_FA_78_2_FrameLauncher_MG/damageComponents/shell": 66.666666666667,
+      "/weapons/EF_FA_78_2_FrameLauncher_MG/damageComponents/shellAP": 33.333333333333
+    },
+    "RX_78GP01_Aqua": {
+      "/stats/hp": 19000,
+      "/stats/en": -50,
+      "/stats/move": -2,
+      "/stats/mobility": 25,
+      "/stats/cost": -125,
+      "/stats/speed": 60,
+      "/stats/partStructuralStrength": 30,
+      "/attackBonuses/melee": 20,
+      "/attackBonuses/shooting": 30,
+      "/shield/hp": 15000,
+      "/weapons/EF_AquaMissileLauncher/attack/steps/7/damageComponents/shell": 2625,
+      "/weapons/EF_AquaMissileLauncher/attack/steps/8/damageComponents/shell": 2625,
+      "/weapons/EF_AquaMissileLauncher/attack/steps/10/damageComponents/shell": 2625,
+      "/weapons/EF_AquaMissileLauncher/attack/steps/12/damageComponents/shell": 2625,
+      "/weapons/EF_AquaMissileLauncher/damagePerShot": 937.5,
+      "/weapons/EF_AquaMissileLauncher/damageComponents/shell": 937.5,
+      "/weapons/EF_RAG_79_ShoulderMS/damagePerShot": 843.75,
+      "/weapons/EF_RAG_79_ShoulderMS/damageComponents/shell": 843.75
+    },
+    "MS_09F_BR": {
+      "/stats/hp": 10000,
+      "/stats/mobility": 10,
+      "/stats/cost": 550,
+      "/stats/accuracy": 10,
+      "/attackBonuses/melee": 15,
+      "/attackBonuses/shooting": 15,
+      "/weapons/ZN_Minigun/damagePerShot": 84.375,
+      "/weapons/ZN_Minigun/damageComponents/shell": 84.375,
+      "/weapons/ZN_MS_09F_BR_BodyMS/damagePerShot": 700.78125,
+      "/weapons/ZN_MS_09F_BR_BodyMS/damageComponents/shell": 700.78125,
+      "/weapons/ZN_ChestBeamGun/damagePerShot": 750,
+      "/weapons/ZN_ChestBeamGun/damageComponents/beam": 750,
+      "/weaponKits/0/cost": -25
+    },
+    "RGM_79Powered": {
+      "/stats/hp": 15000,
+      "/stats/mobility": 15,
+      "/stats/speed": 15,
+      "/attackBonuses/melee": 5,
+      "/attackBonuses/shooting": 5
+    },
+    "RGM_79G": {
+      "/weapons/EF_BeamGun/damagePerShot": 1125,
+      "/weapons/EF_BeamGun/damageComponents/beam": 1125
+    },
+    "RGM_79G_Space": {
+      "/weapons/EF_BeamGun/damagePerShot": 1125,
+      "/weapons/EF_BeamGun/damageComponents/beam": 1125
+    },
+    "RGM_79GL": {
+      "/weapons/EF_BeamGun/damagePerShot": 1125,
+      "/weapons/EF_BeamGun/damageComponents/beam": 1125
+    },
+    "RGM_79G_EarlyDeployment": {
+      "/weapons/EF_BeamGun/damagePerShot": 1125,
+      "/weapons/EF_BeamGun/damageComponents/beam": 1125
+    },
+    "RX_78GP00": {
+      "/weapons/EF_BeamGun/damagePerShot": 1125,
+      "/weapons/EF_BeamGun/damageComponents/beam": 1125
     }
   },
   "weapons": {

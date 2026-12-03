@@ -25,78 +25,79 @@
       "MS.png": "textures/MS.png",
       "Boost_1.png": "textures/Boost_1.png",
       "BoostReversing_1.png": "textures/BoostReversing_1.png",
-      "TB_RenderedIcon.png": "textures/TB_RenderedIcon.png"
+      "TB_RenderedIcon.png": "textures/TB_RenderedIcon.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
     },
-    "icon": "TB_RenderedIcon.png"
+    "icon": "ReferenceIcon.svg"
   },
   "skeleton": {
     "Pelvis": {
-      "x": 0.0,
+      "x": 0,
       "y": -0.5
     },
     "Body": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "LeftArm": {
-      "x": -9.0,
-      "y": 0.0
+      "x": -9,
+      "y": 0
     },
     "RightArm": {
-      "x": 9.0,
-      "y": 0.0
+      "x": 9,
+      "y": 0
     },
     "LeftShoulder": {
-      "x": -9.0,
-      "y": 0.0
+      "x": -9,
+      "y": 0
     },
     "RightShoulder": {
-      "x": 9.0,
-      "y": 0.0
+      "x": 9,
+      "y": 0
     },
     "LeftWeapon": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "RightWeapon": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "Attachment12": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "Attachment13": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "Head": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "Eye": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0,
+      "y": 0
     },
     "LeftFoot": {
-      "x": -6.0,
-      "y": 0.0,
-      "endDirOffset": -8.0
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
     },
     "LeftLeg": {
-      "x": -6.0,
-      "y": 0.0,
-      "endDirOffset": -8.0
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
     },
     "RightFoot": {
-      "x": 6.0,
-      "y": 0.0,
-      "endDirOffset": 8.0
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
     },
     "RightLeg": {
-      "x": 6.0,
-      "y": 0.0,
-      "endDirOffset": 8.0
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
     }
   },
   "layers": [
@@ -104,56 +105,56 @@
       "name": "LeftFoot",
       "texture": "MS-06F_TB_FootL_1.png",
       "bone": "LeftFoot",
-      "order": 1.0,
+      "order": 1,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "RightFoot",
       "texture": "MS-06F_TB_FootR_1.png",
       "bone": "RightFoot",
-      "order": 1.0,
+      "order": 1,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "LeftLeg",
       "texture": "MS-06F_TB_LegL_1.png",
       "bone": "LeftLeg",
-      "order": 2.0,
+      "order": 2,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "RightLeg",
       "texture": "MS-06F_TB_LegR_1.png",
       "bone": "RightLeg",
-      "order": 2.0,
+      "order": 2,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "Boost",
       "texture": "Boost_1.png",
       "bone": "Body",
-      "order": 4.0,
-      "scale": 2.0,
+      "order": 4,
+      "scale": 2,
       "offset": {
         "x": -2.5,
-        "y": -9.0
+        "y": -9
       },
       "scaleY": 1.5,
-      "rotation": 0.0,
+      "rotation": 0,
       "alpha": 0.75,
-      "frames": 3.0,
+      "frames": 3,
       "frameFps": 12,
       "frame": 0,
       "visibleWhen": {
@@ -165,16 +166,16 @@
       "name": "BoostReversing",
       "texture": "BoostReversing_1.png",
       "bone": "Body",
-      "order": 4.0,
-      "scale": 2.0,
+      "order": 4,
+      "scale": 2,
       "offset": {
         "x": -2.5,
-        "y": -14.0
+        "y": -14
       },
       "scaleY": 1.5,
-      "rotation": 0.0,
+      "rotation": 0,
       "alpha": 0.75,
-      "frames": 3.0,
+      "frames": 3,
       "frameFps": 12,
       "frame": 0,
       "visibleWhen": {
@@ -186,30 +187,30 @@
       "name": "Crotch",
       "texture": "MS-06F_TB_Crotch_1.png",
       "bone": "Pelvis",
-      "order": 5.0,
+      "order": 5,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "ArmL",
       "texture": "MS-06F_TB_ArmL_1.png",
       "bone": "LeftArm",
-      "order": 5.0,
+      "order": 5,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "ArmR",
       "texture": "MS-06F_TB_ArmR_1.png",
       "bone": "RightArm",
-      "order": 5.0,
+      "order": 5,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -218,10 +219,10 @@
       "bone": "RightArm",
       "order": 5.5,
       "scale": 0.9,
-      "rotation": 0.0,
+      "rotation": 0,
       "offset": {
-        "x": 2.0,
-        "y": 10.0
+        "x": 2,
+        "y": 10
       },
       "visibleWhen": {
         "weaponDisplayIndex": 0
@@ -233,10 +234,10 @@
       "bone": "RightWeapon",
       "order": 5.5,
       "scale": 0.85,
-      "rotation": -45.0,
+      "rotation": -45,
       "offset": {
-        "x": 10.0,
-        "y": 20.0
+        "x": 10,
+        "y": 20
       },
       "visibleWhen": {
         "weaponDisplayIndex": 1
@@ -246,42 +247,42 @@
       "name": "Body",
       "texture": "MS-06F_TB_Body_1.png",
       "bone": "Body",
-      "order": 6.0,
+      "order": 6,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "ShoulderL",
       "texture": "MS-06F_TB_ShoulderL_1.png",
       "bone": "LeftShoulder",
-      "order": 6.0,
+      "order": 6,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "ShoulderR",
       "texture": "MS-06F_TB_ShoulderR_1.png",
       "bone": "RightShoulder",
-      "order": 6.0,
+      "order": 6,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       }
     },
     {
       "name": "BackArmL",
       "texture": "MS-06F_TB_BackArmL_1.png",
       "bone": "Body",
-      "order": 6.0,
-      "scale": 1.0,
-      "rotation": 0.0,
+      "order": 6,
+      "scale": 1,
+      "rotation": 0,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       },
       "visibleWhen": {
         "weaponDisplayIndex": 2
@@ -291,12 +292,12 @@
       "name": "BackArmR",
       "texture": "MS-06F_TB_BackArmR_1.png",
       "bone": "Body",
-      "order": 6.0,
-      "scale": 1.0,
-      "rotation": 0.0,
+      "order": 6,
+      "scale": 1,
+      "rotation": 0,
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 0,
+        "y": 0
       },
       "visibleWhen": {
         "weaponDisplayIndex": 2
@@ -308,10 +309,10 @@
       "bone": "RightArm",
       "order": 6.5,
       "scale": 0.9,
-      "rotation": 0.0,
+      "rotation": 0,
       "offset": {
-        "x": 4.0,
-        "y": -5.0
+        "x": 4,
+        "y": -5
       },
       "visibleWhen": {
         "weaponDisplayIndex": 2
@@ -323,11 +324,11 @@
       "bone": "LeftArm",
       "order": 6.5,
       "scale": 0.9,
-      "scaleX": -1.0,
-      "rotation": 0.0,
+      "scaleX": -1,
+      "rotation": 0,
       "offset": {
-        "x": -4.0,
-        "y": -5.0
+        "x": -4,
+        "y": -5
       },
       "visibleWhen": {
         "weaponDisplayIndex": 2
@@ -337,10 +338,10 @@
       "name": "Head",
       "texture": "MS-06F_TB_Head_1.png",
       "bone": "Head",
-      "order": 7.0,
+      "order": 7,
       "offset": {
         "x": -0.5,
-        "y": 0.0
+        "y": 0
       },
       "visibleWhen": {
         "visorClosed": false
@@ -378,7 +379,8 @@
     "Common_Melee_B_L": "../../animations/MS_06F_TB__Common_Melee_B_L.json",
     "Common_Melee_F": "../../animations/MS_06F_TB__Common_Melee_F.json",
     "Common_Melee_F_L": "../../animations/MS_06F_TB__Common_Melee_F_L.json",
-    "ImportedIdle": "../../animations/ImportedIdle.json"
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/MS_06F_TB__ProjectIdle.json"
   },
   "stats": {
     "hp": 27500,
@@ -499,13 +501,13 @@
     "actionTurnSpeed": 1.5,
     "mobilityMoveTarget": 6,
     "nativeDuel": {
-      "hp": 1000.0,
+      "hp": 1000,
       "walkSpeed": 0.5,
-      "boostSpeed": 1.0,
+      "boostSpeed": 1,
       "turnSpeed": 1.25,
       "reaction": 0,
-      "shooting": 105.0,
-      "melee": 100.0,
+      "shooting": 105,
+      "melee": 100,
       "initialization": "unitCategory=1, unitLevel=3,  baseHpMax=5525, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.5, baseTurnSpeed=1.25, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.0, boostTurnSpeed=1, boostOverHeatMax=60, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=105, baseCqbLevel=100,  baseShellDef=10, baseBeamDef=10, baseCqbDef=0, baseDpDef=10, baseMoraleDef=10, baseSpDef=10,  shieldMax=0, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=80, cliftAdaptability=80, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=120, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=7.5, slgAttackRange=150"
     },
     "referenceUnits": {
@@ -520,7 +522,7 @@
     "shield": false,
     "mapScale": 1,
     "battleScale": 1,
-    "idle": "ImportedIdle",
+    "idle": "ProjectIdle",
     "move": "OnMovingBoost",
     "stagger": "Common_Stagger_A",
     "dodge": "ImportedIdle",
@@ -563,9 +565,9 @@
         "hit": 100,
         "sourceHit": 100,
         "clip": "Common_SemiAuto_Shoot_A",
-        "damagePerShot": 500.0,
+        "damagePerShot": 500,
         "damageComponents": {
-          "shell": 500.0
+          "shell": 500
         },
         "attack": {
           "steps": [
@@ -595,12 +597,13 @@
         "partBreakModifier": 1,
         "projectile": {
           "texture": "../../projectiles/Bazooka_1.png",
-          "scale": 1.0,
+          "scale": 1,
           "speed": 7.5,
           "nativeSpeed": 7.5,
-          "rotation": 0.0,
+          "rotation": 0,
           "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/Bazooka_1.png",
-          "presentationSha256": "be27b54724d435fac42e67ca9a3d8def2586fe3c1304ded9fe5230878e222cc6"
+          "presentationSha256": "be27b54724d435fac42e67ca9a3d8def2586fe3c1304ded9fe5230878e222cc6",
+          "forwardOffset": 0
         },
         "sound": {
           "file": "../../sounds/TB_Bazooka_1.ogg",
@@ -612,11 +615,14 @@
           "ground": 1,
           "space": 1
         },
+        "muzzleEffects": [
+          "Duel_MS_06F_TB_Fire_BZ_1"
+        ],
         "nativePayload": {
-          "DpDamage": 325.0,
-          "ShellDamage": 500.0,
+          "DpDamage": 325,
+          "ShellDamage": 500,
           "ProjectileSpeed": 7.5,
-          "ProjectileLife": 100.0
+          "ProjectileLife": 100
         },
         "antiSize": {
           "small": {
@@ -639,7 +645,7 @@
           "firingEvents": 1,
           "projectiles": 1,
           "secondaryProjectiles": 0,
-          "declaredEnergy": 0.0,
+          "declaredEnergy": 0,
           "energyMode": "perVolley",
           "energyPerEmission": 0,
           "energy": 0,
@@ -673,8 +679,8 @@
           "barrels": [
             {
               "id": "ZN_270mmBazooka",
-              "x": 10.0,
-              "y": 20.0
+              "x": 10,
+              "y": 20
             }
           ],
           "entry": "action_Weapon0"
@@ -706,10 +712,10 @@
       "overrides": {
         "hit": 100,
         "sourceHit": 100,
-        "damagePerShot": 900.0,
+        "damagePerShot": 900,
         "damageComponents": {
-          "melee": 600.0,
-          "meleeShell": 300.0
+          "melee": 600,
+          "meleeShell": 300
         },
         "attack": {
           "steps": [
@@ -749,11 +755,11 @@
           "space": 1
         },
         "nativePayload": {
-          "DpDamage": 1000.0,
-          "CqbDamage": 600.0,
-          "CqbShellDamage": 300.0,
-          "ProjectileSpeed": 5.0,
-          "ProjectileLife": 10.0
+          "DpDamage": 1000,
+          "CqbDamage": 600,
+          "CqbShellDamage": 300,
+          "ProjectileSpeed": 5,
+          "ProjectileLife": 10
         },
         "antiSize": {
           "small": {
@@ -776,7 +782,7 @@
           "firingEvents": 1,
           "projectiles": 1,
           "secondaryProjectiles": 0,
-          "declaredEnergy": 0.0,
+          "declaredEnergy": 0,
           "energyMode": "perVolley",
           "energyPerEmission": 0,
           "energy": 0,
@@ -810,8 +816,8 @@
           "barrels": [
             {
               "id": "ZN_HeatHawk",
-              "x": 0.0,
-              "y": 0.0
+              "x": 0,
+              "y": 0
             }
           ],
           "entry": "action_Weapon1"
@@ -845,9 +851,9 @@
       "ref": "ZN_120mmMG__lv2",
       "overrides": {
         "clip": "Common_Single_DoubleShoot_A",
-        "damagePerShot": 60.0,
+        "damagePerShot": 60,
         "damageComponents": {
-          "shell": 60.0
+          "shell": 60
         },
         "attack": {
           "steps": [
@@ -866,7 +872,7 @@
               "requiredParts": [
                 "rightArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "shots": 1,
@@ -875,7 +881,7 @@
               "requiredParts": [
                 "leftArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "shots": 1,
@@ -893,7 +899,7 @@
               "requiredParts": [
                 "leftArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "shots": 1,
@@ -911,7 +917,7 @@
               "requiredParts": [
                 "leftArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "shots": 1,
@@ -929,7 +935,7 @@
               "requiredParts": [
                 "leftArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "shots": 1,
@@ -947,7 +953,7 @@
               "requiredParts": [
                 "leftArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "shots": 1,
@@ -965,7 +971,7 @@
               "requiredParts": [
                 "leftArm"
               ],
-              "delay": 0.0
+              "delay": 0
             },
             {
               "delay": 0.2
@@ -975,12 +981,13 @@
         },
         "projectile": {
           "texture": "../../projectiles/MG_1.png",
-          "scale": 1.0,
-          "speed": 10.0,
-          "nativeSpeed": 10.0,
-          "rotation": 0.0,
+          "scale": 1,
+          "speed": 10,
+          "nativeSpeed": 10,
+          "rotation": 0,
           "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/MG_1.png",
-          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c"
+          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c",
+          "forwardOffset": 0
         },
         "sound": {
           "file": "../../sounds/TB_MachineGun_1.ogg",
@@ -993,14 +1000,14 @@
           "space": 1
         },
         "muzzleEffects": [
-          "MG_Fire_1",
-          "MG_Fire_1"
+          "Duel_MS_06F_TB_Fire_MG",
+          "Duel_MS_06F_TB_Fire_MG"
         ],
         "nativePayload": {
-          "DpDamage": 25.0,
-          "ShellDamage": 60.0,
-          "ProjectileSpeed": 10.0,
-          "ProjectileLife": 100.0
+          "DpDamage": 25,
+          "ShellDamage": 60,
+          "ProjectileSpeed": 10,
+          "ProjectileLife": 100
         },
         "antiSize": {
           "small": {
@@ -1018,12 +1025,12 @@
           "entry": "action_Weapon2",
           "cooldown": 0,
           "duration": 1.075,
-          "firstShot": 0.0,
+          "firstShot": 0,
           "lastShot": 0.875,
           "firingEvents": 12,
           "projectiles": 12,
           "secondaryProjectiles": 0,
-          "declaredEnergy": 0.0,
+          "declaredEnergy": 0,
           "energyMode": "perVolley",
           "energyPerEmission": 0,
           "energy": 0,
@@ -1050,13 +1057,13 @@
           "barrels": [
             {
               "id": "ZN_120mmMG_D_TB",
-              "x": 13.0,
-              "y": 10.0
+              "x": 13,
+              "y": 10
             },
             {
               "id": "ZN_120mmMG_D_TB_L",
-              "x": -13.0,
-              "y": 10.0
+              "x": -13,
+              "y": 10
             }
           ],
           "entry": "action_Weapon2"
@@ -1159,5 +1166,11 @@
       ],
       "fireMode": "simultaneous"
     }
-  ]
+  ],
+  "iconReference": {
+    "unitId": "MS_06F2",
+    "icon": "MS_06F2.png",
+    "badge": "TB",
+    "placement": "bottom-left"
+  }
 }

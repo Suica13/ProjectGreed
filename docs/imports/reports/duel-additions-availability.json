@@ -1,0 +1,419 @@
+[
+  {
+    "id": "FA_78_1B",
+    "reference": "FA_78_1",
+    "era": "UC_0079_T2",
+    "technology": [],
+    "license": {
+      "unitId": "FA_78_1B",
+      "faction": "EFSF",
+      "money": 3500,
+      "supplies": 4500,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/FA-78-1B/FA-78-1B.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "FA_78_1",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/FA_78_1.gw",
+          "action": "action_Produce_FA_78_1_StandardSquad",
+          "buildSeconds": 60,
+          "queueSeconds": 0,
+          "outputs": [
+            {
+              "unitId": "FA_78_1",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "FA_78_1B",
+            "quantity": 1,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 60,
+        "queueSeconds": 0
+      }
+    }
+  },
+  {
+    "id": "MS_09F_BR",
+    "reference": "MS_09F",
+    "era": "UC_0079_T2",
+    "technology": [],
+    "license": {
+      "unitId": "MS_09F_BR",
+      "faction": "ZEON",
+      "money": 650,
+      "supplies": 1000,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/MS-09F_BR/MS-09F_BR.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "MS_09F",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/ZEON_0079/Units/Land/MS_09F.gw",
+          "action": "action_Produce_MS_09F_MGSquad",
+          "buildSeconds": 60,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "MS_09F",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            },
+            {
+              "unitId": "MS_09F",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            },
+            {
+              "unitId": "MS_09F",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "MS_09F_BR",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 60,
+        "queueSeconds": 2
+      }
+    }
+  },
+  {
+    "id": "MS_09R_TB",
+    "reference": "MS_09R",
+    "era": "UC_0079_T1",
+    "technology": [],
+    "license": {
+      "unitId": "MS_09R_TB",
+      "faction": "ZEON",
+      "money": 650,
+      "supplies": 900,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/MS-09R_TB/MS-09R_TB.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "MS_09R",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/ZEON_0079/Units/Space/MS_09R.gw",
+          "action": "action_Produce_MS_09R_MGSquad",
+          "buildSeconds": 60,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "MS_09R",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            },
+            {
+              "unitId": "MS_09R",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            },
+            {
+              "unitId": "MS_09R",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "MS_09R_TB",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 60,
+        "queueSeconds": 2
+      }
+    }
+  },
+  {
+    "id": "MS_14A_TB",
+    "reference": "MS_14A",
+    "era": "UC_0079_T2",
+    "technology": [],
+    "license": {
+      "unitId": "MS_14A_TB",
+      "faction": "ZEON",
+      "money": 900,
+      "supplies": 1100,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/MS-14A_TB/MS-14A_TB.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "MS_14A",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/ZEON_0079/Units/Land/MS_14A.gw",
+          "action": "action_Produce_MS_14A_MGSquad",
+          "buildSeconds": 55,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "MS_14A",
+              "quantity": 1,
+              "equipmentIndex": 2,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:2"
+            },
+            {
+              "unitId": "MS_14A",
+              "quantity": 1,
+              "equipmentIndex": 2,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:2"
+            },
+            {
+              "unitId": "MS_14A",
+              "quantity": 1,
+              "equipmentIndex": 2,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:2"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "MS_14A_TB",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 55,
+        "queueSeconds": 2
+      }
+    }
+  },
+  {
+    "id": "RGC_80_TB",
+    "reference": "RGC_80",
+    "era": "UC_0079_T2",
+    "technology": [],
+    "license": {
+      "unitId": "RGC_80_TB",
+      "faction": "EFSF",
+      "availableFactions": [
+        "EFSF",
+        "AEUG",
+        "TITANS"
+      ],
+      "money": 750,
+      "supplies": 1100,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/RGC-80_TB/RGC-80_TB.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "RGC_80",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RGC_80.gw",
+          "action": "action_Produce_RGC_80_MGSquad",
+          "buildSeconds": 60,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "RGC_80",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            },
+            {
+              "unitId": "RGC_80",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            },
+            {
+              "unitId": "RGC_80",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "RGC_80_TB",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 60,
+        "queueSeconds": 2
+      }
+    }
+  },
+  {
+    "id": "RGM_79C_G__TB",
+    "reference": "RGM_79C",
+    "era": "UC_0079_T2",
+    "technology": [],
+    "license": {
+      "unitId": "RGM_79C_G__TB",
+      "faction": "EFSF",
+      "money": 550,
+      "supplies": 850,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79C[G]_TB/RGM-79C[G]_TB.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "RGM_79C",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RGM_79C.gw",
+          "action": "action_Produce_RGM_79C_StandardSquad",
+          "buildSeconds": 45,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "RGM_79C",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            },
+            {
+              "unitId": "RGM_79C",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            },
+            {
+              "unitId": "RGM_79C",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "RGM_79C_G__TB",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 45,
+        "queueSeconds": 2
+      }
+    }
+  },
+  {
+    "id": "RX_79_GS__TB",
+    "reference": "RX_79_G",
+    "era": "UC_0079_T1",
+    "technology": [],
+    "license": {
+      "unitId": "RX_79_GS__TB",
+      "faction": "EFSF",
+      "money": 2000,
+      "supplies": 1850,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[GS]_TB/RX-79[GS]_TB.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "RX_79_G",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RX_79_G.gw",
+          "action": "action_Produce_RX_79_G_StandardSquad",
+          "buildSeconds": 65,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "RX_79_G",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            },
+            {
+              "unitId": "RX_79_G",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            },
+            {
+              "unitId": "RX_79_G",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "RX_79_GS__TB",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 65,
+        "queueSeconds": 2
+      }
+    }
+  },
+  {
+    "id": "WorkLoader",
+    "reference": "Type61",
+    "era": "AD_2307_T1",
+    "technology": [],
+    "license": {
+      "unitId": "WorkLoader",
+      "faction": "EFSF",
+      "money": 150,
+      "supplies": 250,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/WorkLoader/WorkLoader.ini",
+        "action": "project-reference-adaptation",
+        "referenceUnit": "Type61",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/Type61.gw",
+          "action": "action_Produce_Type61_StandardSquad",
+          "buildSeconds": 30,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "Type61",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1001|EquipmentIndex:0"
+            },
+            {
+              "unitId": "Type61",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1001|EquipmentIndex:0"
+            },
+            {
+              "unitId": "Type61",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1001|EquipmentIndex:0"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "WorkLoader",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 30,
+        "queueSeconds": 2
+      }
+    }
+  }
+]

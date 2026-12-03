@@ -3555,6 +3555,233 @@
       "source": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78-7/HFA-78-3.ini",
       "nativeId": "HFA-78-3",
       "nativeCategory": 3
+    },
+    "AGX_04": {
+      "role": "raid",
+      "method": "native",
+      "source": "Units/SystemUnits/UnitCard/Single/AGX-04.ini",
+      "nativeId": "AGX-04",
+      "nativeCategory": 2
+    },
+    "FF_X_II_GP00": {
+      "role": "normal",
+      "method": "platform",
+      "source": "Aircraft,MediumUnit"
+    },
+    "MS_06F2_EFSF": {
+      "role": "general",
+      "method": "native-variant",
+      "source": "Units/SystemUnits/UnitCard/Single/MS-06F2.ini",
+      "nativeId": "MS-06F2",
+      "nativeCategory": 1
+    },
+    "RGM_79Powered": {
+      "role": "general",
+      "method": "native",
+      "source": "Units/SystemUnits/UnitCard/Single/RGM-79Powered.ini",
+      "nativeId": "RGM-79Powered",
+      "nativeCategory": 1
+    },
+    "RX_78GP00": {
+      "role": "support",
+      "method": "native",
+      "source": "Units/SystemUnits/UnitCard/Single/RX_78GP00.ini",
+      "nativeId": "RX_78GP00",
+      "nativeCategory": 3
+    },
+    "RX_78GP04G": {
+      "role": "support",
+      "method": "native",
+      "source": "Units/SystemUnits/UnitCard/Single/RX-78GP04G.ini",
+      "nativeId": "RX-78GP04G",
+      "nativeCategory": 3
+    },
+    "Type61A5_TroopCarrier": {
+      "role": "normal",
+      "method": "platform",
+      "source": "Tank,Vehicle,Transport,MediumUnit"
+    },
+    "RX_78GP01_Aqua": {
+      "role": "general",
+      "method": "native",
+      "source": "Units/SystemUnits/UnitCard/Single/RX-78GP01_Aqua.ini",
+      "nativeId": "RX-78GP01_Aqua",
+      "nativeCategory": 1
+    },
+    "FA_78NT_1": {
+      "role": "general",
+      "method": "override",
+      "source": "User balance request 2026-12-03",
+      "nativeId": "FA-78NT-1",
+      "nativeCategory": 3
+    },
+    "RX_78HMT": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78HMT/RX-78HMT.ini",
+      "nativeId": "RX-78HMT",
+      "nativeCategory": 2
+    },
+    "RX_78XX_CortesCustom": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78XX_CortesCustom/RX-78XX_CortesCustom.ini",
+      "nativeId": "RX-78XX_CortesCustom",
+      "nativeCategory": 2
+    },
+    "RX_78XX_SW": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-78XX_SW/RX-78XX_SW.ini",
+      "nativeId": "RX-78XX_SW",
+      "nativeCategory": 2
+    },
+    "RGM_79_G_SW": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79[G]SW/RGM-79[G]SW.ini",
+      "nativeId": "RGM-79[G]SW",
+      "nativeCategory": 3
+    },
+    "RX_79_G_SW": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[G]SW/RX-79[G]SW.ini",
+      "nativeId": "RX-79[G]SW",
+      "nativeCategory": 1
+    },
+    "RX_77_3D_SW": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77-3D_SW/RX-77-3D_SW.ini",
+      "nativeId": "RX-77-3D_SW",
+      "nativeCategory": 3
+    },
+    "MS_07B_VD": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-07B_VD/MS-07B_VD.ini",
+      "nativeId": "MS-07B_VD",
+      "nativeCategory": 1
+    },
+    "MS_14G_VD": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-14G_VD/MS-14G_VD.ini",
+      "nativeId": "MS-14G_VD",
+      "nativeCategory": 2
+    },
+    "RX_77D_WD": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77D_WD/RX-77D_WD.ini",
+      "nativeId": "RX-77D_WD",
+      "nativeCategory": 3
+    },
+    "RGM_79_WD": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79_WD/RGM-79_WD.ini",
+      "nativeId": "RGM-79_WD",
+      "nativeCategory": 1
+    },
+    "RGC_80_WD": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGC-80_WD/RGC-80_WD.ini",
+      "nativeId": "RGC-80_WD",
+      "nativeCategory": 3
+    },
+    "RGM_79SP2_WD": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79SP2_WD/RGM-79SP2_WD.ini",
+      "nativeId": "RGM-79SP2_WD",
+      "nativeCategory": 2
+    },
+    "RMS_179_SemiStriker": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RMS-179_SemiStriker/RMS-179_SemiStriker.ini",
+      "nativeId": "RMS-179_SemiStriker",
+      "nativeCategory": 2
+    },
+    "RX_77_G": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-77[G]/RX-77[G].ini",
+      "nativeId": "RX-77[G]",
+      "nativeCategory": 3
+    },
+    "RGM_79N_SilverHazeKai": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79N_SilverHazeKai/RGM-79N_SilverHazeKai.ini",
+      "nativeId": "RGM-79N_SilverHazeKai",
+      "nativeCategory": 2
+    },
+    "RAG_79_0096ver": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RAG-79/RAG-79.ini",
+      "nativeId": "RAG-79",
+      "nativeCategory": 1
+    },
+    "FA_78_1B": {
+      "role": "raid",
+      "method": "override",
+      "source": "User balance request 2026-12-03",
+      "nativeId": "FA-78-1B",
+      "nativeCategory": 3
+    },
+    "MS_09F_BR": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-09F_BR/MS-09F_BR.ini",
+      "nativeId": "MS-09F_BR",
+      "nativeCategory": 3
+    },
+    "MS_09R_TB": {
+      "role": "raid",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-09R_TB/MS-09R_TB.ini",
+      "nativeId": "MS-09R_TB",
+      "nativeCategory": 2
+    },
+    "MS_14A_TB": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-14A_TB/MS-14A_TB.ini",
+      "nativeId": "MS-14A_TB",
+      "nativeCategory": 1
+    },
+    "RGC_80_TB": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGC-80_TB/RGC-80_TB.ini",
+      "nativeId": "RGC-80_TB",
+      "nativeCategory": 3
+    },
+    "RGM_79C_G__TB": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RGM-79C[G]_TB/RGM-79C[G]_TB.ini",
+      "nativeId": "RGM-79C[G]_TB",
+      "nativeCategory": 1
+    },
+    "RX_79_GS__TB": {
+      "role": "general",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[GS]_TB/RX-79[GS]_TB.ini",
+      "nativeId": "RX-79[GS]_TB",
+      "nativeCategory": 1
+    },
+    "WorkLoader": {
+      "role": "support",
+      "method": "native",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/WorkLoader/WorkLoader.ini",
+      "nativeId": "WorkLoader",
+      "nativeCategory": 3
     }
   }
 }

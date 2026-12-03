@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "weaponAliases": {
     "EF_BeamSaber_BF": "EF_BeamSaber_BF_B",
-    "EF_BeamSaber_Double_DBDF": "EF_BeamSaber_Double_DBDF_Yellow"
+    "EF_BeamSaber_Double_DBDF": "EF_BeamSaber_Double_DBDF_Yellow",
+    "ZN_HeatSword_AF": "ZN_HeatSword_AF_A",
+    "ZN_TwinBeamSword_AF": "ZN_TwinBeamSword_AF_A"
   },
   "referenceUnits": {
     "GN_001": "RX_121_1_FF_X29A",

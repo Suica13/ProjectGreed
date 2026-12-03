@@ -696,7 +696,7 @@
               "delay": 0.45
             },
             {
-              "delay": 1.0
+              "delay": 1
             }
           ],
           "startAnimation": "Common_Push_A"
@@ -971,24 +971,26 @@
         "ja": {
           "name": "90mmマシンガン装備"
         }
-      }
+      },
+      "conversionBaseCost": 0
     },
     {
       "id": "kit_1",
       "name": "火箭筒套件",
-      "cost": 50,
+      "cost": 25,
       "weapons": [
         "EF_HypeBazooka",
         "Common_Grenade_B",
         "EF_BeamSaber_BF_B",
         "Common_DoubleVulcan_MS",
         "Common_Push_A"
-      ]
+      ],
+      "conversionBaseCost": 50
     },
     {
       "id": "kit_0",
       "name": "光束枪套件",
-      "cost": 75,
+      "cost": 25,
       "weapons": [
         "EF_BeamGun",
         "Common_Grenade_B",
@@ -1006,7 +1008,8 @@
         "ja": {
           "name": "ビーム・ガン装備"
         }
-      }
+      },
+      "conversionBaseCost": 75
     }
   ],
   "description": "吉姆突击型的轻装式样",

@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 2,
+  "id": "MS_14A_TB",
+  "code": "MS-14A_TB",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/MS-14A_TB/MS-14A_TB.ini",
+  "materials": {
+    "textures": {
+      "MS-14A_TB_Crotch_1.png": "textures/MS-14A_TB_Crotch_1.png",
+      "MS-14A_TB_Body_1.png": "textures/MS-14A_TB_Body_1.png",
+      "MS-14A_TB_ArmL_1.png": "textures/MS-14A_TB_ArmL_1.png",
+      "MS-14A_TB_ArmR_1.png": "textures/MS-14A_TB_ArmR_1.png",
+      "MS-14A_TB_ShoulderL_1.png": "textures/MS-14A_TB_ShoulderL_1.png",
+      "MS-14A_TB_ShoulderR_1.png": "textures/MS-14A_TB_ShoulderR_1.png",
+      "MS-14A_TB_Head_1.png": "textures/MS-14A_TB_Head_1.png",
+      "MS-14A_TB_Eye_1.png": "textures/MS-14A_TB_Eye_1.png",
+      "MS-14A_TB_FootL_1.png": "textures/MS-14A_TB_FootL_1.png",
+      "MS-14A_TB_LegL_1.png": "textures/MS-14A_TB_LegL_1.png",
+      "MS-14A_TB_FootR_1.png": "textures/MS-14A_TB_FootR_1.png",
+      "MS-14A_TB_LegR_1.png": "textures/MS-14A_TB_LegR_1.png",
+      "ZN_MS_14_A_BR.png": "textures/ZN_MS_14_A_BR.png",
+      "ZN_TwinBeamSword.png": "textures/ZN_TwinBeamSword.png",
+      "ZN_MS-14A_TB_Shield.png": "textures/ZN_MS-14A_TB_Shield.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "MS-14A_TB_FootL_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "MS-14A_TB_FootR_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "MS-14A_TB_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "MS-14A_TB_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "ZN_TwinBeamSwordR",
+      "texture": "ZN_TwinBeamSword.png",
+      "bone": "RightWeapon",
+      "order": 4.5,
+      "scale": 0.85,
+      "rotation": -45,
+      "frames": 2,
+      "frame": 1,
+      "offset": {
+        "x": 8,
+        "y": 20
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "MS-14A_TB_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0.5
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "MS-14A_TB_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "MS-14A_TB_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ZN_MS_14_A_BRR",
+      "texture": "ZN_MS_14_A_BR.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 1,
+      "rotation": 0,
+      "offset": {
+        "x": 3,
+        "y": 14.5
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "Shield",
+      "texture": "ZN_MS-14A_TB_Shield.png",
+      "bone": "Attachment12",
+      "order": 5.5,
+      "scale": 1.25,
+      "rotation": -10,
+      "offset": {
+        "x": -12,
+        "y": 9
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "MS-14A_TB_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "MS-14A_TB_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": -0.5,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "MS-14A_TB_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "MS-14A_TB_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": 0,
+        "y": -0.5
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    },
+    {
+      "name": "Eye",
+      "texture": "MS-14A_TB_Eye_1.png",
+      "bone": "Eye",
+      "order": 7.5,
+      "scale": 1.25,
+      "offset": {
+        "x": 0,
+        "y": 2.25
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/MS_14A_TB__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/MS_14A_TB__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/MS_14A_TB__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/MS_14A_TB__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/MS_14A_TB__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/MS_14A_TB__Common_Stun_A.json",
+    "Common_Guard": "../../animations/MS_14A_TB__Common_Guard.json",
+    "Common_SemiAuto_Shoot_A": "../../animations/MS_14A_TB__Common_SemiAuto_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A_L": "../../animations/MS_14A_TB__Common_SemiAuto_Shoot_A_L.json",
+    "Common_Single_DoubleShoot_A": "../../animations/MS_14A_TB__Common_Single_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/MS_14A_TB__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/MS_14A_TB__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/MS_14A_TB__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/MS_14A_TB__Common_Melee_B_L.json",
+    "Common_Melee_F": "../../animations/MS_14A_TB__Common_Melee_F.json",
+    "Common_Melee_F_L": "../../animations/MS_14A_TB__Common_Melee_F_L.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/MS_14A_TB__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 35500,
+    "en": 750,
+    "move": 7,
+    "mobility": 125,
+    "cost": 375,
+    "counterLimit": 1,
+    "partStructuralStrength": 125,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 10,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "accuracy": 125,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 105
+  },
+  "attackBonuses": {
+    "shooting": 35,
+    "melee": 25,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 50
+    },
+    "shell": {
+      "percent": 10,
+      "flat": 100
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 150
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 15
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 4500,
+    "blockChance": 0.45,
+    "coverage": 0.75,
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 35
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 35
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 175
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 25
+      }
+    },
+    "requiredParts": [
+      "rightArm"
+    ]
+  },
+  "sourceStats": {
+    "enBeforeReduction": 750,
+    "enCapacityMultiplier": 1,
+    "hp": 28500,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.5,
+    "turnSpeed": 2,
+    "reaction": 125,
+    "shooting": 135,
+    "melee": 125,
+    "partStructuralStrength": 125,
+    "accuracy": 125,
+    "unitLevel": 1500,
+    "balanceStatus": "native-level",
+    "tacticalMoveBeforeBonus": 6,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 10,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 28500,
+    "technologyEra": "UC_0079_T2",
+    "actionTurnSpeed": 2,
+    "mobilityMoveTarget": 7,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.55,
+      "boostSpeed": 1.2,
+      "turnSpeed": 2,
+      "reaction": 0,
+      "shooting": 110,
+      "melee": 110,
+      "initialization": "unitCategory=1, unitLevel=4,  baseHpMax=8500, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.55, baseTurnSpeed=2.0, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.2, boostTurnSpeed=1.5, boostOverHeatMax=50, boostCoolDownSpeed=1.5,   baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=110, baseCqbLevel=110,    baseShellDef=20, baseBeamDef=15, baseCqbDef=15, baseDpDef=15, baseMoraleDef=15, baseSpDef=15,  shieldMax=2000, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=80, cliftAdaptability=80, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=120, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=10, slgAttackRange=150"
+    },
+    "referenceUnits": {
+      "stats": "MS_14A",
+      "handling": "MS_14A",
+      "shield": "MS_14A"
+    },
+    "technologyWeight": 2,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 1
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "勇士［TB］",
+  "localization": {
+    "zh": {
+      "name": "勇士［TB］"
+    },
+    "en": {
+      "name": "Gelgoog [Thunderbolt]"
+    },
+    "ja": {
+      "name": "ゲルググ［TB］"
+    }
+  },
+  "tags": [
+    "ZEON",
+    "UC_0079_T2"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "ZN_MS_14_A_BR": {
+      "ref": "Duel_MS_14A_TB_ZN_MS_14_A_BR__lv1",
+      "overrides": {
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/ZN_MS_14_A_BR.gw",
+          "barrels": [
+            {
+              "id": "ZN_MS_14_A_BR",
+              "x": 11,
+              "y": 16
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_MS_14_A_BRR",
+              "point": {
+                "x": -0.9999999999999999,
+                "y": -1.5
+              }
+            }
+          ]
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "ZN_TwinBeamSword": {
+      "ref": "Duel_MS_14A_TB_ZN_TwinBeamSword__lv2",
+      "overrides": {
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/ZN_TwinBeamSword.gw",
+          "barrels": [
+            {
+              "id": "ZN_TwinBeamSword",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "ZN_TwinBeamSwordR",
+              "point": {
+                "x": -23.292929262615683,
+                "y": 9.982683969692436
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "ComprehensiveBooster",
+      "status": "review",
+      "source": "Template/Unit/Skills/ComprehensiveBooster.gw",
+      "name": "ComprehensiveBooster"
+    },
+    {
+      "id": "MobilityUp",
+      "status": "review",
+      "source": "Template/Unit/Skills/MobilityUp.gw",
+      "name": "MobilityUp"
+    },
+    {
+      "id": "FastDash",
+      "status": "review",
+      "source": "Template/Unit/Skills/FastDash.gw",
+      "name": "FastDash"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 75,
+      "weapons": [
+        "ZN_MS_14_A_BR",
+        "ZN_TwinBeamSword"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      }
+    }
+  ],
+  "iconReference": {
+    "unitId": "MS_14A",
+    "icon": "MS_14A.png",
+    "badge": "TB",
+    "placement": "bottom-left"
+  }
+}

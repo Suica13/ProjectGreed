@@ -274,12 +274,13 @@ const ContractForces = (() => {
   }
   const countQuotas = new WeakMap();
   const countScale = difficulty => Number(difficulty) >= 4 ? .75 : 1;
-  function selectCount(room, formations, reinforcement = false, minimumFormations = 0) {
-    const scale = reinforcement ? countScale(room.settings.sweepDifficulty) * .75 : 1;
+  function selectCount(room, formations, reinforcement = false, minimumFormations = 0, role = "event") {
+    const scale = (reinforcement ? countScale(room.settings.sweepDifficulty) * .75 : 1) *
+      (role === "patrol" ? .75 : role === "transport" ? .5 : reinforcement && role !== "transportCargo" ? .5 : 1);
     if (scale === 1) return formations;
     let quotas = countQuotas.get(room.game);
     if (!quotas) countQuotas.set(room.game, quotas = {});
-    const key = reinforcement ? "reinforcement" : "initial";
+    const key = (reinforcement ? "reinforcement" : "initial") + ":" + role;
     const quota = quotas[key] ||= { proposed: 0, retained: 0 };
     let retainedFormations=0;
     return formations.filter(formation => {

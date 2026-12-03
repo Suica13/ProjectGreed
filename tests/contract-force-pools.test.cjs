@@ -216,7 +216,7 @@ for (const faction of ["EFSF", "ZEON"])
       checkPilots(added, difficulty);
     });
 for (const faction of ["EFSF", "ZEON"])
-  test(`live ${faction} N6 salvage uses two upgraded, loaded transports`, (t) => {
+  test(`live ${faction} N6 salvage halves upgraded loaded transports`, (t) => {
     const f = fixture(t, { faction }),
       g = f.room.game,
       o = g.contract.objectives.find((o) => o.type === "salvage");
@@ -233,7 +233,7 @@ for (const faction of ["EFSF", "ZEON"])
       ships = added.filter(
         (u) => G.modelOf(u).prefabId === (faction === "EFSF" ? "MedeaKai" : "FatUncleKai"),
       );
-    assert.equal(ships.length, 2);
+    assert.equal(ships.length, 1);
     assert.equal(o.status, "completed");
     for (const ship of ships) {
       const cargo = added.filter((u) => u.embarked?.carrierId === ship.id);
@@ -271,7 +271,7 @@ test("five-player configured waves keep complete formations below the shared liv
   }
   assert.equal(g.units.length, count);
   for (const u of alive.slice(0, 4)) u.hp = 0;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 16 && g.units.length === count; i++) {
     g.round += 2;
     C.poll(f.room, G);
   }
@@ -280,6 +280,20 @@ test("five-player configured waves keep complete formations below the shared liv
 });
 
 
+test('initial patrol reduction leaves small-force objectives and all event garrisons unchanged',t=>{
+ const reduced=fixture(t,{difficulty:6}).room.game;
+ const select=F.selectCount;let original;
+ try{
+  F.selectCount=(room,formations,reinforcement,min,role)=>!reinforcement && role==='patrol' ? formations : select(room,formations,reinforcement,min,role);
+  original=fixture(t,{difficulty:6}).room.game;
+ }finally{F.selectCount=select;}
+ const guards=g=>g.units.filter(u=>u.team>0&&u.contractObjectiveId).map(u=>[u.contractObjectiveId,u.model]);
+ assert.deepEqual(guards(reduced),guards(original));
+ assert(reduced.contract.objectives.some(o=>o.type==='command'));
+ const roaming=g=>g.units.filter(u=>u.team>0&&!u.contractObjectiveId&&!u.facility).length;
+ assert(roaming(reduced)<roaming(original));
+ assert(Math.abs(roaming(reduced)-roaming(original)*.75)<=4);
+});
 test('N1 space minimum event budgets still produce a complete four-unit wave',()=>{
  for(const faction of ['EFSF','ZEON']) {
   const settings={sweepEra:'UC_0079_T1',sweepEnvironment:'space',sweepFaction:faction,sweepDifficulty:1};

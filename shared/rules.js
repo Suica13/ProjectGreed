@@ -536,7 +536,8 @@ const Tactics = (() => {
       if (reason) reasons[index] = reason;
       if (
         formationModel(entry).requiredPilotId &&
-        formationModel(entry).requiredPilotId !== entry.customPilot?.aceId
+        formationModel(entry).requiredPilotId !== entry.customPilot?.aceId &&
+        (restrictions.licenses ?? restrictions.ownedLicenses)?.[entry.unitId] !== true
       )
         reasons[index] = "pilot_required";
       if (
@@ -2562,7 +2563,8 @@ const Tactics = (() => {
           throw Error("ACE驾驶员与编组阵营不匹配");
         if (
           formationModel(entry).requiredPilotId &&
-          formationModel(entry).requiredPilotId !== entry.customPilot?.aceId
+          formationModel(entry).requiredPilotId !== entry.customPilot?.aceId &&
+          (rulesForSeat(seat).licenses ?? rulesForSeat(seat).ownedLicenses)?.[entry.unitId] !== true
         )
           throw Error("该机体需要配属对应ACE驾驶员");
         const performance = settings.performances?.[seat] ?? 1;

@@ -40,7 +40,19 @@
     "shipMoveBonus": 1,
     "finalMoveMultiplier": 0.75,
     "partBreakChanceMultiplier": 0.75,
-    "maCost": 1.5
+    "maCost": 1.5,
+    "era0087Reaction": 1.05,
+    "era0087ReactionOffset": 15,
+    "era0087Accuracy": 1.025,
+    "era0087AccuracyOffset": 15,
+    "era0087Hp": 1.05,
+    "era0087HpOffset": 10000,
+    "era0093Reaction": 1.1,
+    "era0093ReactionOffset": 30,
+    "era0093Accuracy": 1.05,
+    "era0093AccuracyOffset": 30,
+    "era0093Hp": 1.1,
+    "era0093HpOffset": 20000
   },
   "weaponClasses": {
     "rifle": {

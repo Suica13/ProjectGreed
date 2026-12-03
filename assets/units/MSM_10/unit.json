@@ -676,6 +676,13 @@
               }
             }
           ]
+        },
+        "availability": {
+          "hidden": true,
+          "reasons": [
+            "converted_skill"
+          ],
+          "convertedSkill": "Irradiation"
         }
       }
     }
@@ -714,6 +721,11 @@
       "id": "SonarScan",
       "name": "SonarScan",
       "status": "adapted"
+    },
+    {
+      "id": "Irradiation",
+      "status": "adapted",
+      "name": "声子增幅炮：方向照射、蓄力、逐机命中；原版固定演出与判定射程独立"
     }
   ],
   "weaponKits": [
@@ -724,7 +736,6 @@
       "weapons": [
         "ZN_MSM_10_ChestBeam",
         "Common_Cqb_A",
-        "ZN_MSM_10_HighBeamRifle",
         "Common_Push_A"
       ]
     }
@@ -744,6 +755,36 @@
       "sound": {
         "file": "../../sounds/Transform_4.ogg",
         "volume": 0.3
+      }
+    },
+    {
+      "ref": "ZN_MSM_10_HighBeamRifle__skill_irradiation__lv1",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "mounts": [
+            {
+              "root": true,
+              "offset": {
+                "x": 0.0,
+                "y": -5.0
+              }
+            }
+          ]
+        },
+        "chargeMuzzle": {
+          "mounts": [
+            {
+              "root": true,
+              "offset": {
+                "x": 0.0,
+                "y": 15.0
+              }
+            }
+          ]
+        }
       }
     }
   ],

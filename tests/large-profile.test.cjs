@@ -9,7 +9,8 @@ function large(){
 test('maximum warehouse survives lossless storage packing, detached records and profile validation',()=>{
  const value=large(),items=[...value.storage.units,...value.storage.ships];
  assert.equal(items.length,154);assert.equal(W.profile(items,G.models).length,154);
- assert.throws(()=>W.profile([...items,{...items[0],id:'overflow'}],G.models));
+ const bonus=require('../shared/achievements').bonusSlots;
+ assert.throws(()=>W.profile(Array.from({length:155+bonus.units+bonus.ships},(_,i)=>({...items[0],id:'overflow-'+i})),G.models));
  items[0].hp=25;items[0].brokenParts={head:true};items[0].rentalUses=3;items[0].pilotId='custom-preserved';
  const text=Codec.stringify(value),raw=JSON.stringify(value),decoded=Codec.parse(text);
  assert.deepEqual(decoded,value);assert(text.length<raw.length*.6);

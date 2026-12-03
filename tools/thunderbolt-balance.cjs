@@ -16,8 +16,11 @@ function apply(prefab,rules,definitions,adjustments){
  if(!config.units[prefab.id])return prefab;
  const refs=new Map(),root=path.resolve(__dirname,'..');
  for(const weapon of Object.values(prefab.weapons||{})){
+  if(weapon.armamentSource==='GBO2')continue;
   const reference=weapon.thunderboltReference;if(!reference)throw Error('Missing TB weapon reference: '+prefab.id);
-  const [unitId,id]=reference;
+  const references=weapon.thunderboltReferences || [[...reference,1]];
+  let target=0,baseline;
+  for(const [unitId,id,multiplier=1] of references){
   if(!refs.has(unitId)){
    const raw=JSON.parse(fs.readFileSync(path.join(root,'assets/units',unitId,'unit.json'),'utf8'));
    const p=require('./weapon-store.cjs').expandPrefab(raw,definitions);
@@ -25,8 +28,10 @@ function apply(prefab,rules,definitions,adjustments){
    require('../shared/catalog-adjustments.cjs').unit(p,adjustments,raw.weapons);
    refs.set(unitId,p);
   }
-  const baseline=refs.get(unitId).weapons[id];if(!baseline)throw Error('Unknown TB reference weapon: '+unitId+'/'+id);
-  const sourceTotal=total(weapon),target=total(baseline);
+  baseline=refs.get(unitId).weapons[id];if(!baseline)throw Error('Unknown TB reference weapon: '+unitId+'/'+id);
+  target+=total(baseline)*multiplier;
+  }
+  const sourceTotal=total(weapon);
   if(!(sourceTotal>0&&target>0))throw Error('Empty TB firing chain: '+prefab.id+'/'+weapon.sourceName);
   const scale=target/sourceTotal;Conversion.scaleDamage(weapon,scale);weapon.thunderboltDamageScale=scale;
   weapon.thunderboltReferenceTotal=target;

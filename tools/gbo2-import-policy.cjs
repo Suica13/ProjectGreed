@@ -16,7 +16,7 @@ function sharedRef(weapon,definitions=JSON.parse(fs.readFileSync(path.join(__dir
   .sort((a,b)=>Math.abs((definitions[a].level||1)-level)-Math.abs((definitions[b].level||1)-level)||a.localeCompare(b))[0]||null;
 }
 function synchronize(weapon,ref,definitions) {
- const base=definitions[ref];
+ const base=definitions[ref], importedLocalization=weapon.localization;
  weapon.gbo2NativeSourceName??=weapon.sourceName;
  weapon.gbo2SharedRef=ref;
  // Visual/audio mounts and the native event chain stay on this hull. The
@@ -38,11 +38,12 @@ function synchronize(weapon,ref,definitions) {
  for(const field of ['sourceName','name','localization','type','category','level','min','max','hit','en','sourceHit','hitMultiplier','hitBonus','damagePerShot','damageComponents','hitsPerShot','attackRounds','partBreakModifier','targetModifiers','antiSize','armorPiercingIgnore']){
   delete weapon[field];if(Object.hasOwn(base,field))weapon[field]=clone(base[field]);
  }
+ if(weapon.armamentSource && !weapon.localization && importedLocalization)weapon.localization=clone(importedLocalization);
  delete weapon.classDamageScale;delete weapon.conversionMultipliers;
  return weapon;
 }
 function prepare(prefab,definitions) {
- if(!isGbo2(prefab))return prefab;
+ if(!isGbo2(prefab) && !prefab.armamentSource)return prefab;
  definitions ||= JSON.parse(fs.readFileSync(path.join(ROOT,'assets/weapons.json'),'utf8')).definitions;
  const prior=prefab.gbo2Conversion;
  if(prior){
@@ -53,6 +54,8 @@ function prepare(prefab,definitions) {
   delete prefab.gbo2Conversion;
  }
  for(const [id,weapon] of Object.entries(prefab.weapons)){
+  if(!isGbo2(prefab) && weapon.armamentSource!=="GBO2")continue;
+  if(weapon.gbo2DamageScale){Conversion.scaleDamage(weapon,1/weapon.gbo2DamageScale);delete weapon.gbo2DamageScale;}
   const ref=sharedRef(weapon,definitions,id);if(ref)synchronize(weapon,ref,definitions);
  }
  return prefab;
@@ -81,7 +84,12 @@ function referenceProfile(prefab,rules,adjustments,fallback=false) {
  return {cost:finalCost,units:candidates.map(c=>c.id),reaction:median('reaction'),accuracy:median('accuracy')};
 }
 function apply(prefab,rules,adjustments=require('../shared/catalog-adjustments.cjs').read()) {
- if(!isGbo2(prefab))return prefab;
+ if(!isGbo2(prefab)){
+  for(const weapon of Object.values(prefab.weapons||{}))if(weapon.armamentSource==='GBO2' && !weapon.gbo2SharedRef){
+   const factor=rules.gbo2?.uniqueDamage??3;Conversion.scaleDamage(weapon,factor);weapon.gbo2DamageScale=factor;
+  }
+  return prefab;
+ }
  const policy=rules.gbo2||{hp:2,shield:2,move:2,uniqueDamage:3,mountain:75};
  const reference=referenceProfile(prefab,rules,adjustments);
  prefab.gbo2Conversion={stats:Object.fromEntries(['hp','move','mobility','accuracy'].map(k=>[k,prefab.stats[k]])),shield:prefab.shield.hp,reference};

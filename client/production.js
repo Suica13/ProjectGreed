@@ -1,5 +1,15 @@
 /* Licensed chassis production; permits are granted by rewards and conditions. */
 const ProductionUI = (() => {
+  window.addEventListener("special-unit-unlocked", event => {
+    for (const id of event.detail) {
+      const modelId = Economy.defaultModel(id), model = UnitModels[modelId];
+      if (!model) continue;
+      const message = I18n.language === "en" ? "Unlocked: " + model.name :
+        I18n.language === "ja" ? "解放済み：" + model.name : "已解锁" + model.name;
+      GameDialog.alert(message, {portrait:unitIcon(modelId), portraitAlt:model.name,
+        actions:[{label:"关闭", value:true, primary:true}]});
+    }
+  });
   let selectedId = null,
     kitId = null,
     tab = "stats";
@@ -76,6 +86,7 @@ const ProductionUI = (() => {
   seatBalance.id = "roomSeatResources";
   byId("roomSeatsPage").append(seatBalance);
   function refreshBalances() {
+    const balance = Economy.snapshot();
     for (const target of [
       menuBalance,
       techBalance,
@@ -84,7 +95,7 @@ const ProductionUI = (() => {
       seatBalance,
       byId("productionResources"),
     ])
-      resources(target, Economy.snapshot());
+      resources(target, balance);
   }
   function receiveAwards(snapshot) {
     RewardNotifications.sync(snapshot);

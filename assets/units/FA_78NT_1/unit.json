@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 2,
+  "id": "FA_78NT_1",
+  "code": "FA-78NT-1",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini",
+  "materials": {
+    "textures": {
+      "FA-78NT-1_Crotch_1.png": "textures/FA-78NT-1_Crotch_1.png",
+      "FA-78NT-1_Body_1.png": "textures/FA-78NT-1_Body_1.png",
+      "FA-78NT-1_ArmL_1.png": "textures/FA-78NT-1_ArmL_1.png",
+      "FA-78NT-1_ArmR_1.png": "textures/FA-78NT-1_ArmR_1.png",
+      "FA-78NT-1_ShoulderL_1.png": "textures/FA-78NT-1_ShoulderL_1.png",
+      "FA-78NT-1_ShoulderR_1.png": "textures/FA-78NT-1_ShoulderR_1.png",
+      "FA-78NT-1_Head_1.png": "textures/FA-78NT-1_Head_1.png",
+      "FA-78NT-1_Foot_1.png": "textures/FA-78NT-1_Foot_1.png",
+      "FA-78NT-1_LegL_1.png": "textures/FA-78NT-1_LegL_1.png",
+      "FA-78NT-1_LegR_1.png": "textures/FA-78NT-1_LegR_1.png",
+      "EF_FA_78_1_BR.png": "textures/EF_FA_78_1_BR.png",
+      "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+      "FA-78NT-1_ArmL_2.png": "textures/FA-78NT-1_ArmL_2.png",
+      "FA-78NT-1_Cannon_1.png": "textures/FA-78NT-1_Cannon_1.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg",
+      "RX_78NT_1_FA.png": "../RX_78NT_1_FA/textures/RX_78NT_1_FA.png"
+    },
+    "icon": "RX_78NT_1_FA.png"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "FA-78NT-1_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "FA-78NT-1_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "FA-78NT-1_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "FA-78NT-1_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -9
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 2,
+      "offset": {
+        "x": -2.5,
+        "y": -14
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "FA-78NT-1_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "FA-78NT-1_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "FA-78NT-1_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL_Weapon2",
+      "texture": "FA-78NT-1_ArmL_2.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 2
+      }
+    },
+    {
+      "name": "EF_FA_78_1_BRR",
+      "texture": "EF_FA_78_1_BR.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 2.5,
+        "y": 13
+      }
+    },
+    {
+      "name": "EF_BeamSaberR",
+      "texture": "EF_BeamSaber.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": -16,
+      "frames": 5,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 22
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "FA-78NT-1_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "FA-78NT-1_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "FA-78NT-1_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "FA-78NT-1_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    },
+    {
+      "name": "FA-78NT-1_Cannon",
+      "texture": "FA-78NT-1_Cannon_1.png",
+      "bone": "Body",
+      "order": 7,
+      "rotation": 0,
+      "offset": {
+        "x": 7.5,
+        "y": 2
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/FA_78NT_1__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/FA_78NT_1__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/FA_78NT_1__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/FA_78NT_1__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/FA_78NT_1__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/FA_78NT_1__Common_Stun_A.json",
+    "Common_Guard": "../../animations/FA_78NT_1__Common_Guard.json",
+    "Common_Melee_F": "../../animations/FA_78NT_1__Common_Melee_F.json",
+    "Common_Melee_F_L": "../../animations/FA_78NT_1__Common_Melee_F_L.json",
+    "Skill_CqbCounterattack": "../../animations/FA_78NT_1__Skill_CqbCounterattack.json",
+    "Common_SemiAuto_Shoot_A": "../../animations/FA_78NT_1__Common_SemiAuto_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A_L": "../../animations/FA_78NT_1__Common_SemiAuto_Shoot_A_L.json",
+    "Common_Single_DoubleShoot_A": "../../animations/FA_78NT_1__Common_Single_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/FA_78NT_1__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/FA_78NT_1__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/FA_78NT_1__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/FA_78NT_1__Common_Melee_B_L.json",
+    "Common_Melee_TwoHanded_A": "../../animations/FA_78NT_1__Common_Melee_TwoHanded_A.json",
+    "Common_Melee_TwoHanded_A_L": "../../animations/FA_78NT_1__Common_Melee_TwoHanded_A_L.json",
+    "Common_FullAuto_Shoot_A": "../../animations/FA_78NT_1__Common_FullAuto_Shoot_A.json",
+    "Common_FullAuto_Shoot_A_L": "../../animations/FA_78NT_1__Common_FullAuto_Shoot_A_L.json",
+    "Common_FullAuto_Shoot_DoubleShoot_A": "../../animations/FA_78NT_1__Common_FullAuto_Shoot_DoubleShoot_A.json",
+    "Common_SemiAuto_Sub_Cannon_Shoot_A": "../../animations/FA_78NT_1__Common_SemiAuto_Sub_Cannon_Shoot_A.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/FA_78NT_1__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 62500,
+    "en": 1000,
+    "move": 6,
+    "mobility": 165,
+    "cost": 1000,
+    "counterLimit": 1,
+    "accuracy": 155,
+    "partStructuralStrength": 155,
+    "partsBreakable": true,
+    "movementType": "ground",
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 50,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "ship": false,
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 95
+  },
+  "attackBonuses": {
+    "melee": 20,
+    "shooting": 35,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 10,
+      "flat": 250
+    },
+    "shell": {
+      "percent": 20,
+      "flat": 350
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 250
+    },
+    "dp": {
+      "percent": 15,
+      "flat": 35
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 0,
+    "blockChance": 0,
+    "coverage": 0,
+    "defenses": {
+      "beam": {
+        "percent": 5,
+        "flat": 25
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 25
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "enBeforeReduction": 1000,
+    "enCapacityMultiplier": 1,
+    "hp": 50000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.35,
+    "turnSpeed": 1.75,
+    "reaction": 115,
+    "shooting": 135,
+    "melee": 120,
+    "nativeTags": [
+      "FA_78_1",
+      "Unit",
+      "MS",
+      "EFSF",
+      "0079",
+      "UC"
+    ],
+    "nativeSkills": [
+      "CustomUnit",
+      "ExitUnit"
+    ],
+    "accuracy": 125,
+    "partStructuralStrength": 155,
+    "balanceStatus": "native-level",
+    "unitLevel": 4000,
+    "tacticalMoveBeforeBonus": 5,
+    "adaptability": {
+      "ground": 100,
+      "space": 100,
+      "water": 50,
+      "air": 50,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 50000,
+    "technologyEra": "UC_0079_T2",
+    "actionTurnSpeed": 1.75,
+    "mobilityMoveTarget": 6,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.5,
+      "boostSpeed": 1.35,
+      "turnSpeed": 2,
+      "reaction": 0,
+      "shooting": 100,
+      "melee": 100,
+      "initialization": "unitCategory=3, unitLevel=6,  baseHpMax=9000, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.5, baseTurnSpeed=2.0, baseHeight=1, baseMass=2000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.35, boostTurnSpeed=1.75, boostOverHeatMax=70, boostCoolDownSpeed=1.5,   baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=100, baseCqbLevel=100,  baseShellDef=25, baseBeamDef=25, baseCqbDef=10, baseDpDef=25, baseMoraleDef=25, baseSpDef=25,  shieldMax=0, shieldShellDef=60, shieldBeamDef=60, shieldCqbDef=60, shieldDpDef=75,  groundAdaptability=100, cliftAdaptability=80, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=100, canEnteringAtmosphere=false,  baseActionPoint=2, baseMovePoint=10, slgAttackRange=175"
+    },
+    "referenceUnits": {
+      "stats": "FA_78_1",
+      "handling": "RX_78NT_1",
+      "unshielded": true
+    },
+    "technologyWeight": 2,
+    "nativeProductionQuantity": 1,
+    "multiShieldCount": 0,
+    "spAdaptation": {
+      "nativeAction": "action_Weapon3",
+      "enCost": 100,
+      "cooldownTurns": 3
+    }
+  },
+  "presentation": {
+    "shield": false,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "全装甲高达艾历克斯",
+  "localization": {
+    "zh": {
+      "name": "全装甲高达艾历克斯"
+    },
+    "en": {
+      "name": "Full Armor Gundam Alex"
+    },
+    "ja": {
+      "name": "フルアーマー・ガンダムアレックス"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0079_T2"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_FA_78_1_BR": {
+      "ref": "Duel_FA_78NT_1_EF_FA_78_1_BR__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/Beam_2.png",
+          "scale": 1,
+          "speed": 10,
+          "nativeSpeed": 10,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Beam/Beam_2.png",
+          "presentationSha256": "a45dc5d7459906aedc0a4706f996d374dd143f7b809a74fdd551ce09e98a5a3b",
+          "forwardOffset": 0
+        },
+        "muzzleEffects": [
+          "Duel_FA_78NT_1_Fire_BR"
+        ],
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/EF_FA_78_1_BR.gw",
+          "barrels": [
+            {
+              "id": "EF_FA_78_1_BR",
+              "x": 10,
+              "y": 16
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_FA_78_1_BRR",
+              "point": {
+                "x": -1.764705882352941,
+                "y": -3.5294117647058822
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_BeamSaber_Lv2": {
+      "ref": "Duel_FA_78NT_1_EF_BeamSaber_Lv2__lv2",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber_Lv2.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamSaber",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_BeamSaberR",
+              "point": {
+                "x": -13.919520004239876,
+                "y": 22.934039030283554
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_RX_78_NT_1_ArmMG": {
+      "ref": "Duel_FA_78NT_1_EF_RX_78_NT_1_ArmMG__lv1",
+      "overrides": {
+        "projectile": {
+          "texture": "../../projectiles/MG_1.png",
+          "scale": 1,
+          "speed": 14,
+          "nativeSpeed": 14,
+          "rotation": 0,
+          "presentationSource": "GundamWars_BattleOperation2_V5/Resource/Image/Bullet/Shell/MG_1.png",
+          "presentationSha256": "d30ae88d4efd68d95e23d15f2e9cda499d5f81fa25ba95a789274c6dfc8e2b3c",
+          "forwardOffset": 0
+        },
+        "muzzleEffects": [
+          "Duel_FA_78NT_1_Fire_MG",
+          "Duel_FA_78NT_1_Fire_MG"
+        ],
+        "requiredParts": [
+          "leftArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Shell/EF_RX_78_NT_1_ArmMG.gw",
+          "barrels": [
+            {
+              "id": "EF_RX_78_NT_1_ArmMG",
+              "x": 9,
+              "y": 17
+            },
+            {
+              "id": "EF_RX_78_NT_1_ArmMG_L",
+              "x": -10,
+              "y": 17
+            }
+          ],
+          "entry": "action_Weapon2"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": 0,
+                "y": 17
+              }
+            },
+            {
+              "bone": "LeftArm",
+              "offset": {
+                "x": -1,
+                "y": 17
+              }
+            }
+          ]
+        },
+        "attack": {
+          "steps": [
+            {
+              "weaponDisplayIndex": 2,
+              "delay": 0
+            },
+            {
+              "animation": "Common_FullAuto_Shoot_A_L",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "leftArm"
+              ],
+              "delay": 0.05
+            },
+            {
+              "delay": 0.3
+            }
+          ],
+          "startAnimation": null
+        }
+      }
+    },
+    "FullArmamentSalvo": {
+      "ref": "Duel_FA_78NT_1_FullSalvo__lv2",
+      "overrides": {
+        "attack": {
+          "steps": [
+            {
+              "animation": "Common_SemiAuto_Sub_Cannon_Shoot_A",
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "backpack"
+              ],
+              "delay": 0.4
+            },
+            {
+              "shots": 2,
+              "muzzleIndex": 0,
+              "damageComponents": {
+                "beam": 500
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "rightArm"
+              ],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 2,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 3,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 2,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 3,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "backpack"
+              ],
+              "delay": 0.15
+            },
+            {
+              "shots": 2,
+              "muzzleIndex": 0,
+              "damageComponents": {
+                "beam": 500
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "rightArm"
+              ],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 2,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 3,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 2,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 3,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 1,
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "backpack"
+              ],
+              "delay": 0.15
+            },
+            {
+              "shots": 2,
+              "muzzleIndex": 0,
+              "damageComponents": {
+                "beam": 500
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [
+                "rightArm"
+              ],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 2,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 3,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 2,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0.1
+            },
+            {
+              "shots": 1,
+              "muzzleIndex": 3,
+              "damageComponents": {
+                "shell": 125
+              },
+              "partBreakModifier": 1,
+              "requiredParts": [],
+              "delay": 0
+            },
+            {
+              "delay": 0.75
+            }
+          ],
+          "startAnimation": null
+        },
+        "projectile": {
+          "texture": "../../projectiles/Cannon_1.png",
+          "scale": 0.75,
+          "speed": 6,
+          "forwardOffset": -5,
+          "rotation": 0,
+          "muzzleVariants": [
+            {
+              "texture": "../../projectiles/Beam_2.png",
+              "scale": 1
+            },
+            {
+              "texture": "../../projectiles/Cannon_1.png",
+              "scale": 0.75
+            },
+            {
+              "texture": "../../projectiles/Missile_3.png",
+              "scale": 0.35
+            },
+            {
+              "texture": "../../projectiles/Missile_3.png",
+              "scale": 0.35
+            }
+          ]
+        },
+        "muzzleEffects": [
+          "Duel_FA_78NT_1_Fire_BR",
+          "Duel_FA_78NT_1_Fire_BZ_1",
+          "Duel_FA_78NT_1_Fire_BZ_1",
+          "Duel_FA_78NT_1_Fire_BZ_1"
+        ],
+        "requiredParts": [],
+        "source": {
+          "file": "Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini",
+          "entry": "action_Weapon3",
+          "barrels": [
+            {
+              "id": "EF_FA_78_1_BR",
+              "x": 10,
+              "y": 16
+            },
+            {
+              "id": "Common_ShellCannon_A",
+              "x": 6,
+              "y": 10
+            },
+            {
+              "id": "EF_FA_78_1_BodyMS",
+              "x": -7.5,
+              "y": 4
+            },
+            {
+              "id": "EF_FA_78_1_BodyMS_L",
+              "x": 7.5,
+              "y": 4
+            }
+          ]
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "bone": "RightArm",
+              "offset": {
+                "x": 1,
+                "y": 16
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 6,
+                "y": 10
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": -7.5,
+                "y": 4
+              }
+            },
+            {
+              "bone": "Body",
+              "offset": {
+                "x": 7.5,
+                "y": 4
+              }
+            }
+          ]
+        },
+        "thunderboltReferences": [
+          [
+            "FA_78_1",
+            "Common_Cannon",
+            3
+          ],
+          [
+            "FA_78_1",
+            "EF_FA_78_1_BR",
+            1.5
+          ],
+          [
+            "FA_78_1",
+            "EF_FA_78_1_MS",
+            1
+          ]
+        ],
+        "slot": "skill",
+        "cooldownTurns": 3
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "ExplosiveReactiveArmor",
+      "status": "review",
+      "source": "Template/Unit/Skills/ExplosiveReactiveArmor.gw",
+      "name": "ExplosiveReactiveArmor"
+    },
+    {
+      "id": "ForcedDefense",
+      "status": "review",
+      "source": "Template/Unit/Skills/ForcedDefense.gw",
+      "name": "ForcedDefense"
+    },
+    {
+      "id": "ForcedDash",
+      "status": "review",
+      "source": "Template/Unit/Skills/ForcedDash.gw",
+      "name": "ForcedDash"
+    },
+    {
+      "id": "CqbCounterattack",
+      "status": "review",
+      "source": "Template/Unit/Skills/CqbCounterattack.gw",
+      "name": "CqbCounterattack"
+    },
+    {
+      "id": "FullArmamentSalvo",
+      "name": "全武装齐射：原生加农炮、光束步枪及导弹连射，冷却3回合",
+      "status": "adapted",
+      "source": "GundamWars_Duel_A0/Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini"
+    },
+    {
+      "id": "explosive_reactive_armor",
+      "name": "爆炸反应装甲：最终实弹伤害降低25%",
+      "status": "implemented"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 0,
+      "weapons": [
+        "EF_FA_78_1_BR",
+        "EF_BeamSaber_Lv2",
+        "EF_RX_78_NT_1_ArmMG",
+        "FullArmamentSalvo"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      },
+      "conversionBaseCost": 0
+    }
+  ],
+  "iconReference": {
+    "unitId": "RX_78NT_1_FA",
+    "icon": "RX_78NT_1_FA.png"
+  },
+  "faction": "EFSF"
+}

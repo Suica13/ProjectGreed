@@ -37,6 +37,13 @@ body button.supply-pool-card[aria-pressed="true"] { border-color: #ffe6a0; box-s
 .supply-actions { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .supply-results { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .supply-results:empty { display: none; }
+.supply-group-preview { grid-template-columns: repeat(5,minmax(0,1fr)); grid-auto-rows: minmax(0,1fr); }
+.supply-group-preview canvas { min-height: 0; transform: none !important; }
+.supply-group-preview figcaption { display: none; }
+.supply-group-cover .supply-featured-label { max-height: 32px; overflow: hidden; }
+.supply-card-art.supply-group-card { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); grid-column: 1/-1; }
+.supply-group-card canvas { height: 38px; }
+@media(max-width:720px) { .supply-group-preview { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 body button.supply-draw { display: grid; gap: 5px; min-height: 78px; border: 1px solid #f0ce77; border-radius: 4px; background: linear-gradient(#82602b, #b18a3c 45%, #735327 50%, #493619); color: #fff0b4; box-shadow: inset 0 0 0 3px #2b291d; }
 .supply-draw strong { font-size: clamp(18px, 2vw, 25px); }
 .supply-draw small { color: #f6e4b5; }

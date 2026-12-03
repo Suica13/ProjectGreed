@@ -3,7 +3,24 @@
     "id": "gundam-04-05",
     "name": "0079年代扭蛋机",
     "featured": [
-      "HFA_78_3_SUPPLY"
+      "RX_78_2_ACE",
+      "Thoroughbred",
+      "BlancRival",
+      "HFA_78_3_SUPPLY",
+      "G_Fighter",
+      "RX_78_2_BPart",
+      "RX_78_4",
+      "RX_78_5",
+      "RX_78_6_WIP",
+      "MSN_01",
+      "MS_09F_BR",
+      "RX_77_G",
+      "RX_78GP01_Aqua",
+      "FA_78_1B",
+      "RX_78GP04G",
+      "RX_78GP00",
+      "AGX_04",
+      "RX_78HMT"
     ],
     "eras": [
       "UC_0079_T1",
@@ -52,7 +69,15 @@
               "RX_78_4",
               "RX_78_5",
               "RX_78_6_WIP",
-              "MSN_01"
+              "MSN_01",
+              "MS_09F_BR",
+              "RX_77_G",
+              "RX_78GP01_Aqua",
+              "FA_78_1B",
+              "RX_78GP04G",
+              "RX_78GP00",
+              "AGX_04",
+              "RX_78HMT"
             ]
           },
           {
@@ -150,7 +175,8 @@
           }
         ]
       }
-    ]
+    ],
+    "groupPreview": true
   },
   {
     "id": "thunderbolt",

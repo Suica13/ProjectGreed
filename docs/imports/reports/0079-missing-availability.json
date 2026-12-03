@@ -1,0 +1,326 @@
+[
+  {
+    "id": "AGX_04",
+    "price": {
+      "unitId": "AGX_04",
+      "faction": "ZEON",
+      "money": 4750,
+      "supplies": 5750,
+      "sourceType": "factory",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/ZEON_0079/Units/Land/AGX_04.gw",
+        "action": "action_Produce_AGX_04_StandardSquad",
+        "buildSeconds": 45.0,
+        "queueSeconds": 0.0,
+        "outputs": [
+          {
+            "unitId": "AGX_04",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          }
+        ]
+      }
+    },
+    "defaultKit": "standard",
+    "technology": []
+  },
+  {
+    "id": "FF_X_II_GP00",
+    "price": {
+      "unitId": "FF_X_II_GP00",
+      "faction": "EFSF",
+      "money": 350,
+      "supplies": 650,
+      "sourceType": "factory",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Air/FF_X_II_GP00.gw",
+        "action": "action_Produce_FF_X_II_GP00_StandardSquad",
+        "buildSeconds": 35.0,
+        "queueSeconds": 2.0,
+        "outputs": [
+          {
+            "unitId": "FF_X_II_GP00",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          },
+          {
+            "unitId": "FF_X_II_GP00",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          },
+          {
+            "unitId": "FF_X_II_GP00",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          }
+        ]
+      }
+    },
+    "defaultKit": "standard",
+    "technology": []
+  },
+  {
+    "id": "MS_06F2_EFSF",
+    "price": {
+      "unitId": "MS_06F2_EFSF",
+      "faction": "EFSF",
+      "money": 500,
+      "supplies": 700,
+      "sourceType": "factory",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/MS_06F2_EFSF.gw",
+        "action": "action_Produce_MS_06F2_EFSF_StandardSquad",
+        "buildSeconds": 50.0,
+        "queueSeconds": 2.0,
+        "outputs": [
+          {
+            "unitId": "MS_06F2_EFSF",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          },
+          {
+            "unitId": "MS_06F2_EFSF",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          },
+          {
+            "unitId": "MS_06F2_EFSF",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          }
+        ]
+      }
+    },
+    "defaultKit": "kit_1",
+    "technology": []
+  },
+  {
+    "id": "RGM_79Powered",
+    "price": {
+      "unitId": "RGM_79Powered",
+      "faction": "EFSF",
+      "money": 550,
+      "supplies": 850,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/BattleUnits/RGM_79Powered/RGM_79Powered.ini",
+        "action": "project-adaptation",
+        "referenceUnit": "RGM_79C",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RGM_79C.gw",
+          "action": "action_Produce_RGM_79C_StandardSquad",
+          "buildSeconds": 45,
+          "queueSeconds": 2,
+          "outputs": [
+            {
+              "unitId": "RGM_79C",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            },
+            {
+              "unitId": "RGM_79C",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            },
+            {
+              "unitId": "RGM_79C",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "RGM_79Powered",
+            "quantity": 3,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 45,
+        "queueSeconds": 2
+      }
+    },
+    "defaultKit": "kit_0",
+    "technology": []
+  },
+  {
+    "id": "RX_78GP00",
+    "price": {
+      "unitId": "RX_78GP00",
+      "faction": "EFSF",
+      "money": 4750,
+      "supplies": 6500,
+      "sourceType": "factory",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RX_78GP00.gw",
+        "action": "action_Produce_RX_78GP00_StandardSquad",
+        "buildSeconds": 60.0,
+        "queueSeconds": 0.0,
+        "outputs": [
+          {
+            "unitId": "RX_78GP00",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          }
+        ]
+      }
+    },
+    "defaultKit": "standard",
+    "technology": []
+  },
+  {
+    "id": "RX_78GP04G",
+    "price": {
+      "unitId": "RX_78GP04G",
+      "faction": "EFSF",
+      "money": 4750,
+      "supplies": 6500,
+      "sourceType": "factory",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RX_78GP04G.gw",
+        "action": "action_Produce_RX_78GP04G_StandardSquad",
+        "buildSeconds": 60.0,
+        "queueSeconds": 0.0,
+        "outputs": [
+          {
+            "unitId": "RX_78GP04G",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+          }
+        ]
+      }
+    },
+    "defaultKit": "standard",
+    "technology": []
+  },
+  {
+    "id": "Type61A5_TroopCarrier",
+    "price": {
+      "unitId": "Type61A5_TroopCarrier",
+      "faction": "EFSF",
+      "money": 150,
+      "supplies": 300,
+      "sourceType": "factory",
+      "source": {
+        "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/Type61A5_TroopCarrier.gw",
+        "action": "action_Produce_Type61A5_TroopCarrier_StandardSquad",
+        "buildSeconds": 30.0,
+        "queueSeconds": 2.0,
+        "outputs": [
+          {
+            "unitId": "Type61A5_TroopCarrier",
+            "quantity": 1,
+            "equipmentIndex": 1,
+            "resources": "addResources=PilotType:1001|EquipmentIndex:1"
+          },
+          {
+            "unitId": "Type61A5_TroopCarrier",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1001|EquipmentIndex:0"
+          },
+          {
+            "unitId": "Type61A5_TroopCarrier",
+            "quantity": 1,
+            "equipmentIndex": 0,
+            "resources": "addResources=PilotType:1001|EquipmentIndex:0"
+          }
+        ]
+      }
+    },
+    "defaultKit": "standard",
+    "technology": []
+  },
+  {
+    "id": "RX_78GP01_Aqua",
+    "price": {
+      "unitId": "RX_78GP01_Aqua",
+      "faction": "EFSF",
+      "money": 4200,
+      "supplies": 5500,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_BattleOperation2_V5/Units/BattleUnits/RX-78GP01_Aqua/RX-78GP01_Aqua.ini",
+        "action": "project-adaptation",
+        "referenceUnit": "RX_78GP01",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/RX_78GP01.gw",
+          "action": "action_Produce_RX_78GP01_BazookaSquad",
+          "buildSeconds": 60,
+          "queueSeconds": 0,
+          "outputs": [
+            {
+              "unitId": "RX_78GP01",
+              "quantity": 1,
+              "equipmentIndex": 1,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:1"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "RX_78GP01_Aqua",
+            "quantity": 1,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 60,
+        "queueSeconds": 0
+      }
+    },
+    "defaultKit": "default",
+    "technology": []
+  },
+  {
+    "id": "FA_78NT_1",
+    "price": {
+      "unitId": "FA_78NT_1",
+      "faction": "EFSF",
+      "money": 3500,
+      "supplies": 4500,
+      "sourceType": "adaptation",
+      "source": {
+        "file": "GundamWars_Duel_A0/Units/BattleUnits/FA-78NT-1/FA-78NT-1.ini",
+        "action": "project-adaptation",
+        "referenceUnit": "FA_78_1",
+        "referenceSource": {
+          "file": "GW_BattleUniverse_DLC_0079/Units/Buildings/Factory/UnitList/EFSF_0079/Units/Land/FA_78_1.gw",
+          "action": "action_Produce_FA_78_1_StandardSquad",
+          "buildSeconds": 60,
+          "queueSeconds": 0,
+          "outputs": [
+            {
+              "unitId": "FA_78_1",
+              "quantity": 1,
+              "equipmentIndex": 0,
+              "resources": "addResources=PilotType:1101|EquipmentIndex:0"
+            }
+          ]
+        },
+        "outputs": [
+          {
+            "unitId": "FA_78NT_1",
+            "quantity": 1,
+            "equipmentIndex": 0
+          }
+        ],
+        "buildSeconds": 60,
+        "queueSeconds": 0
+      }
+    },
+    "defaultKit": "default",
+    "technology": []
+  }
+]

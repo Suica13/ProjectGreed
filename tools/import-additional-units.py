@@ -47,7 +47,7 @@ def localized(zh, en, ja, description=None):
 WEAPONS = {
  "ZN_120mmMG_AntiAir": ("120mm对空机枪","120mm Anti-Air Machine Gun","120mm対空マシンガン","shell",2,4,90,10),
  "ZN_Panzerfaust": ("铁拳火箭弹","Panzerfaust","シュツルム・ファウスト","shell",2,3,80,10),
- "ZN_MS_14_BR": ("格鲁古古光束步枪","Gelgoog Beam Rifle","ゲルググ用ビーム・ライフル","beam",2,5,89,14),
+ "ZN_MS_14_BR": ("勇士光束步枪","Gelgoog Beam Rifle","ゲルググ用ビーム・ライフル","beam",2,5,89,14),
  "ZN_MMP80MG": ("MMP-80机枪","MMP-80 Machine Gun","MMP-80マシンガン","shell",2,4,90,10),
  "ZN_TwinBeamSword_A": ("双刃光束剑","Twin Beam Sword","ビーム・ナギナタ","melee",1,1,95,8),
  "Common_SingleVulcan_RX_79_G": ("胸部火神炮","Chest Vulcan","胸部バルカン砲","shell",1,2,95,5),
@@ -104,7 +104,7 @@ UNITS = [
    "Low-mobility support unit with a fixed shoulder cannon and machine gun or twin Big Guns.",
    "機動性の低い支援機。固定の肩部キャノンにマシンガンまたはビッグ・ガンを装備。"),
   [("machine_gun","ZN_120mmMG"),("big_gun","ZN_MS_06K_BigGun")], ["Common_Cannon_AntiAir","Common_Cqb_A"]),
- ("MS_14A","格鲁古古","Gelgoog","ゲルググ",
+ ("MS_14A","勇士","Gelgoog","ゲルググ",
   ("高性能泛用型：光束步枪、火箭筒或机枪套件，固定双刃光束剑与盾牌。",
    "High-performance general-purpose unit with a beam rifle, bazooka or machine gun, twin beam sword and shield.",
    "ビーム・ライフル、バズーカ、マシンガンを選択できる高性能汎用機。ビーム・ナギナタと盾を装備。"),

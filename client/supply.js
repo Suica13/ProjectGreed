@@ -7,10 +7,10 @@ window.SupplyUI = (() => {
     node.onclick = action;
     return node;
   };
-  function portrait(unitId, featured = false, index = 0, count = 2) {
+  function portrait(unitId, featured = false, index = 0, count = 2, group = false) {
     const modelId = featured && unitId === "RX_78_5" ? "RX_78_5__kit_0" : Economy.defaultModel(unitId);
     return SupplyDelivery.sprite(modelId, featured
-      ? { angle: count === 4 ? [315, 45, 225, 135][index] : index % 2 === 0 ? 270 : 90, shooting: true, pixelRatio: 2 } : {});
+      ? { angle: group ? 180 : count === 4 ? [315, 45, 225, 135][index] : index % 2 === 0 ? 270 : 90, shooting: !group, pixelRatio: group ? 1 : 2 } : {});
   }
   function resultName(result) {
     if (result.itemId) return I18n.text(Economy.supplyPools.find(pool => pool.tokenId === result.itemId).tokenName) + " ×" + result.quantity;
@@ -96,7 +96,8 @@ window.SupplyUI = (() => {
       card.setAttribute("aria-pressed", String(selected === entry.id));
       card.append(element("span", "supply-pool-number", "VOL. " + String(Economy.supplyPools.indexOf(entry) + 1).padStart(2, "0")));
       const art = element("div", "supply-card-art"); art.dataset.count = entry.featured.length;
-      entry.featured.forEach((unitId, index) => art.append(portrait(unitId, true, index, entry.featured.length)));
+      if (entry.groupPreview) art.classList.add("supply-group-card");
+      entry.featured.forEach((unitId, index) => art.append(portrait(unitId, true, index, entry.featured.length, entry.groupPreview)));
       card.append(art);
       const label = element("strong", "", entry.name);
       if (entry.machineName !== entry.name) label.append(element("small", "supply-pool-era", entry.machineName));
@@ -106,11 +107,15 @@ window.SupplyUI = (() => {
     cover.append(element("small", "supply-kicker", pool.machineName + " / SPECIAL SUPPLY"), element("h2", "", pool.name));
     for (const [index, unitId] of pool.featured.entries()) {
       const unit = element("figure"), model = UnitModels[Economy.defaultModel(unitId)];
-      unit.append(portrait(unitId, true, index, pool.featured.length), element("figcaption", "", model.name));
+      unit.title = I18n.text(model.name);
+      unit.append(portrait(unitId, true, index, pool.featured.length, pool.groupPreview), element("figcaption", "", model.name));
       units.append(unit);
     }
-    cover.append(units, element("span", "supply-featured-label", "注目单位 · " + pool.featured.map(id => UnitModels[Economy.defaultModel(id)].name).join(" / ")));
-    if (pool.featured.length > 2) { units.style.gridTemplateRows = "repeat(2, minmax(0, 1fr))"; units.classList.add("supply-featured-multiple"); }
+    cover.append(units, element("span", "supply-featured-label", pool.groupPreview ? "S + A · " + pool.featured.length : "注目单位 · " + pool.featured.map(id => UnitModels[Economy.defaultModel(id)].name).join(" / ")));
+    if (pool.groupPreview) {
+      units.classList.add("supply-group-preview");
+      cover.classList.add("supply-group-cover");
+    } else if (pool.featured.length > 2) { units.style.gridTemplateRows = "repeat(2, minmax(0, 1fr))"; units.classList.add("supply-featured-multiple"); }
     const rates = element("div", "supply-rates");
     for (const grade of pool.grades) {
       const badge = element("span", "", grade.id + "品 " + grade.weight + "%");

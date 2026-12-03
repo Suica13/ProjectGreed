@@ -51,6 +51,7 @@ function applyWeaponBalance(
   options = {},
 ) {
   const TB = require("./thunderbolt-balance.cjs");
+  require('../shared/conversion-rules.cjs').resetEraStats(prefab);
   TB.prepare(prefab);
   const Gbo2 = require("./gbo2-import-policy.cjs");
   Gbo2.prepare(prefab, definitions);
@@ -102,6 +103,7 @@ function applyWeaponBalance(
   }
   Conversion.globals(prefab, rules);
   Gbo2.apply(prefab, rules, options.adjustments);
+  Conversion.eraStats(prefab,rules);
   return TB.apply(prefab, rules, definitions, options.adjustments || require("../shared/catalog-adjustments.cjs").read());
 }
 module.exports = { applyWeaponBalance, synchronizeZZRifle };

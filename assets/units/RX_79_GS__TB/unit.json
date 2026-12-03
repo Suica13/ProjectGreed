@@ -1,0 +1,748 @@
+{
+  "schemaVersion": 2,
+  "id": "RX_79_GS__TB",
+  "code": "RX-79[GS]_TB",
+  "source": "GundamWars_Duel_A0/Units/BattleUnits/RX-79[GS]_TB/RX-79[GS]_TB.ini",
+  "materials": {
+    "textures": {
+      "RX-79[GS]_TB_Crotch_1.png": "textures/RX-79[GS]_TB_Crotch_1.png",
+      "RX-79[GS]_TB_Body_1.png": "textures/RX-79[GS]_TB_Body_1.png",
+      "RX-79[GS]_TB_ArmL_1.png": "textures/RX-79[GS]_TB_ArmL_1.png",
+      "RX-79[GS]_TB_ArmR_1.png": "textures/RX-79[GS]_TB_ArmR_1.png",
+      "RX-79[GS]_TB_ShoulderL_1.png": "textures/RX-79[GS]_TB_ShoulderL_1.png",
+      "RX-79[GS]_TB_ShoulderR_1.png": "textures/RX-79[GS]_TB_ShoulderR_1.png",
+      "RX-79[GS]_TB_Head_1.png": "textures/RX-79[GS]_TB_Head_1.png",
+      "RX-79[GS]_TB_Foot_1.png": "textures/RX-79[GS]_TB_Foot_1.png",
+      "RX-79[GS]_TB_LegL_1.png": "textures/RX-79[GS]_TB_LegL_1.png",
+      "RX-79[GS]_TB_LegR_1.png": "textures/RX-79[GS]_TB_LegR_1.png",
+      "EF_GroundTypeBeamRifle_TB.png": "textures/EF_GroundTypeBeamRifle_TB.png",
+      "EF_BeamSaber.png": "textures/EF_BeamSaber.png",
+      "EF_BeamJavelin_TB.png": "textures/EF_BeamJavelin_TB.png",
+      "RX-79[GS]_TB_BackArmL_1.png": "textures/RX-79[GS]_TB_BackArmL_1.png",
+      "RX-79[GS]_TB_BackArmR_1.png": "textures/RX-79[GS]_TB_BackArmR_1.png",
+      "EF_EarlyStandardTypeShield_TB_Green.png": "textures/EF_EarlyStandardTypeShield_TB_Green.png",
+      "MS.png": "textures/MS.png",
+      "Boost_1.png": "textures/Boost_1.png",
+      "BoostReversing_1.png": "textures/BoostReversing_1.png",
+      "ReferenceIcon.svg": "textures/ReferenceIcon.svg"
+    },
+    "icon": "ReferenceIcon.svg"
+  },
+  "skeleton": {
+    "Pelvis": {
+      "x": 0,
+      "y": -0.5
+    },
+    "Body": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftArm": {
+      "x": -9,
+      "y": 0
+    },
+    "RightArm": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftShoulder": {
+      "x": -9,
+      "y": 0
+    },
+    "RightShoulder": {
+      "x": 9,
+      "y": 0
+    },
+    "LeftWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "RightWeapon": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment12": {
+      "x": 0,
+      "y": 0
+    },
+    "Attachment13": {
+      "x": 0,
+      "y": 0
+    },
+    "Head": {
+      "x": 0,
+      "y": 0
+    },
+    "Eye": {
+      "x": 0,
+      "y": 0
+    },
+    "LeftFoot": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "LeftLeg": {
+      "x": -6,
+      "y": 0,
+      "endDirOffset": -8
+    },
+    "RightFoot": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    },
+    "RightLeg": {
+      "x": 6,
+      "y": 0,
+      "endDirOffset": 8
+    }
+  },
+  "layers": [
+    {
+      "name": "LeftFoot",
+      "texture": "RX-79[GS]_TB_Foot_1.png",
+      "bone": "LeftFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightFoot",
+      "texture": "RX-79[GS]_TB_Foot_1.png",
+      "bone": "RightFoot",
+      "order": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "LeftLeg",
+      "texture": "RX-79[GS]_TB_LegL_1.png",
+      "bone": "LeftLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "RightLeg",
+      "texture": "RX-79[GS]_TB_LegR_1.png",
+      "bone": "RightLeg",
+      "order": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "Boost",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.5,
+      "offset": {
+        "x": -8,
+        "y": -12
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.5,
+      "offset": {
+        "x": -8,
+        "y": -17
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "Boost_R",
+      "texture": "Boost_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.5,
+      "offset": {
+        "x": 6,
+        "y": -12
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "BoostReversing_R",
+      "texture": "BoostReversing_1.png",
+      "bone": "Body",
+      "order": 4,
+      "scale": 1.5,
+      "offset": {
+        "x": 6,
+        "y": -17
+      },
+      "scaleY": 1.5,
+      "rotation": 0,
+      "alpha": 0.75,
+      "frames": 3,
+      "frameFps": 12,
+      "frame": 0,
+      "visibleWhen": {
+        "moving": true,
+        "boosting": true
+      }
+    },
+    {
+      "name": "Crotch",
+      "texture": "RX-79[GS]_TB_Crotch_1.png",
+      "bone": "Pelvis",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmL",
+      "texture": "RX-79[GS]_TB_ArmL_1.png",
+      "bone": "LeftArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ArmR",
+      "texture": "RX-79[GS]_TB_ArmR_1.png",
+      "bone": "RightArm",
+      "order": 5,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "EF_GroundTypeBeamRifleR",
+      "texture": "EF_GroundTypeBeamRifle_TB.png",
+      "bone": "RightArm",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": 0,
+      "offset": {
+        "x": 0,
+        "y": 14
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 0
+      }
+    },
+    {
+      "name": "EF_BeamSaberR",
+      "texture": "EF_BeamSaber.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.85,
+      "rotation": -16,
+      "frames": 5,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 22
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 1
+      }
+    },
+    {
+      "name": "EF_BeamJavelinR",
+      "texture": "EF_BeamJavelin_TB.png",
+      "bone": "RightWeapon",
+      "order": 5.5,
+      "scale": 0.9,
+      "rotation": -15,
+      "frames": 2,
+      "frame": 1,
+      "offset": {
+        "x": 6,
+        "y": 20
+      },
+      "visibleWhen": {
+        "weaponDisplayIndex": 3
+      }
+    },
+    {
+      "name": "Body",
+      "texture": "RX-79[GS]_TB_Body_1.png",
+      "bone": "Body",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderL",
+      "texture": "RX-79[GS]_TB_ShoulderL_1.png",
+      "bone": "LeftShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "ShoulderR",
+      "texture": "RX-79[GS]_TB_ShoulderR_1.png",
+      "bone": "RightShoulder",
+      "order": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "BackArmL",
+      "texture": "RX-79[GS]_TB_BackArmL_1.png",
+      "bone": "Body",
+      "order": 6,
+      "scale": 1,
+      "rotation": -25,
+      "offset": {
+        "x": -1.5,
+        "y": -1
+      }
+    },
+    {
+      "name": "BackArmR",
+      "texture": "RX-79[GS]_TB_BackArmR_1.png",
+      "bone": "Body",
+      "order": 6,
+      "scale": 1,
+      "rotation": 25,
+      "offset": {
+        "x": 1.5,
+        "y": -1
+      }
+    },
+    {
+      "name": "Shield_Back_L",
+      "texture": "EF_EarlyStandardTypeShield_TB_Green.png",
+      "bone": "Body",
+      "order": 6,
+      "scale": 1,
+      "rotation": -35,
+      "offset": {
+        "x": -13,
+        "y": 2
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "Shield_Back_R",
+      "texture": "EF_EarlyStandardTypeShield_TB_Green.png",
+      "bone": "Body",
+      "order": 6,
+      "scale": 1,
+      "rotation": 35,
+      "offset": {
+        "x": 13,
+        "y": 2
+      },
+      "visibleWhen": {
+        "shieldVisible": true
+      }
+    },
+    {
+      "name": "Head",
+      "texture": "RX-79[GS]_TB_Head_1.png",
+      "bone": "Head",
+      "order": 7,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibleWhen": {
+        "visorClosed": false
+      }
+    }
+  ],
+  "animations": {
+    "OnMovingWalk": "../../animations/RX_79_GS__TB__OnMovingWalk.json",
+    "OnMovingBoost": "../../animations/RX_79_GS__TB__OnMovingBoost.json",
+    "OnMovingBoostReversing": "../../animations/RX_79_GS__TB__OnMovingBoostReversing.json",
+    "Common_Daze_A": "../../animations/RX_79_GS__TB__Common_Daze_A.json",
+    "Common_Stagger_A": "../../animations/RX_79_GS__TB__Common_Stagger_A.json",
+    "Common_Stun_A": "../../animations/RX_79_GS__TB__Common_Stun_A.json",
+    "Common_Guard": "../../animations/RX_79_GS__TB__Common_Guard.json",
+    "Common_Melee_F": "../../animations/RX_79_GS__TB__Common_Melee_F.json",
+    "Common_Melee_F_L": "../../animations/RX_79_GS__TB__Common_Melee_F_L.json",
+    "Skill_CqbCounterattack": "../../animations/RX_79_GS__TB__Skill_CqbCounterattack.json",
+    "Common_SemiAuto_Shoot_A": "../../animations/RX_79_GS__TB__Common_SemiAuto_Shoot_A.json",
+    "Common_SemiAuto_Shoot_A_L": "../../animations/RX_79_GS__TB__Common_SemiAuto_Shoot_A_L.json",
+    "Common_Single_DoubleShoot_A": "../../animations/RX_79_GS__TB__Common_Single_DoubleShoot_A.json",
+    "Common_Melee_A": "../../animations/RX_79_GS__TB__Common_Melee_A.json",
+    "Common_Melee_A_L": "../../animations/RX_79_GS__TB__Common_Melee_A_L.json",
+    "Common_Melee_B": "../../animations/RX_79_GS__TB__Common_Melee_B.json",
+    "Common_Melee_B_L": "../../animations/RX_79_GS__TB__Common_Melee_B_L.json",
+    "Common_Melee_TwoHanded_A": "../../animations/RX_79_GS__TB__Common_Melee_TwoHanded_A.json",
+    "Common_Melee_TwoHanded_A_L": "../../animations/RX_79_GS__TB__Common_Melee_TwoHanded_A_L.json",
+    "ImportedIdle": "../../animations/ImportedIdle.json",
+    "ProjectIdle": "../../animations/RX_79_GS__TB__ProjectIdle.json"
+  },
+  "stats": {
+    "hp": 44000,
+    "en": 750,
+    "move": 6,
+    "mobility": 120,
+    "cost": 500,
+    "counterLimit": 1,
+    "partStructuralStrength": 125,
+    "adaptability": {
+      "ground": 100,
+      "space": 50,
+      "water": 50,
+      "air": 50,
+      "atmosphere": 0,
+      "mountain": 100,
+      "forest": 75,
+      "snow": 75,
+      "desert": 75,
+      "rubble": 75
+    },
+    "accuracy": 110,
+    "commandAuras": [
+      {
+        "type": "cmdDef",
+        "name": "防御指挥",
+        "source": "Template/Unit/Skill/CmdDef.gw"
+      }
+    ],
+    "actionPoints": 10,
+    "sensors": {
+      "sight": 8,
+      "radar": 10,
+      "antiDetection": 0,
+      "revealOnDetection": false,
+      "antiDetect": false,
+      "stealth": false,
+      "stealthAqua": false,
+      "antiDetectAqua": false
+    },
+    "speed": 95
+  },
+  "attackBonuses": {
+    "shooting": 30,
+    "melee": 15,
+    "beam": 0,
+    "shell": 0
+  },
+  "defenses": {
+    "beam": {
+      "percent": 5,
+      "flat": 0
+    },
+    "shell": {
+      "percent": 15,
+      "flat": 250
+    },
+    "melee": {
+      "percent": 10,
+      "flat": 150
+    },
+    "dp": {
+      "percent": 10,
+      "flat": 20
+    },
+    "sp": {
+      "percent": 0,
+      "flat": 0
+    }
+  },
+  "shield": {
+    "hp": 4250,
+    "blockChance": 0.4,
+    "coverage": 0.5,
+    "defenses": {
+      "beam": {
+        "percent": 0,
+        "flat": 0
+      },
+      "shell": {
+        "percent": 10,
+        "flat": 25
+      },
+      "melee": {
+        "percent": 5,
+        "flat": 150
+      },
+      "dp": {
+        "percent": 10,
+        "flat": 25
+      }
+    },
+    "requiredParts": []
+  },
+  "sourceStats": {
+    "enBeforeReduction": 750,
+    "enCapacityMultiplier": 1,
+    "hp": 35000,
+    "walkSpeed": 0.65,
+    "boostSpeed": 1.35,
+    "turnSpeed": 1.75,
+    "reaction": 120,
+    "shooting": 130,
+    "melee": 115,
+    "partStructuralStrength": 125,
+    "accuracy": 110,
+    "unitLevel": 2000,
+    "balanceStatus": "native-level",
+    "tacticalMoveBeforeBonus": 5,
+    "adaptability": {
+      "ground": 100,
+      "space": 25,
+      "water": 50,
+      "air": 50,
+      "mountain": 100,
+      "atmosphere": 0
+    },
+    "sensors": {
+      "sight": 20,
+      "radar": 360,
+      "antiDetection": 0
+    },
+    "v17BaseHp": 35000,
+    "technologyEra": "UC_0079_T1",
+    "actionTurnSpeed": 1.75,
+    "mobilityMoveTarget": 6,
+    "nativeDuel": {
+      "hp": 1000,
+      "walkSpeed": 0.5,
+      "boostSpeed": 1.1,
+      "turnSpeed": 1.25,
+      "reaction": 0,
+      "shooting": 100,
+      "melee": 100,
+      "initialization": "unitCategory=1, unitLevel=4,  baseHpMax=6500, baseMoraleMax=1000, baseEnergyMax=1000, baseDpMax=1000,  baseMoveSpeed=0.5, baseTurnSpeed=1.25, baseHeight=1, baseMass=1000, reverseSpeedMultiplier=0.75,  boostMoveSpeed=1.1, boostTurnSpeed=1, boostOverHeatMax=50, boostCoolDownSpeed=1.5,  baseDetectRange=500, baseFogOfWarSightRange=memory.baseDetectRange/25, baseShootLevel=100, baseCqbLevel=100,  baseShellDef=20, baseBeamDef=10, baseCqbDef=15, baseDpDef=15, baseMoraleDef=15, baseSpDef=15,  shieldMax=2500, shieldShellDef=75, shieldBeamDef=75, shieldCqbDef=75, shieldDpDef=75,  groundAdaptability=120, cliftAdaptability=100, waterAdaptability=80, skyAdaptability=80, spaceAdaptability=100, canEnteringAtmosphere=false,  baseActionPoint=3, baseMovePoint=10, slgAttackRange=150"
+    },
+    "referenceUnits": {
+      "stats": "RX_79_G",
+      "handling": "RX_79_G",
+      "shield": "RX_79_G"
+    },
+    "technologyWeight": 1,
+    "nativeProductionQuantity": 3,
+    "multiShieldCount": 2
+  },
+  "presentation": {
+    "shield": true,
+    "mapScale": 1,
+    "battleScale": 1,
+    "idle": "ProjectIdle",
+    "move": "OnMovingBoost",
+    "stagger": "Common_Stagger_A",
+    "dodge": "ImportedIdle",
+    "deathEffect": "Explosion_Ground_1",
+    "walk": "OnMovingWalk",
+    "movement": "boost",
+    "thrusters": true
+  },
+  "name": "陆战型高达S型［TB］",
+  "localization": {
+    "zh": {
+      "name": "陆战型高达S型［TB］"
+    },
+    "en": {
+      "name": "Gundam Ground Type S [Thunderbolt]"
+    },
+    "ja": {
+      "name": "陸戦型ガンダムS型［TB］"
+    }
+  },
+  "tags": [
+    "EFSF",
+    "UC_0079_T1"
+  ],
+  "unitTags": [
+    "MS"
+  ],
+  "transport": {
+    "slotCost": 2,
+    "loadTags": [
+      "CanLoadInto",
+      "CanUseSFS"
+    ]
+  },
+  "weapons": {
+    "EF_GroundTypeBeamRifle_TB": {
+      "ref": "Duel_RX_79_GS__TB_EF_GroundTypeBeamRifle_TB__lv1",
+      "overrides": {
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Beam/EF_GroundTypeBeamRifle_TB.gw",
+          "barrels": [
+            {
+              "id": "EF_GroundTypeBeamRifle",
+              "x": 8,
+              "y": 16
+            }
+          ],
+          "entry": "action_Weapon0"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_GroundTypeBeamRifleR",
+              "point": {
+                "x": -1.176470588235294,
+                "y": -2.3529411764705883
+              }
+            }
+          ]
+        },
+        "requiredParts": [
+          "rightArm"
+        ]
+      }
+    },
+    "EF_BeamSaber": {
+      "ref": "Duel_RX_79_GS__TB_EF_BeamSaber__lv2",
+      "overrides": {
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamSaber.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamSaber",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon1"
+        },
+        "requiredParts": [
+          "rightArm"
+        ],
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_BeamSaberR",
+              "point": {
+                "x": -13.919520004239876,
+                "y": 22.934039030283554
+              }
+            }
+          ]
+        }
+      }
+    },
+    "EF_BeamJavelin_TB": {
+      "ref": "Duel_RX_79_GS__TB_EF_BeamJavelin_TB__lv2",
+      "overrides": {
+        "requiredParts": [
+          "rightArm"
+        ],
+        "source": {
+          "file": "Units/BattleUnits/Weapon/Cqb/EF_BeamJavelin_TB.gw",
+          "barrels": [
+            {
+              "id": "EF_BeamJavelin",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "entry": "action_Weapon3"
+        },
+        "muzzle": {
+          "mounts": [
+            {
+              "layer": "EF_BeamJavelinR",
+              "point": {
+                "x": -12.19103984420536,
+                "y": 19.739558061295824
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "skills": [],
+  "hangars": [],
+  "refits": [],
+  "mechanics": [
+    {
+      "id": "CqbCounterattack",
+      "status": "review",
+      "source": "Template/Unit/Skills/CqbCounterattack.gw",
+      "name": "CqbCounterattack"
+    },
+    {
+      "id": "DashAutoDefense",
+      "status": "review",
+      "source": "Template/Unit/Skills/DashAutoDefense.gw",
+      "name": "DashAutoDefense"
+    }
+  ],
+  "formOnly": false,
+  "weaponKits": [
+    {
+      "id": "default",
+      "name": "标准武装",
+      "cost": 0,
+      "weapons": [
+        "EF_GroundTypeBeamRifle_TB",
+        "EF_BeamSaber",
+        "EF_BeamJavelin_TB"
+      ],
+      "localization": {
+        "zh": {
+          "name": "标准武装"
+        },
+        "en": {
+          "name": "Standard Armament"
+        },
+        "ja": {
+          "name": "標準武装"
+        }
+      }
+    }
+  ],
+  "iconReference": {
+    "unitId": "RX_79_G",
+    "icon": "RX_79_G.png",
+    "badge": "TB",
+    "placement": "bottom-left"
+  }
+}
