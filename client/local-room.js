@@ -43,6 +43,8 @@ const LocalRoom = (() => {
     }
     engine = createRoomEngine({
       rules: Rules,
+      aiQueryBudgetMs: 2,
+      aiYieldMs: 8,
       send: deliver,
       randomId: id,
       randomToken: id,
@@ -54,6 +56,7 @@ const LocalRoom = (() => {
     engine.join(socket, {
       mode: "create",
       room: "OFFLINE",
+      aiConcurrentMoves: ClientSettings.aiConcurrentMoves(),
       name: PlayerProfile.name(),
       characterFaction: PlayerProfile.faction(),
       researched: byId("offlineRoomMode").value === "campaign" ? {} : Development.researchSnapshot(),

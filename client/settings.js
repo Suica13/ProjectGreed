@@ -2,6 +2,7 @@
 const ClientSettings = (() => {
   const key = "projectgreed.settings";
   const values = { master: 1, music: 1, sfx: 1 };
+  let aiConcurrentMoves = 3;
   let unitShadows = false, hidePilotDialogue = false, rotationLock = "";
   const orientations = ["portrait-primary","portrait-secondary","landscape-primary","landscape-secondary"];
   try {
@@ -9,6 +10,8 @@ const ClientSettings = (() => {
     for (const name of Object.keys(values))
       if (Number.isFinite(saved?.[name])) values[name] = Math.max(0, Math.min(1, saved[name]));
     rotationLock = orientations.includes(saved?.rotationLock) ? saved.rotationLock : "";
+    if (Number.isInteger(saved?.aiConcurrentMoves) && saved.aiConcurrentMoves >= 1 && saved.aiConcurrentMoves <= 12)
+      aiConcurrentMoves = saved.aiConcurrentMoves;
     unitShadows = saved?.unitShadows === true;
     hidePilotDialogue = saved?.hidePilotDialogue === true;
   } catch {}
@@ -16,11 +19,17 @@ const ClientSettings = (() => {
   const language = document.getElementById("settingsLanguage");
   function persist() {
     try {
-      localStorage.setItem(key, JSON.stringify({ ...values, unitShadows, hidePilotDialogue, rotationLock }));
+      localStorage.setItem(key, JSON.stringify({ ...values, unitShadows, hidePilotDialogue, rotationLock, aiConcurrentMoves }));
     } catch {}
   }
-  function render() {
+  let networkState = null;
+  function render(net = networkState) {
+    networkState = net;
     language.value = I18n.language;
+    const limit = document.getElementById("settingsAIMovementLimit");
+    limit.value = net?.active ? net.snapshot?.settings?.aiConcurrentMoves ?? 3 : aiConcurrentMoves;
+    limit.disabled = !!net?.active && (net.memberId !== net.snapshot?.hostId || !!net.awaiting);
+
     document.getElementById("settingsRotationLock").checked = !!rotationLock;
     document.getElementById("settingsUnitShadows").checked = unitShadows;
     document.getElementById("settingsHidePilotDialogue").checked = hidePilotDialogue;
@@ -48,6 +57,16 @@ const ClientSettings = (() => {
   });
   document.getElementById("settingsHidePilotDialogue").addEventListener("change", (event) => {
     hidePilotDialogue = event.target.checked;
+    persist();
+  });
+  document.getElementById("settingsAIMovementLimit").addEventListener("change", (event) => {
+    const value = Number(event.target.value);
+    if (!Number.isInteger(value) || value < 1 || value > 12) { render(); return; }
+    if (typeof Net !== "undefined" && Net.active) {
+      if (Net.memberId !== Net.snapshot?.hostId || Net.awaiting) { render(); return; }
+      Net.request("set_ai_movement_limit", { limit: value });
+    }
+    aiConcurrentMoves = value;
     persist();
   });
   const rotationToggle = document.getElementById("settingsRotationLock");
@@ -88,7 +107,7 @@ const ClientSettings = (() => {
   if (rotationLock || window.ProjectGreedAndroid?.setRotationLock) void applyRotation();
   window.addEventListener("language-change", render);
   document.getElementById("openClientSettings").onclick = () => {
-    render();
+    render(Net);
     dialog.showModal();
   };
   document.getElementById("closeClientSettings").onclick = () => dialog.close();
@@ -107,6 +126,8 @@ const ClientSettings = (() => {
   });
   render();
   return {
+    aiConcurrentMoves: () => aiConcurrentMoves,
+    refresh: () => { if (dialog.open) render(Net); },
     volume: (name) => values.master * values[name],
     set,
     values,

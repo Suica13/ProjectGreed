@@ -318,105 +318,111 @@ const WeaponInfo = (() => {
     return root;
   }
   function inspector(source, options = {}) {
-    const { unit, target, response = "counter", isCounter = false } = options;
-    const weapon = unit ? Rules.weaponStats(source, unit) : source;
-    const baseline = pluginBaseline(source, unit);
     const details = node("details", "weapon-inspector");
     details.append(node("summary", "", "详细"));
-    const body = node("div", "weapon-inspector-body");
-    const stats = node("dl", "weapon-detail-stats");
-    const rows = [
-      ["射程", weapon.min + "–" + weapon.max],
-      ["攻击轮数", roundsFor(weapon, unit)],
-      ["EN", amount(weapon.en)],
-    ];
-    if (unit) rows.push(["剩余 EN", amount(unit.en)]);
-    if (weapon.pilotRequirements?.length)
-      rows.push([
-        "本回合可用次数",
-        unit ? (unit.pilotWeaponTurnUses?.[weapon.id] ? "0/1" : "1/1") : "1",
-      ]);
-    if (Number.isInteger(weapon.maxUsesPerTurn))
-      rows.push([
-        "本回合可用次数",
-        unit
-          ? Math.max(0, weapon.maxUsesPerTurn - (unit.weaponTurnUses?.[weapon.id] || 0)) +
-            "/" +
-            weapon.maxUsesPerTurn
-          : weapon.maxUsesPerTurn,
-      ]);
-    if (Number.isInteger(weapon.maxUses))
-      rows.push([
-        unit ? "剩余次数" : "使用次数",
-        unit
-          ? Math.max(0, weapon.maxUses - (unit.weaponUses?.[weapon.id] || 0)) + "/" + weapon.maxUses
-          : weapon.maxUses,
-      ]);
-    if (["mortar", "snipe"].includes(weapon.special?.type))
-      rows.push(["冷却", "1 " + I18n.text("回合")]);
-    if ([weapon, ...(weapon.attack.steps || [])].some(payload => Object.entries(payload.damageComponents || {}).some(([key,value])=>key.endsWith("AP") && value>0)))
-      rows.push(["穿甲无视抗性", Math.round((weapon.armorPiercingIgnore ?? Rules.catalog.conversionRules.weapons.armorPiercingIgnore) * 100) + "%"]);
-    if (weapon.nativePayload?.DpDamage) rows.push(["DP", amount(weapon.nativePayload.DpDamage)]);
-    for (const [label, value] of rows) {
-      const modified = baseline && (label === "射程" ? weapon.min !== baseline.min || weapon.max !== baseline.max :
-        label === "EN" ? weapon.en !== baseline.en : label === "攻击轮数" ? roundsFor(weapon, unit) !== roundsFor(baseline, unit) : false);
-      stats.append(node("dt", "", label), node("dd", modified ? "plugin-modified-value" : "", String(value)));
-    }
-    body.append(stats);
-    if (unit && target)
+    let rendered = false;
+    details.ensureContent = () => {
+      if (!details.open || rendered) return;
+      const { unit, target, response = "counter", isCounter = false } = options;
+      const weapon = unit ? Rules.weaponStats(source, unit) : source;
+      const baseline = pluginBaseline(source, unit);
+      const body = node("div", "weapon-inspector-body");
+      const stats = node("dl", "weapon-detail-stats");
+      const rows = [
+        ["射程", weapon.min + "–" + weapon.max],
+        ["攻击轮数", roundsFor(weapon, unit)],
+        ["EN", amount(weapon.en)],
+      ];
+      if (unit) rows.push(["剩余 EN", amount(unit.en)]);
+      if (weapon.pilotRequirements?.length)
+        rows.push([
+          "本回合可用次数",
+          unit ? (unit.pilotWeaponTurnUses?.[weapon.id] ? "0/1" : "1/1") : "1",
+        ]);
+      if (Number.isInteger(weapon.maxUsesPerTurn))
+        rows.push([
+          "本回合可用次数",
+          unit
+            ? Math.max(0, weapon.maxUsesPerTurn - (unit.weaponTurnUses?.[weapon.id] || 0)) +
+              "/" +
+              weapon.maxUsesPerTurn
+            : weapon.maxUsesPerTurn,
+        ]);
+      if (Number.isInteger(weapon.maxUses))
+        rows.push([
+          unit ? "剩余次数" : "使用次数",
+          unit
+            ? Math.max(0, weapon.maxUses - (unit.weaponUses?.[weapon.id] || 0)) + "/" + weapon.maxUses
+            : weapon.maxUses,
+        ]);
+      if (["mortar", "snipe"].includes(weapon.special?.type))
+        rows.push(["冷却", "1 " + I18n.text("回合")]);
+      if ([weapon, ...(weapon.attack.steps || [])].some(payload => Object.entries(payload.damageComponents || {}).some(([key,value])=>key.endsWith("AP") && value>0)))
+        rows.push(["穿甲无视抗性", Math.round((weapon.armorPiercingIgnore ?? Rules.catalog.conversionRules.weapons.armorPiercingIgnore) * 100) + "%"]);
+      if (weapon.nativePayload?.DpDamage) rows.push(["DP", amount(weapon.nativePayload.DpDamage)]);
+      for (const [label, value] of rows) {
+        const modified = baseline && (label === "射程" ? weapon.min !== baseline.min || weapon.max !== baseline.max :
+          label === "EN" ? weapon.en !== baseline.en : label === "攻击轮数" ? roundsFor(weapon, unit) !== roundsFor(baseline, unit) : false);
+        stats.append(node("dt", "", label), node("dd", modified ? "plugin-modified-value" : "", String(value)));
+      }
+      body.append(stats);
+      if (unit && target)
+        body.append(
+          node(
+            "p",
+            "weapon-target-forecast",
+            attackForecastText(attackForecast(unit, target, weapon, response, isCounter)),
+          ),
+        );
       body.append(
-        node(
-          "p",
-          "weapon-target-forecast",
-          attackForecastText(attackForecast(unit, target, weapon, response, isCounter)),
-        ),
+        node("p", "weapon-detail-note", "伤害未计入目标防护与条件战斗加成；有驾驶员时包含属性与常驻天赋，次数包含多段命中。"),
       );
-    body.append(
-      node("p", "weapon-detail-note", "伤害未计入目标防护与条件战斗加成；有驾驶员时包含属性与常驻天赋，次数包含多段命中。"),
-    );
-    if (weapon.description) body.append(node("p", "", I18n.localized(weapon, "description")));
-    const all = (weapon.requiredParts || [])
-      .map((part) => I18n.text(partLabels[part] || part))
-      .join(" / ");
-    const any = (weapon.anyParts || [])
-      .map((part) => I18n.text(partLabels[part] || part))
-      .join(" / ");
-    if (all || any)
-      body.append(
-        node(
-          "p",
-          "",
-          I18n.text("安装部位：") +
-            (all || any) +
-            (any ? " · " + I18n.text("任一部位完好即可") : ""),
-        ),
+      if (weapon.description) body.append(node("p", "", I18n.localized(weapon, "description")));
+      const all = (weapon.requiredParts || [])
+        .map((part) => I18n.text(partLabels[part] || part))
+        .join(" / ");
+      const any = (weapon.anyParts || [])
+        .map((part) => I18n.text(partLabels[part] || part))
+        .join(" / ");
+      if (all || any)
+        body.append(
+          node(
+            "p",
+            "",
+            I18n.text("安装部位：") +
+              (all || any) +
+              (any ? " · " + I18n.text("任一部位完好即可") : ""),
+          ),
+        );
+      if (weapon.partBreakModifier !== undefined)
+        body.append(node("p", "", I18n.text("部位破坏系数") + " " + weapon.partBreakModifier));
+      body.append(node("strong", "", "目标倍率（100% 为无修正）"), effects(weapon, true));
+      const duration = amount(weapon.attack?.duration ?? 0);
+      const timeline = node("details", "weapon-timeline");
+      timeline.append(
+        node("summary", "", I18n.text("攻击流程") + " · " + duration + "s"),
+        flow(weapon),
       );
-    if (weapon.partBreakModifier !== undefined)
-      body.append(node("p", "", I18n.text("部位破坏系数") + " " + weapon.partBreakModifier));
-    body.append(node("strong", "", "目标倍率（100% 为无修正）"), effects(weapon, true));
-    const duration = amount(weapon.attack?.duration ?? 0);
-    const timeline = node("details", "weapon-timeline");
-    timeline.append(
-      node("summary", "", I18n.text("攻击流程") + " · " + duration + "s"),
-      flow(weapon),
-    );
-    body.append(timeline);
-    if (weapon.nativeTiming)
-      body.append(
-        node(
-          "small",
-          "",
-          I18n.text("原 MOD 演出：") +
-            amount(weapon.nativeTiming.duration) +
-            "s · " +
-            I18n.text("原CD") +
-            " " +
-            amount(weapon.nativeTiming.cooldown) +
-            "s",
-        ),
-      );
-    body.append(conversionRules(weapon));
-    details.append(body);
+      body.append(timeline);
+      if (weapon.nativeTiming)
+        body.append(
+          node(
+            "small",
+            "",
+            I18n.text("原 MOD 演出：") +
+              amount(weapon.nativeTiming.duration) +
+              "s · " +
+              I18n.text("原CD") +
+              " " +
+              amount(weapon.nativeTiming.cooldown) +
+              "s",
+          ),
+        );
+      body.append(conversionRules(weapon));
+      details.append(body);
+      rendered = true;
+    };
+    details.addEventListener("toggle", details.ensureContent);
     return details;
   }
   function classBadge(weapon, kind = WeaponClasses.classify(weapon)) {

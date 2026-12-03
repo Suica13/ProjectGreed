@@ -1246,7 +1246,9 @@ const SpriteRenderer = (() => {
     }
     // Only actor/effect references can add battle art. Player inventories,
     // portrait data, logs and the complete tile grid do not affect this set.
-    for (const value of [snapshot.game?.units, snapshot.game?.battlefield?.reserves,
+    for (const unit of snapshot.game?.units || [])
+      if (models[unit.model]) ids.add(unit.model);
+    for (const value of [snapshot.game?.battlefield?.reserves,
       snapshot.combatActors, snapshot.effectActors, snapshot.combats, snapshot.effectCombats,
       snapshot.battle, snapshot.playback?.skillEffect, snapshot.lastEvent, snapshot.effectEvent]) visit(value);
     if(snapshot.game?.campaignBattlefield)ids.add("Facility_HQ__standard");

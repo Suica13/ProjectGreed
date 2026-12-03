@@ -594,6 +594,7 @@ const Net = (() => {
           technologyLimitFaction: DevelopmentUI.selectedFaction(),
           ...Economy.connectionProfile(),
           storedUnits: Economy.storedUnits(),
+          aiConcurrentMoves: ClientSettings.aiConcurrentMoves(),
           roomMode: mode === "create" ? byId("newRoomMode").value : undefined,
           mode,
           room,
@@ -691,6 +692,7 @@ const Net = (() => {
       n.memberId = s.you.id;
     }
     n.started = s.started;
+    ClientSettings.refresh();
     ContractUI.receive(s);
     window.CampaignUI?.refreshBattleControls(s);
     document.body.classList.toggle("campaign-active", !!s.campaign);

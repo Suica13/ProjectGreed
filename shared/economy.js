@@ -325,17 +325,24 @@ const Economy = (() => {
     return true;
   }
   function creditAward(award) {
-    if (
-      !award ||
-      typeof award.id !== "string" ||
-      !award.id ||
-      !award.matchId ||
-      Object.hasOwn(state.claimed || {}, award.id)
-    )
-      return false;
+    return creditAwards([award]).length > 0;
+  }
+  function creditAwards(awards) {
+    let next;
+    const credited = [];
+    for (const award of awards) {
+      if (!award || typeof award.id !== "string" || !award.id || !award.matchId ||
+          Object.hasOwn((next || state).claimed || {}, award.id)) continue;
+      next ||= snapshot();
+      applyAward(next, award);
+      credited.push(award);
+    }
+    if (credited.length) commit(next);
+    return credited;
+  }
+  function applyAward(next, award) {
     if (![award.money, award.supplies].every((n) => Number.isSafeInteger(n) && n >= 0))
       throw Error("战斗资源奖励无效");
-    const next = snapshot();
     next.money += award.money;
     next.supplies += award.supplies;
     applyActivityRewards(next, {itemInventory:award.itemInventory,pluginInventory:award.pluginInventory});
@@ -453,7 +460,6 @@ const Economy = (() => {
     }
     for (const entry of next.contactTasks) if (entry.status === "ready") reclaimContactLoan(next, entry);
     next.claimed = { ...next.claimed, [award.id]: award.matchId };
-    return commit(next);
   }
   function connectionProfile() {
     // Only the fields used by room validation; omit receipts and base UI state.
@@ -1402,6 +1408,7 @@ const Economy = (() => {
     licenseOffer,
     licensePlan,
     creditAward,
+    creditAwards,
     creditActivity,
     purchaseMissingLicenses,
     baseModel,

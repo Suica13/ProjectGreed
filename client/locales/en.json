@@ -8276,5 +8276,7 @@
   "得到确切情报，这件古董在联邦的一个小基地里面。": "Reliable intelligence places it inside a small Federation base.",
   "这活很简单，把古董拿回来，顺带把联邦这个小基地给炸了。": "It's a simple job: recover the antique and blow up the base while you're there.",
   "放心，这票干完好处少不了你的，准备好了就出击吧。": "Don't worry, you'll be well rewarded. Sortie when ready.",
-  "壶已经交上去了，基地也没留下。报酬和那台强人都归你，这件事到此为止。": "The vase has been delivered, and the base is gone. The payment and that Gyan are yours. That concludes our business."
+  "壶已经交上去了，基地也没留下。报酬和那台强人都归你，这件事到此为止。": "The vase has been delivered, and the base is gone. The payment and that Gyan are yours. That concludes our business.",
+  "AI同时移动上限": "Maximum simultaneous AI moves",
+  "按移动编组计数，默认3组；联机时由房主设置。": "Counts moving groups. Default: 3. Controlled by the host online."
 }

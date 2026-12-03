@@ -13,6 +13,7 @@ function load(saved = {}) {
     ProfileMigrations: require("../shared/profile-migrations.js"),
     PILOT_DATA: require("../shared/pilots.json"),
     structuredClone,
+    require: require("node:module").createRequire(require.resolve("../shared/economy.js")),
     DEVELOPMENT_TREE: tree,
     ART: { models },
     module: { exports: {} },
@@ -126,4 +127,31 @@ test("license purchase cannot overspend or change memory when persistence fails"
  context.localStorage.setItem=()=>{throw Error("quota");};
  assert.throws(()=>E.purchaseLicense("RGM_79","EFSF"),/quota/);
  assert.equal(JSON.stringify(E.snapshot()),before);assert.equal(storage.get(E.key),persisted);
+});
+
+test("settlement batches persist once, deduplicate receipts and retry after write failure", () => {
+  const { E, context } = load();
+  const before = E.snapshot();
+  const awards = [
+    { id: "batch-a", matchId: "batch", money: 100, supplies: 2 },
+    { id: "batch-b", matchId: "batch", money: 200, supplies: 3 },
+  ];
+  const write = context.localStorage.setItem;
+  context.localStorage.setItem = () => { throw Error("disk full"); };
+  assert.throws(() => E.creditAwards(awards), /disk full/);
+  assert.deepEqual(E.snapshot(), before);
+  let writes = 0;
+  context.localStorage.setItem = (key, value) => { writes++; write(key, value); };
+  assert.equal(E.creditAwards([...awards, awards[0]]).length, 2);
+  assert.equal(writes, 1);
+  assert.equal(E.snapshot().money, before.money + 300);
+  assert.equal(E.snapshot().supplies, before.supplies + 5);
+  assert.equal(E.creditAwards(awards).length, 0);
+  assert.equal(writes, 1);
+  const saved = E.snapshot();
+  assert.throws(() => E.creditAwards([
+    { id: "batch-c", matchId: "batch", money: 1, supplies: 1 },
+    { id: "batch-invalid", matchId: "batch", money: -1, supplies: 1 },
+  ]));
+  assert.deepEqual(E.snapshot(), saved);
 });

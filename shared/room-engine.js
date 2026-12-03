@@ -34,6 +34,8 @@ function createRoomEngine({
   roomReturnMs = 5000,
   campaignReturnMs = 5000,
   aiDelayMs = 500,
+  aiQueryBudgetMs = 4,
+  aiYieldMs = 0,
   randomAIMoveDelay = () => Math.floor(Math.random() * 1001),
   aiBattleMs = 10000,
   hostReconnectMs = 0,
@@ -2608,10 +2610,21 @@ function createRoomEngine({
     typeof MovementTiming !== "undefined" ? MovementTiming : require("./movement-timing.js");
   const largeContractAI = (room) => room.settings.mode === "sweep" && Number(room.settings.sweepDifficulty) >= 6;
   const aiMoveJitter = (room) => Math.min(largeContractAI(room) ? 120 : 1000, Math.max(0, Math.floor(randomAIMoveDelay())));
-  const movingAISquads = (room, now) => new Set(room.game.units.filter(u =>
-    u.hp > 0 && u.team === room.game.team && (aiUnitMoves(room).get(u.id) || 0) > now &&
-    aiControlled(room, room.seats[G.controllerOf(room.game, u)])
-  ).map(u => G.controllerOf(room.game, u) + ":" + (u.squadId || u.id))).size;
+  function aiMovementCapacity(room, now) {
+    const groups = new Map(), moves = aiUnitMoves(room);
+    for (const u of room.game.units) {
+      const until = moves.get(u.id) || 0;
+      if (u.hp <= 0 || u.team !== room.game.team || until <= now) continue;
+      const controller = G.controllerOf(room.game, u);
+      if (!aiControlled(room, room.seats[controller])) continue;
+      const key = controller + ":" + (u.squadId || u.id);
+      groups.set(key, Math.max(groups.get(key) || 0, until));
+    }
+    return { count: groups.size, nextAt: groups.size ? Math.min(...groups.values()) : now };
+  }
+  const aiMovementLimit = room => Number.isInteger(room.settings.aiConcurrentMoves) &&
+    room.settings.aiConcurrentMoves >= 1 && room.settings.aiConcurrentMoves <= 12
+      ? room.settings.aiConcurrentMoves : 3;
   function aiMoveUntil(room, seat) {
     let moves = aiMovement.get(room);
     if (!moves) aiMovement.set(room, (moves = new Map()));
@@ -3178,7 +3191,7 @@ function createRoomEngine({
     const clock = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
     while (rooms.get(room.code) === room && room.revision === revision && room.game === board) {
       const step = G.withModelQuery(() => {
-        const deadline = clock() + 4;
+        const deadline = clock() + aiQueryBudgetMs;
         let result;
         do {
           result = query.next();
@@ -3188,7 +3201,7 @@ function createRoomEngine({
       if (step.done) return step.value;
       // Let rendering, other rooms and human commands run between expensive
       // transport probes. Any intervening revision discards the stale decision.
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await new Promise((resolve) => setTimeout(resolve, aiYieldMs));
     }
     return null;
   }
@@ -3641,10 +3654,14 @@ function createRoomEngine({
     const movementDelay = bots.length
       ? Math.max(0, Math.min(...bots.map((p) => aiMoveUntil(room, p.seat))) - Date.now())
       : 0;
+    const capacity = aiMovementCapacity(room, Date.now());
+    const capacityDelay = room.phase === "idle" && capacity.count >= aiMovementLimit(room)
+      ? Math.max(0, capacity.nextAt - Date.now()) : 0;
     const delay =
       room.phase === "battle"
         ? aiBattleMs
         : Math.max(
+            capacityDelay,
             movementDelay > 0
               ? movementDelay
               : room.phase === "idle"
@@ -3739,13 +3756,7 @@ function createRoomEngine({
           const lanes = pivot < 0 ? ordered : [...ordered.slice(pivot), ...ordered.slice(0, pivot)];
           for (const player of lanes) {
             if (room.turnDone[player.seat] || aiMoveUntil(room, player.seat) > now) continue;
-            if (largeContractAI(room) && movingAISquads(room, now) >= 3) continue;
-            const army = room.game.units.filter(
-              (u) => u.hp > 0 && G.controllerOf(room.game, u) === player.seat,
-            );
-            const parallel = army.length < 8 ? 1 : Math.min(4, Math.ceil(army.length / 4));
-            const moving = army.filter((u) => (aiUnitMoves(room).get(u.id) || 0) > now).length;
-            if (!largeContractAI(room) && moving >= parallel) continue;
+            if (aiMovementCapacity(room, now).count >= aiMovementLimit(room)) break;
             pacing.seat = player.seat;
             await advancePlayer(player.seat, new Set());
             pacing.nextAt = Date.now() + (largeContractAI(room) ? 40 : 120 + Math.floor(aiMoveJitter(room) * 0.08));
@@ -4056,6 +4067,19 @@ function createRoomEngine({
           throw Error("你目前不能查看该聊天频道。");
         send(ws, { type: "chat", message: cached.message, ack: id });
       } else send(ws, state(room, id, member));
+      return;
+    }
+    if (msg.action === "set_ai_movement_limit") {
+      if (room.hostId !== member.id) throw Error("只有房主可以调整AI同时移动上限");
+      if (msg.revision !== room.revision) throw Error("房间状态已更新，请重试");
+      if (!Number.isInteger(msg.limit) || msg.limit < 1 || msg.limit > 12)
+        throw Error("AI同时移动上限必须为1至12");
+      room.settings.aiConcurrentMoves = msg.limit;
+      cache.set(id, true);
+      room.revision++;
+      clearTimeout(aiTimers.get(room));
+      aiTimers.delete(room);
+      broadcast(room, id, member);
       return;
     }
     if (msg.action === "mission_choose") {
@@ -4751,6 +4775,7 @@ function createRoomEngine({
                 sweepDifficulty: Number(msg.sweepDifficulty ?? room.settings.sweepDifficulty ?? 1),
                 mapId: map.id,
                 fogMode: G.validateFogMode(msg.fogMode ?? room.settings.fogMode),
+                aiConcurrentMoves: aiMovementLimit(room),
                 pilotDialogue: msg.pilotDialogue ?? room.settings.pilotDialogue ?? true,
                 surfaceCover: msg.surfaceCover ?? room.settings.surfaceCover ?? true,
                 weather: msg.weather ?? room.settings.weather ?? "map",
@@ -5727,6 +5752,8 @@ function createRoomEngine({
         settings: {
                 ...G.defaultRoomSettings(),
                 mode: G.validateBattleMode(msg.roomMode),
+                aiConcurrentMoves: Number.isInteger(msg.aiConcurrentMoves) &&
+                  msg.aiConcurrentMoves >= 1 && msg.aiConcurrentMoves <= 12 ? msg.aiConcurrentMoves : 3,
               },
         turnDone: [false, false],
         members: new Map(),

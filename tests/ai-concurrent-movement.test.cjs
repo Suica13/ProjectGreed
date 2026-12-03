@@ -77,13 +77,13 @@ test("all movement lengths and combat playback use a single 1.5x presentation ra
  assert.equal(Timing.combatRate(true,true),1.5,"replay speed is already applied by its virtual clock");
 });
 
-test("large AI armies launch commands on separate ticks with round-robin fairness", async t => {
+for (const limit of [1, 3]) test("AI armies respect global movement limit " + limit + " with round-robin fairness", async t => {
   let serial=0;
   const seen=new Set(), moves=[];
   const engine=createRoomEngine({rules:G,randomId:()=>"paced-"+(++serial),randomSeed:()=>1,
     randomToken:()=>"paced-token-"+(++serial),randomAIMoveDelay:()=>0,aiDelayMs:1,
     send:(ws,frame)=>{const event=frame.lastEvent;if(event?.type==="move"&&!seen.has(event.id)){
-      seen.add(event.id);moves.push({id:event.unitId,time:Date.now(),revision:frame.revision});
+      seen.add(event.id);moves.push({id:event.unitId,time:Date.now(),duration:Timing.duration(event.path),revision:frame.revision});
     }}});
   t.after(()=>engine.close());
   const clients=Array.from({length:4},()=>({readyState:1}));
@@ -92,7 +92,12 @@ test("large AI armies launch commands on separate ticks with round-robin fairnes
   function act(seat,action,fields={}){engine.action(clients[seat],{id:"paced-action-"+(++serial),
     revision:room.revision,round:room.game?.round,action,...fields});}
   act(0,"configure_room",{...G.defaultRoomSettings(),mapId:"crossroads_2v2",fogMode:"disabled",battleMode:"quick",formationStyle:"free"});
+  assert.equal(room.settings.aiConcurrentMoves, 3);
+  act(0, "set_ai_movement_limit", {limit});
+  assert.equal(room.settings.aiConcurrentMoves, limit);
   for(const ws of clients.slice(1))engine.join(ws,{mode:"join",room:room.code,characterFaction:"PMC",licenses:{Type61:true},inventory:{Type61:8},kits:{Type61__standard:8}});
+  assert.throws(() => act(1, "set_ai_movement_limit", {limit: 12}), /房主/);
+  assert.throws(() => act(0, "set_ai_movement_limit", {limit: 0}), /1至12/);
   const formation=Array.from({length:8},()=>({unitId:"Type61",kitId:"standard"}));
   for(let seat=0;seat<4;seat++)act(seat,"set_ready",{ready:true,formation});
   act(0,"start_game",{formation});
@@ -111,6 +116,10 @@ test("large AI armies launch commands on separate ticks with round-robin fairnes
   assert.ok(moves.length>=4,"both large armies must continue acting");
   const gaps=moves.slice(1).map((entry,index)=>entry.time-moves[index].time);
   assert.ok(gaps.every(gap=>gap>=100),"no same-tick command bursts: "+gaps.join(","));
+  for (const move of moves) {
+    const active = moves.filter(other => other.time <= move.time && other.time + other.duration > move.time);
+    assert.ok(active.length <= limit, "global movement capacity exceeded");
+  }
   const owners=moves.map(event=>G.ownerOf(room.game.units.find(u=>u.id===event.id)));
   assert.deepEqual(owners.slice(0,2),[0,2],"one player cannot occupy all launch slots first");
 });

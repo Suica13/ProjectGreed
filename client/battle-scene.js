@@ -24,8 +24,15 @@ const BattleScene = (() => {
     mapBarScale: 1,
   };
 
+  let cachedSettings = null, settingsProfile = null;
+  window.addEventListener("ui-layout-change", () => { cachedSettings = null; });
   function settings() {
-    return { ...defaults, ...window.UILayout?.battle() };
+    const profile = window.UILayout?.profile();
+    if (!cachedSettings || profile !== settingsProfile) {
+      cachedSettings = { ...defaults, ...window.UILayout?.battle() };
+      settingsProfile = profile;
+    }
+    return cachedSettings;
   }
 
   // 返回 CSS 像素坐标。Canvas 的物理像素由设备像素比处理。

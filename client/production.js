@@ -95,15 +95,14 @@ const ProductionUI = (() => {
       snapshot.startedFromSave
     )
       return;
-    for (const award of snapshot.economyAwards || []) {
-      try {
-        if (Economy.creditAward(award)) RewardNotifications.add("currency", award, snapshot);
-      } catch (error) {
-        note("战斗结算保存失败：" + Economy.errorMessage(error));
-        break;
-      }
+    try {
+      for (const award of Economy.creditAwards(snapshot.economyAwards || []))
+        RewardNotifications.add("currency", award, snapshot);
+    } catch (error) {
+      note("战斗结算保存失败：" + Economy.errorMessage(error));
     }
   }
+
   function productionNote(prefab) {
     return I18n.text("无法直接生产");
   }

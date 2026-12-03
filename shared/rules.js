@@ -348,6 +348,7 @@ const Tactics = (() => {
   }
   function defaultRoomSettings() {
     return {
+      aiConcurrentMoves: 3,
       mode: "regular",
       formationStyle: "standard",
       regularEra: "UC_0079_T1",

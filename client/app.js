@@ -413,7 +413,10 @@ function restorePanelView(state) {
       : entry.path.reduce((parent, index) => parent?.children[index], state.root);
   for (const entry of state.entries) {
     const node = resolve(entry);
-    if (node?.tagName === "DETAILS" && entry.open !== undefined) node.open = entry.open;
+    if (node?.tagName === "DETAILS" && entry.open !== undefined) {
+      node.open = entry.open;
+      node.ensureContent?.();
+    }
   }
   for (const entry of state.entries) {
     const node = resolve(entry);
