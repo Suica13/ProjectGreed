@@ -27,7 +27,7 @@ window.ContainerTexture = (() => {
   return {get:(color="cargo-yellow")=>cache.get(color.split("-").slice(0,2).join("-")),ready};
 })();
 window.SupplyDelivery = (() => {
-  function sprite(modelId, { angle = 210, shooting = false, flying = false, pixelRatio = 1 } = {}) {
+  function sprite(modelId, { angle = 210, shooting = false, flying = false, pixelRatio = 1, worldScale = null } = {}) {
     const canvas = element("canvas", "supply-unit-preview");
     canvas.width = 480 * pixelRatio;
     canvas.height = 360 * pixelRatio;
@@ -59,7 +59,11 @@ window.SupplyDelivery = (() => {
       }
       if (right > left && bottom > top) {
         const width = right - left, height = bottom - top;
-        const scale = Math.min(canvas.width * .9 / width, canvas.height * .9 / height);
+        const scale = worldScale ?? Math.min(canvas.width * .9 / width, canvas.height * .9 / height);
+        if (worldScale !== null) {
+          canvas.width = Math.ceil(width * scale + 12);
+          canvas.height = Math.ceil(height * scale + 12);
+        }
         const output = canvas.getContext("2d");
         output.imageSmoothingEnabled = false;
         // Render source layers directly at final resolution; never enlarge the measuring raster.
@@ -68,6 +72,48 @@ window.SupplyDelivery = (() => {
       }
       canvas.dataset.spriteReady = "true";
     }).catch(error => note(error.message));
+    return canvas;
+  }
+  const groupCache = new Map();
+  function groupPortrait(unitIds) {
+    const canvas = element("canvas", "supply-group-art");
+    canvas.width = 1000; canvas.height = 800;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", unitIds.map(id=>UnitModels[Economy.defaultModel(id)].name).join(" / "));
+    const key = unitIds.join(",");
+    if (!groupCache.has(key)) groupCache.set(key, (async()=>{
+      const entries = unitIds.map((id,index)=>{
+        const modelId=Economy.defaultModel(id),model=UnitModels[modelId],ship=model.unitTags?.includes("Ship");
+        const angle=ship?180:[160,195,175,205][index%4];
+        return {id,ship,angle,image:sprite(modelId,{angle,worldScale:2})};
+      });
+      await Promise.all(entries.map(e=>e.image.spriteReady));
+      const ships=entries.filter(e=>e.ship), others=entries.filter(e=>!e.ship);
+      const gap=24,rows=[];
+      // Establish one native scale, then double the foreground against distant ships.
+      for(let i=0;i<others.length;i+=8) rows.push(others.slice(i,i+8));
+      const width=Math.max(...rows.map(row=>row.reduce((n,e)=>n+e.image.width+gap,0)),ships.reduce((n,e)=>n+e.image.width+gap,0));
+      const heights=rows.map(row=>Math.max(...row.map(e=>e.image.height))+gap);
+      const shipHeight=Math.max(0,...ships.map(e=>e.image.height));
+      const height=heights.reduce((a,b)=>a+b,0)+shipHeight*.65;
+      const scale=Math.min(940/width,720/height), result=document.createElement("canvas");result.width=1000;result.height=800;
+      const ctx=result.getContext("2d");ctx.imageSmoothingEnabled=false;
+      const draw=(row,y,layerScale=scale,centered=false)=>{
+        const total=row.reduce((n,e)=>n+e.image.width+gap,0)-gap;
+        let x=(1000-total*layerScale)/2;
+        for(const e of row){e.bounds={x,y:centered?y-e.image.height*layerScale/2:y,width:e.image.width*layerScale,height:e.image.height*layerScale};e.renderScale=2*layerScale;ctx.drawImage(e.image,e.bounds.x,e.bounds.y,e.bounds.width,e.bounds.height);x+=(e.image.width+gap)*layerScale;}
+      };
+      ctx.globalAlpha=.65;
+      draw(ships,760-shipHeight*scale);
+      ctx.globalAlpha=1;
+      for(let i=0;i<others.length;i+=4)draw(others.slice(i,i+4),130+i/4*175,scale*2,true);
+      result.layout=entries.map(({id,ship,angle,bounds,renderScale})=>({id,ship,angle,scale:renderScale,...bounds}));
+      return result;
+    })());
+    canvas.spriteReady=groupCache.get(key).then(result=>{
+      canvas.getContext("2d").drawImage(result,0,0);canvas.dataset.spriteReady="true";
+      canvas.dataset.layout=JSON.stringify(result.layout);
+    }).catch(error=>{groupCache.delete(key);note(error.message);});
     return canvas;
   }
   function open(results, rewardCard, { revealOnly = false } = {}) {
@@ -187,5 +233,5 @@ window.SupplyDelivery = (() => {
       });
     });
   }
-  return { sprite, open };
+  return { sprite, groupPortrait, open };
 })();

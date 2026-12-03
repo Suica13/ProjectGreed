@@ -57,7 +57,12 @@ const MusicPlayer = (() => {
   function sync() {
     const snapshot = typeof Net === "undefined" ? null : Net.snapshot;
     const strategic = snapshot?.settings?.mode === "campaign";
-    const scene = typeof pageView !== "undefined" && pageView === "game" ? "battle" : "menu";
+    const inBattle = typeof pageView !== "undefined" && pageView === "game";
+    const contract = snapshot?.contract;
+    const extractionOnly = inBattle && snapshot?.settings?.mode === "sweep" &&
+      !snapshot.rewardsSettled && snapshot.game?.winner == null &&
+      contract?.objectives?.length > 0 && contract.objectives.every(objective => objective.status === "completed");
+    const scene = !inBattle ? "menu" : extractionOnly ? "final" : "battle";
     const member = snapshot?.members?.find((entry) => entry.id === snapshot.you?.id);
     const team = Number.isInteger(member?.seat) ? member.seat % 2 : 0;
     const faction = strategic

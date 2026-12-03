@@ -97,7 +97,8 @@ window.SupplyUI = (() => {
       card.append(element("span", "supply-pool-number", "VOL. " + String(Economy.supplyPools.indexOf(entry) + 1).padStart(2, "0")));
       const art = element("div", "supply-card-art"); art.dataset.count = entry.featured.length;
       if (entry.groupPreview) art.classList.add("supply-group-card");
-      entry.featured.forEach((unitId, index) => art.append(portrait(unitId, true, index, entry.featured.length, entry.groupPreview)));
+      if (entry.groupPreview) art.append(SupplyDelivery.groupPortrait(entry.featured));
+      else entry.featured.forEach((unitId, index) => art.append(portrait(unitId, true, index, entry.featured.length)));
       card.append(art);
       const label = element("strong", "", entry.name);
       if (entry.machineName !== entry.name) label.append(element("small", "supply-pool-era", entry.machineName));
@@ -105,7 +106,8 @@ window.SupplyUI = (() => {
       list.append(card);
     }
     cover.append(element("small", "supply-kicker", pool.machineName + " / SPECIAL SUPPLY"), element("h2", "", pool.name));
-    for (const [index, unitId] of pool.featured.entries()) {
+    if (pool.groupPreview) units.append(SupplyDelivery.groupPortrait(pool.featured));
+    else for (const [index, unitId] of pool.featured.entries()) {
       const unit = element("figure"), model = UnitModels[Economy.defaultModel(unitId)];
       unit.title = I18n.text(model.name);
       unit.append(portrait(unitId, true, index, pool.featured.length, pool.groupPreview), element("figcaption", "", model.name));

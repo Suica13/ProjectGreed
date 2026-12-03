@@ -26,11 +26,6 @@
       "scene": "battle"
     },
     {
-      "name": "Battle_06",
-      "file": "Battle_05.mp3",
-      "scene": "battle"
-    },
-    {
       "name": "Battle_07",
       "file": "Battle_07.mp3",
       "scene": "battle"
@@ -61,6 +56,21 @@
       "scene": "battle"
     },
     {
+      "name": "Battle_13",
+      "file": "Battle_13.mp3",
+      "scene": "battle"
+    },
+    {
+      "name": "Battle_Final_01",
+      "file": "Battle_Final_01.mp3",
+      "scene": "final"
+    },
+    {
+      "name": "Battle_Final_02",
+      "file": "Battle_Final_02.mp3",
+      "scene": "final"
+    },
+    {
       "name": "Menu_01",
       "file": "Menu_01.mp3",
       "scene": "menu"
@@ -88,6 +98,26 @@
     {
       "name": "Menu_06",
       "file": "Menu_06.mp3",
+      "scene": "menu"
+    },
+    {
+      "name": "Menu_07",
+      "file": "Menu_07.mp3",
+      "scene": "menu"
+    },
+    {
+      "name": "Menu_08",
+      "file": "Menu_08.mp3",
+      "scene": "menu"
+    },
+    {
+      "name": "Menu_09",
+      "file": "Menu_09.mp3",
+      "scene": "menu"
+    },
+    {
+      "name": "Menu_10",
+      "file": "Menu_10.mp3",
       "scene": "menu"
     }
   ],
