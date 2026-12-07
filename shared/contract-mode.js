@@ -1468,7 +1468,7 @@ const ContractMode = (() => {
     }
     for (let i = 0; i < d.events + special.length; i++) {
       const task = special[i-d.events],
-        definition = task ? {...(kinds.find(k=>k.type===(task.kind==="enemybase"?"factory":task.kind)) || {hint:task.kind==="recon"?"接近并侦察所有标记目标，不能提前击毁。":"接近运输舰开始护送，保护其抵达撤离区。"}),type:task.kind,name:task.eventName,
+        definition = task ? {...(kinds.find(k=>k.type===(task.kind==="enemybase"?"factory":task.kind)) || {hint:task.kind==="recon"?"进入所有标记目标5格内完成侦察，允许击破目标。":"接近运输舰开始护送，保护其抵达撤离区。"}),type:task.kind,name:task.eventName,
           ...(task.kind==="enemybase"?{hint:"摧毁重兵防守的敌军基地，并成功撤离。"}:{})} : types[i % types.length],
         point = { ...locations[i] },
         objective = {
@@ -1855,8 +1855,8 @@ const ContractMode = (() => {
       if (["completed","failed"].includes(o.status)) continue;
       if(o.type==="recon"){
         for(const id of o.targets){const u=game.units.find(u=>u.id===id);if(o.scanned.includes(id))continue;
-          if(!u || u.hp<=0){failObjective(state,o);break;}
-          if(near(game,G,u,0,3).some(a=>!a.contractAlly)){startObjective(state,o);o.scanned.push(id);}}
+          if(!u)continue;
+          if(near(game,G,u,0,5).some(a=>!a.contractAlly)){startObjective(state,o);o.scanned.push(id);}}
         o.progress=o.scanned.length;if(o.progress>=o.required)completeObjective(state,o);continue;
       }
       if(o.type==="escort"){

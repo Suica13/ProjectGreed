@@ -21,6 +21,21 @@ function fixture(n){
  return {room,task,host,player:game.units[0],state:game.mission.commission,poll:()=>M.poll(room,G,()=>{})};
 }
 
+test('recon accepts five tiles and destroyed turrets without bypassing scouting or extraction',()=>{
+ const f=fixture(16),c=G.getMap(f.task.missionId).mission.commission,node=c.nodes[0];
+ const target=f.room.game.units.find(u=>u.missionActor===node.actor);
+ f.player.y=target.y;
+ for(let x=target.x-20;x<=target.x;x++){f.player.x=x;if(G.dist(f.player,target)===6)break;}
+ assert.equal(G.dist(f.player,target),6);
+ M.commissions.poll(f.room,G);assert(!f.state.visited.includes(node.id));
+ target.hp=0;M.commissions.poll(f.room,G);assert(!f.state.failed);assert(!f.state.visited.includes(node.id));
+ f.player.x++;assert.equal(G.dist(f.player,target),5);M.commissions.poll(f.room,G);assert(f.state.visited.includes(node.id));
+ const once=f.state.visited.length;M.commissions.poll(f.room,G);assert.equal(f.state.visited.length,once);
+ for(const n of c.nodes){const u=f.room.game.units.find(u=>u.missionActor===n.actor);u.hp=0;Object.assign(f.player,{x:u.x,y:u.y});M.commissions.poll(f.room,G);}
+ assert.equal(f.state.visited.length,c.nodes.length);assert(!f.state.failed);assert.notEqual(f.room.game.mission.requestedWinner,0);
+ Object.assign(f.player,{x:c.extraction.x,y:c.extraction.y});M.commissions.poll(f.room,G);assert.equal(f.room.game.mission.requestedWinner,0);
+});
+
 test('29 original-text tasks cover both technology tiers; five special stages use mission mode',()=>{
  assert.equal(tasks.length,29);assert.deepEqual(tasks.filter(t=>t.missionId).map(t=>t.number),[13,15,16,19,29]);
  const ids=new Set([C.introPlan('efsf'),...tasks.flatMap(C.planIds)]);

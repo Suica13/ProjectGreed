@@ -87,6 +87,18 @@ function moveTo(G, u, p) {
   delete u.plan;
   delete u.pendingMove;
 }
+
+test('recon contract accepts five tiles and destroyed targets only after approaching',t=>{
+ const f=fixture(t,{difficulty:7,environment:'space',contactTasks:[{id:'efsf-21',status:'accepted',progress:0}]}),g=f.room.game;
+ const o=g.contract.objectives.find(o=>o.type==='recon');assert(o);
+ const point={x:Math.max(...G.cells(f.actor).map(c=>c.x))+6,y:f.actor.y};
+ for(const id of o.targets)Object.assign(g.units.find(u=>u.id===id),point);
+ C.poll(f.room,G);assert.equal(o.progress,0);
+ for(const id of o.targets)g.units.find(u=>u.id===id).hp=0;
+ C.poll(f.room,G);assert.notEqual(o.status,'failed');assert.equal(o.progress,0);
+ f.actor.x++;C.poll(f.room,G);assert.equal(o.status,'completed');assert.equal(o.progress,o.required);
+ C.poll(f.room,G);assert.equal(o.scanned.length,o.required);
+});
 function clearEnemies(f) {
   for (const u of f.room.game.units.filter((u) => u.team === 1)) u.hp = 0;
 }

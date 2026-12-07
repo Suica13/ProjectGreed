@@ -47,9 +47,9 @@ const MissionCommissions = (() => {
     const guardsCleared = !c.clearTargets || targets.every(dead);
     if (update && guardsCleared) for (const node of c.nodes || []) {
       const actor = node.actor && g.units.find(u => u.missionActor === node.actor);
-      if (node.actor && (!actor || actor.hp <= 0)) continue;
+      if (node.actor && (!actor || actor.hp <= 0) && c.kind !== "recon") continue;
       const point = actor || node;
-      if (!s.visited.includes(node.id) && units.some(u => G.dist(u, point) <= (c.kind === "recon" ? 3 : 1)))
+      if (!s.visited.includes(node.id) && units.some(u => G.dist(u, point) <= (c.kind === "recon" ? 5 : 1)))
         s.visited.push(node.id);
     }
     const groups = c.targetGroups?.map(group => m.actors.filter(a => a.group === group));
@@ -66,7 +66,6 @@ const MissionCommissions = (() => {
     if (!s) return;
     observe(room,G);
     const m = G.getMap(room.settings.mapId).mission, c = m.commission, p = progress(room,G,true);
-    if(c.kind === "recon" && c.nodes.some(n => !s.visited.includes(n.id) && g.units.some(u => u.missionActor === n.actor && u.hp <= 0)))s.failed=true;
     if (s.failed || (c.deadlineRound && g.round > c.deadlineRound)) g.mission.requestedWinner = 1;
     else if (m.victory.type === "commission" && p.complete && (!c.surviveRound || g.round >= c.surviveRound))
       g.mission.requestedWinner = 0;

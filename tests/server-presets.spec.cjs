@@ -3,7 +3,7 @@ const { pathToFileURL } = require("node:url"),
   path = require("node:path");
 const { createServer } = require("../server.js");
 const fileURL = pathToFileURL(path.resolve("public/client.html")).href;
-const addresses = ["64.83.48.234:1313", "126.227.168.176:1313"];
+const addresses = require("../client/config.json").presetServers.map(server => server.address);
 async function open(page) {
   await page.locator("#openSkirmish").click();
   await page.locator("#openRooms").click();

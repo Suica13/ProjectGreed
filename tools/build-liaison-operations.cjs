@@ -44,7 +44,7 @@ for(const id of ids.filter(id=>!process.argv.includes('--only') || id===process.
   for(let i=0;i<2;i++)actor('allied-ship-'+i,i?'PapuaClass':'MusaiClassLateType',{x:6+i*8,y:height-16},0,true,'allies');
  }
  for(let i=0;i<3;i++)actor('ally-'+i,zeon?(space?'MS_06F2':'MS_06J'):'RGM_79',{x:10+i*2,y:height-14},0,i===0,'allies');
- const briefing=id==='zeon-18'?'联邦的新型MS就在北极基地内。歼灭新型机小队并摧毁基地，两项目标都必须完成。':city?'城区道路仍然完整，居民区保持秩序。沿主干道推进，吉翁巡逻队正在向这里集结。':recon?'暴雪正在覆盖平原。保持无线电联络，确认标记炮台的位置再撤回，不要提前摧毁侦察目标。':salvage?'试验记录就在沿岸打捞站。掩护回收队接近目标，拿到资料后沿海岸通道撤回。':space?'联邦截击队接近集结宙域。各舰保持掩护，打开南侧撤离通道！':coastal?'沿岸巡逻队封锁了运输通道。清除目标部队，接应后方运输队。':'敌军封锁了前方道路。沿雪线推进，清除指定阻击部队，后续小队将从侧翼支援。';
+ const briefing=id==='zeon-18'?'联邦的新型MS就在北极基地内。歼灭新型机小队并摧毁基地，两项目标都必须完成。':city?'城区道路仍然完整，居民区保持秩序。沿主干道推进，吉翁巡逻队正在向这里集结。':recon?'暴雪正在覆盖平原。保持无线电联络，接近标记炮台5格内确认位置后撤回，允许击破侦察目标。':salvage?'试验记录就在沿岸打捞站。掩护回收队接近目标，拿到资料后沿海岸通道撤回。':space?'联邦截击队接近集结宙域。各舰保持掩护，打开南侧撤离通道！':coastal?'沿岸巡逻队封锁了运输通道。清除目标部队，接应后方运输队。':'敌军封锁了前方道路。沿雪线推进，清除指定阻击部队，后续小队将从侧翼支援。';
  m.events.push({id:'briefing',name:'作战简报',when:{type:'start'},actions:[{type:'dialogue',lines:[{actor:'ally-0',name:zeon?'吉翁前线指挥部':'联邦前线指挥部',text:briefing}]},{type:'message',text:task.rulesText||task.objectiveText}]});
  for(let wave=1;wave<Math.ceil(total/batch);wave++){
   const actors=m.actors.filter(a=>a.id.startsWith('enemy-')&&Number(a.id.slice(6))>=wave*batch&&Number(a.id.slice(6))<(wave+1)*batch).map(a=>a.id);

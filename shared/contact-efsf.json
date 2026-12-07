@@ -592,7 +592,7 @@
     "reconUnit": "Facility_Cannon",
     "ground": true,
     "missionId": "mission_efsf_16",
-    "rulesText": "接近并确认5座固定炮台，侦察前不得摧毁目标，之后撤离。"
+    "rulesText": "进入5座固定炮台各自5格内完成侦察，允许击破目标，之后撤离。"
   },
   {
     "id": "efsf-17",
